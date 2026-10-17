@@ -73,7 +73,13 @@ QUALIFIER_PATTERN = re.compile(
 )
 
 _WORD = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.\-/]*")
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+# Ingested chunk text carries newlines as the literal two-character
+# sequence backslash-n, not as real newlines (measured: 8 literal, 0
+# real in a sample chunk). Without the third branch, paragraph breaks
+# are invisible and unrelated statements merge into one pseudo-
+# sentence, which lets a cue in one paragraph appear to relate two
+# entities named in another.
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+|(?:\\n)+")
 # Markdown and Jira-style headings seen in this corpus.
 _HEADING = re.compile(r"^\s*(#{1,6}\s+.+|h[1-6]\.\s+.+|[A-Z][^\n]{0,70}\n[-=]{3,})\s*$")
 

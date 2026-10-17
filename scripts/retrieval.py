@@ -229,6 +229,23 @@ RETURN c.id AS chunk_id, c.text AS text
 LIMIT $limit
 """
 
+# Every RELATES edge with the chunks that mention BOTH endpoints.
+# Phase G grades relationships against this shared-chunk text rather
+# than r.fact, because no edge fact is a verbatim span of its source.
+Q_ALL_RELATIONSHIPS = """
+MATCH (s:__Entity__)-[r:RELATES]->(t:__Entity__)
+OPTIONAL MATCH (s)-[:MENTIONED_IN]->(c:Chunk)<-[:MENTIONED_IN]-(t)
+OPTIONAL MATCH (d:Document)-[:PART_OF]->(c)
+WITH s, r, t, collect(DISTINCT {chunk_id: c.id, text: c.text,
+                                document_id: d.id})[0..$chunks] AS shared
+RETURN s.id AS source_id, s.name AS source_name, s.type AS source_type,
+       r.rel_type AS rel_type, r.fact AS fact,
+       t.id AS target_id, t.name AS target_name, t.type AS target_type,
+       shared AS shared_chunks
+ORDER BY s.id, r.rel_type, t.id
+LIMIT $limit
+"""
+
 Q_ALL_ENTITY_NAMES = """
 MATCH (e:__Entity__)
 OPTIONAL MATCH (e)-[:MENTIONED_IN]->(:Chunk)<-[:PART_OF]-(d:Document)
@@ -249,6 +266,7 @@ NAMED_QUERIES = {
     "evidence_for_entity": Q_EVIDENCE_FOR_ENTITY,
     "documents_for_entity": Q_DOCUMENTS_FOR_ENTITY,
     "all_entity_names": Q_ALL_ENTITY_NAMES,
+    "all_relationships": Q_ALL_RELATIONSHIPS,
     "chunk_texts_for_entity": Q_CHUNK_TEXTS_FOR_ENTITY,
     "cross_type_ambiguities": Q_CROSS_TYPE_AMBIGUITIES,
     "fulltext_chunks": Q_FULLTEXT_CHUNKS,
@@ -768,6 +786,29 @@ class GraphRetriever:
             {"id": entity_id, "limit": validate_limit(limit)},
         )
         return [row[1] for row in rows if row[1]]
+
+    def all_relationships(self, limit: int = 500, chunks: int = 5) -> list[dict]:
+        """Every RELATES edge with the chunks naming both endpoints.
+
+        Read-only; used by the Phase G relationship evaluation. The
+        shared chunks are the only text that can possibly establish a
+        relationship, so an edge with none of them cannot be graded
+        as supported by anything.
+        """
+        rows = self._run(
+            "all_relationships",
+            {"limit": max(1, int(limit)), "chunks": max(1, int(chunks))},
+        )
+        out = []
+        for row in rows:
+            shared = [c for c in (row[8] or []) if c and c.get("chunk_id")]
+            out.append({
+                "source": {"id": row[0], "name": row[1], "type": row[2]},
+                "rel_type": row[3], "fact": row[4],
+                "target": {"id": row[5], "name": row[6], "type": row[7]},
+                "shared_chunks": shared,
+            })
+        return out
 
     def verify_claim(self, claim: Claim) -> SourceCheck:
         """Does the cited text support this exact source/predicate/target?

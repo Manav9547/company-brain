@@ -218,3 +218,27 @@ def test_routing_always_explains_itself():
     for question in ["anything at all", "what depends on x", "what is y"]:
         _, reason = route(question, None)
         assert reason and len(reason) > 10
+
+
+# -- Literal backslash-n in ingested chunk text (Phase G) --------------
+
+
+def test_sentences_split_on_literal_escaped_newlines():
+    """Chunk text stores newlines as the two characters backslash and
+    n. Treating them as ordinary text merges paragraphs, so a cue in
+    one paragraph can appear to relate entities named in another."""
+    from content_retrieval import _SENTENCE_SPLIT
+
+    text = r"Alpha owns the index.\n\nBeta queries the registry."
+    parts = [p.strip() for p in _SENTENCE_SPLIT.split(text) if p.strip()]
+    assert len(parts) == 2
+    assert parts[0] == "Alpha owns the index."
+    assert parts[1] == "Beta queries the registry."
+
+
+def test_real_newlines_still_split():
+    from content_retrieval import _SENTENCE_SPLIT
+
+    parts = [p.strip() for p in _SENTENCE_SPLIT.split("Alpha.\n\nBeta.")
+             if p.strip()]
+    assert parts == ["Alpha.", "Beta."]
