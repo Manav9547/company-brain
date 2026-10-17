@@ -1,0 +1,49 @@
+{
+  "repo": "onyx-dot-app/EnterpriseRAG-Bench",
+  "licence": "MIT",
+  "documents": {
+    "num_rows": 511962,
+    "num_row_groups": 1,
+    "columns": [
+      "doc_id",
+      "source_type",
+      "title",
+      "content"
+    ],
+    "source_types": {
+      "confluence": 5189,
+      "fireflies": 10173,
+      "github": 8052,
+      "gmail": 121390,
+      "google_drive": 25108,
+      "hubspot": 15017,
+      "jira": 6120,
+      "linear": 35308,
+      "slack": 285605
+    }
+  },
+  "questions": {
+    "num_questions": 500,
+    "question_types": {
+      "basic": 175,
+      "semantic": 125,
+      "intra_document_reasoning": 40,
+      "project_related": 40,
+      "constrained": 30,
+      "conflicting_info": 20,
+      "completeness": 20,
+      "miscellaneous": 20,
+      "high_level": 10,
+      "info_not_found": 20
+    },
+    "columns": [
+      "question_id",
+      "question_type",
+      "source_types",
+      "question",
+      "expected_doc_ids",
+      "gold_answer",
+      "answer_facts"
+    ]
+  }
+}

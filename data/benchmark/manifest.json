@@ -1,0 +1,675 @@
+{
+  "dataset": "onyx-dot-app/EnterpriseRAG-Bench",
+  "revision": "main@69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "licence": "MIT (benchmark data must not appear in training corpora)",
+  "selection": {
+    "method": "ground-truth documents from questions.expected_doc_ids, round-robin across source types, ordered by row index",
+    "limit": 30,
+    "max_stream_rows": 25000,
+    "candidates_considered": 311,
+    "deterministic": true
+  },
+  "records": [
+    {
+      "doc_id": "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+      "source_type": "confluence",
+      "title": "Support Process: Customer Communications Requirements for Model Rollouts",
+      "content_sha256": "28f86c1d04c4c853d9b31c79940327444d9031b1a16efecdb6d009060a8caa6b",
+      "row_index": 71,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0445"
+      ],
+      "document_id": "erb:confluence:dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+      "content_chars": 2428,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "source_type": "confluence",
+      "title": "Go-Live Protocols: Cross-Org Communications & Escalation",
+      "content_sha256": "fe4492b7571eae5d59202d48ff86225699f40eeeeef540332b25f593a84ebc0d",
+      "row_index": 77,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0025"
+      ],
+      "document_id": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "content_chars": 9100,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_91abfa2001d747b3b570e8abce00ef4d",
+      "source_type": "confluence",
+      "title": "Support Ops: Reconciling token accounting discrepancy reports (intake + triage)",
+      "content_sha256": "f34cc0577dfd9108825041d83313675a623e18d962c3510b96209f95652cd420",
+      "row_index": 80,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0432"
+      ],
+      "document_id": "erb:confluence:dsid_91abfa2001d747b3b570e8abce00ef4d",
+      "content_chars": 1996,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "source_type": "confluence",
+      "title": "SOP: intake and coordination for customer-managed audit log export requests",
+      "content_sha256": "a3db63103dfaa653f3a401db573f4077ba2ea9c49011cf25e84bf3a299d8ccc5",
+      "row_index": 86,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0440"
+      ],
+      "document_id": "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "content_chars": 3021,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_0b129c86cc6240b088a137d6634eef25",
+      "source_type": "confluence",
+      "title": "Slack Bridge and Incident Channel Conventions (Support Escalations)",
+      "content_sha256": "3a956cc1646260d4b0c0ac8cf54f405740893dd63f41872bc9234a7ea76dcf33",
+      "row_index": 136,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0367"
+      ],
+      "document_id": "erb:confluence:dsid_0b129c86cc6240b088a137d6634eef25",
+      "content_chars": 10417,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "content_sha256": "ea7c3da1540e3484321c687195267b9217c4c99b7ee113acd3365e07c1b1b12f",
+      "row_index": 145,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0367"
+      ],
+      "document_id": "erb:confluence:dsid_2dc6ac1e1db14588913165002c062961",
+      "content_chars": 13209,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS → Leadership)",
+      "content_sha256": "3cad68cb6390d7d70e6dbabc8ac09ec1a4715bb4a3d6e3ffc6118f0c63de774d",
+      "row_index": 146,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0367"
+      ],
+      "document_id": "erb:confluence:dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "content_chars": 10031,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_409618a3958944f9b78362ed7e01bb33",
+      "source_type": "confluence",
+      "title": "Dedicated Throughput SLO Escalation Playbook",
+      "content_sha256": "dd175fc9a134fa631cede8bb3317260840ca991853976d14bcee44497b7c0dde",
+      "row_index": 150,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0344"
+      ],
+      "document_id": "erb:confluence:dsid_409618a3958944f9b78362ed7e01bb33",
+      "content_chars": 15156,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_b632b2d6f86f41c6820e52ae56549a35",
+      "source_type": "confluence",
+      "title": "Severity matrix and escalation triggers (Support P0–P4 ↔ Incident Sev0–Sev3)",
+      "content_sha256": "549daa9843591429d1d0bbc54b5d5ed93d558c364e17a46832038bd2c1f6c108",
+      "row_index": 154,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0367"
+      ],
+      "document_id": "erb:confluence:dsid_b632b2d6f86f41c6820e52ae56549a35",
+      "content_chars": 12916,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_12299dbfb9084473856316ff3afcbf3b",
+      "source_type": "confluence",
+      "title": "Workaround: Private installer upgrade stuck at \"Running migrations\"",
+      "content_sha256": "00d2387004dba887cad49625ccdedab85fa75cec7f41af531b7bacc6e82a21a5",
+      "row_index": 167,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0402"
+      ],
+      "document_id": "erb:confluence:dsid_12299dbfb9084473856316ff3afcbf3b",
+      "content_chars": 11669,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_a9d76bcb3bc1475abc9d6f8f83a6eba8",
+      "source_type": "fireflies",
+      "title": "Tethys Systems - SI Channel & Cloud GPU Fit Discovery",
+      "content_sha256": "77e9bd1b6c9d0f9ea81b543fff321b297a74805ce5b2434c4c7132d8cc15c383",
+      "row_index": 5189,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0298"
+      ],
+      "document_id": "erb:fireflies:dsid_a9d76bcb3bc1475abc9d6f8f83a6eba8",
+      "content_chars": 9980,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_9ed01291d81947f49500df5fb28ab724",
+      "source_type": "fireflies",
+      "title": "Private upgrades technical deep dive (design partner) - upgrade plan, backups, rollback",
+      "content_sha256": "1adc54834f49ce8f55396033edb30b7285e44278343d9375d19759ffdf487fc3",
+      "row_index": 5190,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0014"
+      ],
+      "document_id": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "content_chars": 32936,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "content_sha256": "878fc6b71c1b455cf415f0f8f610196d68f2f67627cfdc656223af32c37707f4",
+      "row_index": 5193,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0430",
+        "qst_0450"
+      ],
+      "document_id": "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "content_chars": 21876,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+      "source_type": "fireflies",
+      "title": "GCP Marketplace onboarding + billing review (Redwood Inference)",
+      "content_sha256": "5078aa28dafdb2a140fe0a99d854b1a047eca44fe3294dec07e8764ce7fb2ccb",
+      "row_index": 5195,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0004"
+      ],
+      "document_id": "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+      "content_chars": 28596,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "content_sha256": "300f4cba7a752a4ffecbe0c2c6e4bc600235afabce813025a107dd3d174aa772",
+      "row_index": 5196,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0033"
+      ],
+      "document_id": "erb:fireflies:dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "content_chars": 24555,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_aa97b7293f9f4f3c8180f645e4fe5911",
+      "source_type": "fireflies",
+      "title": "MedData Systems - on-prem backup/restore + audit log retention security review",
+      "content_sha256": "27c29717064d2753a6a1dfbd0fad0dca62cfb3d67c935669accf485798e52922",
+      "row_index": 5197,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0417"
+      ],
+      "document_id": "erb:fireflies:dsid_aa97b7293f9f4f3c8180f645e4fe5911",
+      "content_chars": 25781,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_862bb899faac43feab4f92a12d320e7c",
+      "source_type": "fireflies",
+      "title": "Marketplace security review - Redwood Inference x Helio Finance",
+      "content_sha256": "808a7c0303de552b685f1d7241aff3fc687d2dbfe966ae7097392f524813c5ac",
+      "row_index": 5198,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0041"
+      ],
+      "document_id": "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c",
+      "content_chars": 21309,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_7d9551aa21124d70b0e247c390d88622",
+      "source_type": "fireflies",
+      "title": "Marketplace onboarding walkthrough (internal dry run) — subscription → org provisioning → first key",
+      "content_sha256": "95173259affb93fa17c2a6a8c36e86f06ce61433f4c4a6540db633cb442cc7e8",
+      "row_index": 5199,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0070"
+      ],
+      "document_id": "erb:fireflies:dsid_7d9551aa21124d70b0e247c390d88622",
+      "content_chars": 26038,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_9c63777c789c4f7db9e391024dd887ae",
+      "source_type": "fireflies",
+      "title": "Deployment sterile window and fallback choreography",
+      "content_sha256": "9c2b554773a1ffd617d1f578b5a7690e7c6bf12e4c5b8ab8610d336fb93e5d5a",
+      "row_index": 5229,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0156"
+      ],
+      "document_id": "erb:fireflies:dsid_9c63777c789c4f7db9e391024dd887ae",
+      "content_chars": 9669,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_8779ac72d6504759b701178632772f6c",
+      "source_type": "github",
+      "title": "v1 OpenAI chat: response sculpting, stop coalescing, and streaming logprob envelope",
+      "content_sha256": "e8e6d780ea3883b0e52556fbfee3ca992deb8e5560d884c4586d14ed73b5e93d",
+      "row_index": 15373,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0074"
+      ],
+      "document_id": "erb:github:dsid_8779ac72d6504759b701178632772f6c",
+      "content_chars": 3942,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_96912c22b0b04024b573606105bd5ea0",
+      "source_type": "github",
+      "title": "OpenAI-compat: resilient chunking + tool-signal proxy for Responses v9 (seed passthrough & metadata routing)",
+      "content_sha256": "12c0e3a452f21ed987698ecd0d9f0448b14e01f11d25c8a22c92d17c7cb3bec3",
+      "row_index": 15383,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0429"
+      ],
+      "document_id": "erb:github:dsid_96912c22b0b04024b573606105bd5ea0",
+      "content_chars": 4066,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_426ca69578a84dd4af512e5a2782086e",
+      "source_type": "github",
+      "title": "Introduce \"safelock\" fast-path gating + precision toggle and KV-eviction safety for runtime",
+      "content_sha256": "74e5c31700e681925b8f5788e283e11571a3f2766339e12d0055e1bd4f5c2004",
+      "row_index": 15386,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0089"
+      ],
+      "document_id": "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+      "content_chars": 8388,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_47fa00c889fb4446b0481efea384a7ce",
+      "source_type": "github",
+      "title": "consolidate-sampled-context-anchors-and-cost-delta-annotations",
+      "content_sha256": "4358f618ff612a0b9230749b5fe010fd3af3c0581d49f446c6763a8d196c9db2",
+      "row_index": 15434,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0103"
+      ],
+      "document_id": "erb:github:dsid_47fa00c889fb4446b0481efea384a7ce",
+      "content_chars": 4112,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_aa532b5a3c634229b9a068654b945c6c",
+      "source_type": "github",
+      "title": "Introduce Batch-Cache Policy Synthesizer for automated batching, cache TTLs, and quant profiles",
+      "content_sha256": "8293e03737071c13302eae567b7e239ea3cda9c1313a7b254780d27bc11f8d0b",
+      "row_index": 15460,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0140"
+      ],
+      "document_id": "erb:github:dsid_aa532b5a3c634229b9a068654b945c6c",
+      "content_chars": 5618,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "source_type": "github",
+      "title": "aggregate artifact origins into release index for private-installer",
+      "content_sha256": "4497a3bc57cec5770d32bcf1330bd88eb4b42de617acdc6cda6978337a7a49ca",
+      "row_index": 15503,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0189"
+      ],
+      "document_id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "content_chars": 6149,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_b253f5cc715f4d47bdd578edd6f2f19e",
+      "source_type": "github",
+      "title": "tool-result-merge-policy-and-exponential-backoff-for-parallel-calls",
+      "content_sha256": "59c529287d92ac342eeaf8faa10c3ba23a4bbe1d23dc40cb3d3cfbb4f3af31ed",
+      "row_index": 15535,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0232"
+      ],
+      "document_id": "erb:github:dsid_b253f5cc715f4d47bdd578edd6f2f19e",
+      "content_chars": 4954,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_c1a6a71323c04c1ba5445aadea340362",
+      "source_type": "github",
+      "title": "introduce-token-stage-cohorting-and-route-matrix-alerting",
+      "content_sha256": "51bc988852d73e87924787d1ac33a6ff791c6c77838cb8f475deb9bb796cfa0d",
+      "row_index": 15560,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0010"
+      ],
+      "document_id": "erb:github:dsid_c1a6a71323c04c1ba5445aadea340362",
+      "content_chars": 2707,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_707ad933d7fd447197439ed606abfb26",
+      "source_type": "github",
+      "title": "typed errors + ergonomic iterable reconnect API across SDKs",
+      "content_sha256": "c4dc0cb64bf41200ffbdd624fc2b909ff1f54ed345fcaec8121ecb9d3f90c45b",
+      "row_index": 15568,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0148"
+      ],
+      "document_id": "erb:github:dsid_707ad933d7fd447197439ed606abfb26",
+      "content_chars": 3350,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_302783937bc849ecb7ef7323233d1efe",
+      "source_type": "github",
+      "title": "variance-aware-autoscaler-and-intermittent-surge-fairness",
+      "content_sha256": "b6d4b351713f444c14518618267c7713ebe85e80f9c36d86aac0b322dc2450ea",
+      "row_index": 15576,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0125"
+      ],
+      "document_id": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+      "content_chars": 4620,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    },
+    {
+      "doc_id": "dsid_c6a6396159964deeb021d646eaaf2b0c",
+      "source_type": "gmail",
+      "title": "Escalation: Rollback guarantees + upgrade support coverage for Redwood Private (Cascade Financial Group)",
+      "content_sha256": "c5f33a53f3b75e155738a37779714fcbd0773c886990ae2484032ea8bfd60271",
+      "row_index": 23414,
+      "timestamp": null,
+      "url": null,
+      "author": null,
+      "permissions": null,
+      "question_ids": [
+        "qst_0026"
+      ],
+      "document_id": "erb:gmail:dsid_c6a6396159964deeb021d646eaaf2b0c",
+      "content_chars": 11105,
+      "metadata_absent": [
+        "timestamp",
+        "url",
+        "author",
+        "permissions"
+      ]
+    }
+  ]
+}

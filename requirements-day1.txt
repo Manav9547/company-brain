@@ -1,0 +1,30 @@
+# Company Brain - Day 1 smoke test dependencies.
+# Single source of dependency truth for this project (no pyproject.toml).
+# Versions are the ones the Day 1 smoke test actually passed with on
+# Windows 11 / Python 3.11.9. See reports/day1-smoke-test.md.
+#
+# Installing graphrag-sdk COMPILES hnswlib from source: there is no
+# prebuilt wheel on PyPI for any platform. On Windows this requires the
+# MSVC v143 build tools and a Windows SDK. See README.md.
+
+# Core SDK. The [litellm] extra provides the LLM/embedding provider.
+graphrag-sdk[litellm]==1.4.0
+
+# Direct FalkorDB client, used by check_falkordb.py and
+# inspect_smoke_graph.py to query the graph without going through the SDK.
+falkordb==1.8.0
+
+# The SDK does not read .env; the app config layer does.
+python-dotenv==1.2.4
+
+# Required by the SDK's GLiNER NER step to load the deberta-v3 tokenizer.
+# Not pulled in automatically; without it the NER step fails at runtime.
+protobuf==7.36.2
+
+# Tests
+pytest==9.1.1
+
+# Day 2: reads the EnterpriseRAG-Bench parquet footer and ID columns over
+# HTTP range requests, so the 1.4 GB corpus is never downloaded whole.
+pyarrow==26.0.0
+fsspec==2026.9.0

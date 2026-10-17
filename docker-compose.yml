@@ -1,0 +1,11 @@
+# Company Brain - Day 1 local FalkorDB.
+# No named volume: Day 1 data is disposable synthetic smoke-test data.
+# To reset, run `docker compose down` then `docker compose up -d`.
+services:
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: company-brain-falkordb
+    ports:
+      - "6379:6379"   # graph protocol (RESP) - used by the application
+      - "3000:3000"   # browser UI, if the image exposes it (optional)
+    restart: unless-stopped
