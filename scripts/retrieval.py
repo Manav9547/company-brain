@@ -27,10 +27,12 @@ from entity_resolution import normalize_name  # noqa: E402
 from evidence import (  # noqa: E402
     DEPENDENCY_PREDICATES,
     Claim,
+    SourceCheck,
     EvidenceLevel,
     claim_to_dict,
     classify,
     supports_impact,
+    verify_binding,
 )
 
 # Hard caps. Not overridable by a caller.
@@ -114,7 +116,8 @@ OPTIONAL MATCH (src)-[:MENTIONED_IN]->(:Chunk)<-[:PART_OF]-(d:Document)
 RETURN src.id AS src_id, src.name AS src_name, src.type AS src_type,
        tgt.id AS tgt_id, tgt.name AS tgt_name, tgt.type AS tgt_type,
        r.rel_type AS rel_type, r.fact AS fact, direction,
-       collect(DISTINCT d.id) AS document_ids
+       collect(DISTINCT d.id) AS document_ids,
+       src.spans AS src_spans, tgt.spans AS tgt_spans
 LIMIT $limit
 """
 
@@ -147,6 +150,21 @@ ORDER BY d.id, c.index
 LIMIT $limit
 """
 
+Q_CROSS_TYPE_AMBIGUITIES = """
+MATCH (e:__Entity__)
+WITH e.name AS name, collect(DISTINCT e.type) AS types,
+     collect(DISTINCT e.id) AS ids
+WHERE size(types) > 1
+RETURN name, types, ids
+ORDER BY name
+"""
+
+Q_CHUNK_TEXTS_FOR_ENTITY = """
+MATCH (e:__Entity__ {id: $id})-[:MENTIONED_IN]->(c:Chunk)
+RETURN c.id AS chunk_id, c.text AS text
+LIMIT $limit
+"""
+
 Q_ALL_ENTITY_NAMES = """
 MATCH (e:__Entity__)
 OPTIONAL MATCH (e)-[:MENTIONED_IN]->(:Chunk)<-[:PART_OF]-(d:Document)
@@ -167,6 +185,8 @@ NAMED_QUERIES = {
     "evidence_for_entity": Q_EVIDENCE_FOR_ENTITY,
     "documents_for_entity": Q_DOCUMENTS_FOR_ENTITY,
     "all_entity_names": Q_ALL_ENTITY_NAMES,
+    "chunk_texts_for_entity": Q_CHUNK_TEXTS_FOR_ENTITY,
+    "cross_type_ambiguities": Q_CROSS_TYPE_AMBIGUITIES,
 }
 
 
@@ -256,6 +276,14 @@ def _path_shape(node_chain, rel_chain) -> str:
     if len(directions) == 2:
         return "converging" if directions == ["forward", "backward"] else "diverging"
     return "mixed"
+
+
+
+def _is_grounded(spans) -> bool:
+    """True when an entity has at least one span locating it in a chunk."""
+    from entity_resolution import EntityRecord
+
+    return EntityRecord(name="x", type="x", spans=spans).grounded
 
 
 # -- Results -----------------------------------------------------------
@@ -501,6 +529,35 @@ class GraphRetriever:
         hits.sort(key=lambda pair: (-pair[0], -pair[1].document_count))
         return [candidate for _, candidate in hits[:limit]]
 
+
+    # -- capability 7: report unresolved ambiguities -------------------
+
+    def ambiguities(self) -> list[dict]:
+        """Names that exist under more than one entity type.
+
+        Reported, never resolved. R3 forbids merging across types, and
+        nothing in the source says which type is right -- "Redwood
+        Inference" is a Service, a Team and a Customer in different
+        documents. A human decides, or it stays as it is.
+        """
+        report = []
+        for name, types, ids in self._run("cross_type_ambiguities", {}):
+            report.append(
+                {
+                    "name": name,
+                    "types": sorted(types),
+                    "entity_ids": sorted(ids),
+                    "resolution": "unresolved",
+                    "reason": (
+                        f"{name!r} appears as {len(types)} entity types "
+                        f"({', '.join(sorted(types))}). Merging across types "
+                        "is forbidden by R3 and no source evidence selects "
+                        "one, so all are preserved."
+                    ),
+                }
+            )
+        return report
+
     # -- capability 2: one-hop relationships ---------------------------
 
     def one_hop(
@@ -526,6 +583,8 @@ class GraphRetriever:
                     document_ids=doc_ids,
                     source_types=source_types,
                     document_titles=titles,
+                    source_grounded=_is_grounded(row[10]),
+                    target_grounded=_is_grounded(row[11]),
                 )
             )
         return claims
@@ -630,6 +689,30 @@ class GraphRetriever:
                 }
             )
         return paths
+
+
+    # -- capability 6: verify a claim against its cited source ---------
+
+    def chunk_texts_for(self, entity_id: str, limit: int = 20) -> list[str]:
+        """Raw text of the chunks an entity is mentioned in."""
+        rows = self._run(
+            "chunk_texts_for_entity",
+            {"id": entity_id, "limit": validate_limit(limit)},
+        )
+        return [row[1] for row in rows if row[1]]
+
+    def verify_claim(self, claim: Claim) -> SourceCheck:
+        """Does the cited text support this exact source/predicate/target?
+
+        Checks the chunks of *both* endpoints, since the relationship
+        may have been read from either side. A claim passes only when
+        both entity names occur in one sentence somewhere in that text.
+        """
+        texts = self.chunk_texts_for(claim.source_id)
+        texts += [
+            t for t in self.chunk_texts_for(claim.target_id) if t not in texts
+        ]
+        return verify_binding(claim.source_name, claim.target_name, texts)
 
     # -- capability 4: evidence ----------------------------------------
 

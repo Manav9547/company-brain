@@ -257,6 +257,8 @@
             "a supporting sentence and source document exist for 'PART_OF_SYSTEM', but the entity binding has not been independently verified"
           ],
           "supports_impact_claim": true,
+          "source_grounded": true,
+          "target_grounded": true,
           "provenance": {
             "document_ids": [
               "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
@@ -288,6 +290,8 @@
             "a supporting sentence and source document exist for 'DEPENDS_ON', but the entity binding has not been independently verified"
           ],
           "supports_impact_claim": true,
+          "source_grounded": true,
+          "target_grounded": true,
           "provenance": {
             "document_ids": [
               "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
@@ -361,12 +365,12 @@
       "detail": "22 RELATED_TO edge(s) examined; 0 marked impact-eligible (must be 0)",
       "sample": [
         {
-          "triple": "Maya Patel -[RELATED_TO]-> Redwood",
+          "triple": "Tethys -[RELATED_TO]-> Redwood",
           "evidence_level": "weak_contextual",
           "reason": "semantic type 'RELATED_TO' is generic and cannot support a dependency claim"
         },
         {
-          "triple": "Ravi Menon -[RELATED_TO]-> Redwood",
+          "triple": "Redwood -[RELATED_TO]-> GCP Marketplace",
           "evidence_level": "weak_contextual",
           "reason": "semantic type 'RELATED_TO' is generic and cannot support a dependency claim"
         }
@@ -397,6 +401,8 @@
             "a supporting sentence and source document exist for 'OWNS', but the entity binding has not been independently verified"
           ],
           "supports_impact_claim": false,
+          "source_grounded": true,
+          "target_grounded": true,
           "provenance": {
             "document_ids": [
               "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"

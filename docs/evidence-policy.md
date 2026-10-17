@@ -129,3 +129,66 @@ missing field is absent or `null`, never invented.
 - Weakness detection is lexical. A fact phrased unusually may be classified
   as weak when it is strong, or the reverse. It is a describer to help a
   reader, not a substitute for reading the source.
+
+---
+
+## Added in the Day 3 follow-up
+
+### Verifying a binding against the cited source
+
+`verify_binding()` checks whether the cited chunk text puts the source
+and target entity **in the same sentence**. Chunk-level co-occurrence is
+too weak: the Day 2 mis-binding has both names in one chunk, hundreds of
+characters apart, in unrelated bullet sections.
+
+| Verdict | Meaning |
+| --- | --- |
+| `supports_binding` | Both entities occur in one sentence. Grounds to promote to `source_supported` — though the *predicate* is still unjudged. |
+| `entities_not_co_located` | Both appear in the text, never together. Confidence drops; the claim is flagged for review. |
+| `entity_absent` | One or both names do not appear at all. |
+| `no_source_text` | No chunk text was reachable. |
+
+**A failure is not a disproof.** Measured on the benchmark graph, 33 of
+45 dependency edges fail this check, and some failures are correct
+claims: `(Sales)-[PART_OF_SYSTEM]->(Redwood Inference)` is right, but the
+supporting sentence lists the teams without repeating the company name.
+So this check promotes confidence when it passes and flags for review
+when it fails; it never deletes a claim on its own.
+
+### Ungrounded entities cannot anchor impact
+
+An entity with no `spans` was never located in any document — the
+extractor invented it. R1 already quarantines such entities from merges.
+`supports_impact()` now applies the same rule: an ungrounded endpoint
+blocks an impact claim regardless of predicate or evidence level.
+
+This closes a gap rather than fixing a visible bug. `Cascade FG`, the one
+ungrounded entity in the graph, carries only `MEMBER_OF` edges and was
+therefore already ineligible — but by luck, not by rule. Had extraction
+given it a `DEPENDS_ON` edge, it would have produced an impact claim.
+
+Every serialised claim now carries `source_grounded` and
+`target_grounded` so a reader can see this directly.
+
+### Cross-type ambiguity is reported, never resolved
+
+`GET /ambiguities` and `GraphRetriever.ambiguities()` list every name
+that exists under more than one entity type. **There are 15 in the
+current graph**, not the single case Day 2 and the first Day 3 report
+described:
+
+| Name | Types |
+| --- | --- |
+| `Redwood` | Customer, Project, Service, Team |
+| `Redwood Inference` | Customer, Service, Team |
+| `AWS`, `GCP`, `Marketplace` | Customer, Service |
+| `Dedicated`, `Hosted`, `Private`, `billing` | Component, Service |
+| `CSM`, `SRE/Engineering On-Call` | Person, Team |
+| `Cascade` | Customer, Project |
+| `Private Deployments` | Project, Team |
+| `Redwood Private` | Project, Service |
+| `Tethys` | Customer, Team |
+
+R3 forbids merging across types and no source evidence selects one, so
+all are preserved. Querying such a name returns candidates rather than
+silently choosing, and the resolver refuses to pick.

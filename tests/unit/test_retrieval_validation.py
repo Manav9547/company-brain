@@ -152,6 +152,8 @@ def test_named_queries_are_a_closed_set():
         "evidence_for_entity",
         "documents_for_entity",
         "all_entity_names",
+        "chunk_texts_for_entity",
+        "cross_type_ambiguities",
     }
 
 

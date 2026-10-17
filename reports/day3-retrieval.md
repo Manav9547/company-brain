@@ -475,3 +475,11 @@ Every Day 1 and Day 2 script still works. `CompanyBrainSmokeTest` is
 4. Consider ingesting Jira/Linear (~500 MB) if work-item impact matters.
 
 **Stopping here for review. No Day 4 work has begun.**
+
+---
+
+> **Addendum:** acceptance criteria 8-11 were added after this report
+> was reviewed. See [day3-addendum-criteria-8-11.md](day3-addendum-criteria-8-11.md).
+> Two were real gaps, and the follow-up revised two figures in this
+> report: cross-type ambiguity affects **15 names**, not one, and only
+> **12 of 45** dependency edges have sentence-level source support.

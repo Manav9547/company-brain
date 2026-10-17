@@ -195,6 +195,28 @@ def search_entities(
     )
 
 
+@app.get("/ambiguities")
+def list_ambiguities() -> dict:
+    """Names that exist under more than one entity type.
+
+    Reported, never resolved automatically. Merging across types is
+    forbidden by R3, and no source evidence selects one type, so a
+    human decides.
+    """
+    try:
+        found = retriever().ambiguities()
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    return {
+        "count": len(found),
+        "ambiguities": found,
+        "limitations": [
+            "Cross-type ambiguity is preserved, not resolved. Querying one "
+            "of these names returns candidates rather than a single entity.",
+        ],
+    }
+
+
 @app.post("/investigations/impact", response_model=ImpactResponse)
 def investigate_impact(request: ImpactRequest) -> ImpactResponse:
     """What might be affected by a change to this entity.
