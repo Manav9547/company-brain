@@ -1,0 +1,421 @@
+{
+  "phase": "G2.3",
+  "purpose": "Candidate sentences for human adjudication. No labels are assigned here, and the relationship validator was not used to select them.",
+  "documents_considered": 12,
+  "candidates_total": 40,
+  "by_category": {
+    "plausible_dependency": 4,
+    "call_or_invocation": 4,
+    "negation": 3,
+    "hypothetical_or_conditional": 4,
+    "planned": 1,
+    "procurement": 4,
+    "membership_or_ownership": 4,
+    "path_fragment": 4,
+    "passive_voice": 4,
+    "cross_type_ambiguity": 4,
+    "generic_cooccurrence": 4
+  },
+  "candidates": [
+    {
+      "category": "plausible_dependency",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 6454,
+      "char_end": 6564,
+      "sentence": "| Escalate if mitigation requires config change/rollback or installer/deploy actions beyond Support playbooks.",
+      "verbatim_check": true
+    },
+    {
+      "category": "plausible_dependency",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 7047,
+      "char_end": 7158,
+      "sentence": "| Escalate when there is contract/SLA interpretation needed or customer pressure requires leadership alignment.",
+      "verbatim_check": true
+    },
+    {
+      "category": "plausible_dependency",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 9734,
+      "char_end": 9838,
+      "sentence": "- Credits decisions depend on: contract terms, measured impact, prior credits, and Finance/CS approvals.",
+      "verbatim_check": true
+    },
+    {
+      "category": "plausible_dependency",
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "char_start": 2839,
+      "char_end": 2946,
+      "sentence": "2) Broad impact across multiple customers/regions that may require **public comms** (status page or banner)",
+      "verbatim_check": true
+    },
+    {
+      "category": "call_or_invocation",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 5346,
+      "char_end": 5448,
+      "sentence": "The goal is to page consistently with Engineering/SRE on-call expectations and avoid ad-hoc bypassing.",
+      "verbatim_check": true
+    },
+    {
+      "category": "call_or_invocation",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 5963,
+      "char_end": 6042,
+      "sentence": "| **Page immediately** to Private Deployments/Platform on-call + SRE as needed.",
+      "verbatim_check": true
+    },
+    {
+      "category": "call_or_invocation",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 8282,
+      "char_end": 8418,
+      "sentence": "- If a widespread incident is detected after-hours via monitoring/on-call processes, incident response proceeds through Engineering/SRE.",
+      "verbatim_check": true
+    },
+    {
+      "category": "call_or_invocation",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 9998,
+      "char_end": 10065,
+      "sentence": "Route to CS lead / account team when any of the following are true:",
+      "verbatim_check": true
+    },
+    {
+      "category": "negation",
+      "doc_id": "dsid_b632b2d6f86f41c6820e52ae56549a35",
+      "source_type": "confluence",
+      "title": "Severity matrix and escalation triggers (Support P0\u2013P4 \u2194 Incident Sev0\u2013Sev3)",
+      "char_start": 2410,
+      "char_end": 2573,
+      "sentence": "**Definition:** A customer cannot use a contracted core capability or is experiencing a critical security/compliance impact, and there is **no viable workaround**.",
+      "verbatim_check": true
+    },
+    {
+      "category": "negation",
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "char_start": 17346,
+      "char_end": 17421,
+      "sentence": "[15:54] Marcus Lin: We do not cryptographically sign every log event today.",
+      "verbatim_check": true
+    },
+    {
+      "category": "negation",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 8141,
+      "char_end": 8282,
+      "sentence": "By default we retain limited request metadata for operational purposes and abuse prevention, and we do not use customer data to train models.",
+      "verbatim_check": true
+    },
+    {
+      "category": "hypothetical_or_conditional",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 1424,
+      "char_end": 1516,
+      "sentence": "If a team member is not staffed for that timezone, use PT and note it in the first response.",
+      "verbatim_check": true
+    },
+    {
+      "category": "hypothetical_or_conditional",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 5913,
+      "char_end": 5962,
+      "sentence": "If SRE declares incident, move to **#incidents**.",
+      "verbatim_check": true
+    },
+    {
+      "category": "hypothetical_or_conditional",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 6454,
+      "char_end": 6564,
+      "sentence": "| Escalate if mitigation requires config change/rollback or installer/deploy actions beyond Support playbooks.",
+      "verbatim_check": true
+    },
+    {
+      "category": "hypothetical_or_conditional",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 8904,
+      "char_end": 9031,
+      "sentence": "- If **additional customer info is required** (logs, request IDs, reproduction), set status to **Waiting on Customer** in Jira.",
+      "verbatim_check": true
+    },
+    {
+      "category": "planned",
+      "doc_id": "dsid_9ed01291d81947f49500df5fb28ab724",
+      "source_type": "fireflies",
+      "title": "Private upgrades technical deep dive (design partner) - upgrade plan, backups, rollback",
+      "char_start": 12760,
+      "char_end": 12831,
+      "sentence": "Default will be to preserve and only invalidate if version requires it.",
+      "verbatim_check": true
+    },
+    {
+      "category": "procurement",
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "char_start": 3626,
+      "char_end": 3702,
+      "sentence": "2) Customer threatens to churn, go public, or escalate via legal/procurement",
+      "verbatim_check": true
+    },
+    {
+      "category": "procurement",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 9,
+      "char_end": 168,
+      "sentence": "Northpeak Analytics wants to purchase Redwood Inference through AWS Marketplace (preferably via private offer) so spend can count toward their AWS commitments.",
+      "verbatim_check": true
+    },
+    {
+      "category": "procurement",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 390,
+      "char_end": 527,
+      "sentence": "Redwood outlined marketplace subscription \u2192 entitlement \u2192 Redwood org provisioning flow and noted typical entitlement propagation delays.",
+      "verbatim_check": true
+    },
+    {
+      "category": "procurement",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 528,
+      "char_end": 748,
+      "sentence": "Next steps include sending the marketplace security packet, confirming which SKU matches their target deployment (Hosted initially; Dedicated later), and starting an AWS private offer request with required buyer details.",
+      "verbatim_check": true
+    },
+    {
+      "category": "membership_or_ownership",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 4951,
+      "char_end": 4995,
+      "sentence": "Support owns keeping the customer looped in.",
+      "verbatim_check": true
+    },
+    {
+      "category": "membership_or_ownership",
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "char_start": 1528,
+      "char_end": 1586,
+      "sentence": "- Owns customer-safe communications cadence (or delegates)",
+      "verbatim_check": true
+    },
+    {
+      "category": "membership_or_ownership",
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "char_start": 1725,
+      "char_end": 1793,
+      "sentence": "- Owns executive relationship management and coordination with Sales",
+      "verbatim_check": true
+    },
+    {
+      "category": "membership_or_ownership",
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "char_start": 1794,
+      "char_end": 1861,
+      "sentence": "- Owns customer expectation management (within contract/SLA policy)",
+      "verbatim_check": true
+    },
+    {
+      "category": "path_fragment",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 4836,
+      "char_end": 4950,
+      "sentence": "- For **Dedicated/Private/Enterprise P0/P1**, updates are expected **even if Engineering is still investigating**.",
+      "verbatim_check": true
+    },
+    {
+      "category": "path_fragment",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 9374,
+      "char_end": 9456,
+      "sentence": "- Enterprise/Dedicated/Private: remind after **1 business day** (or sooner for P1)",
+      "verbatim_check": true
+    },
+    {
+      "category": "path_fragment",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 10416,
+      "char_end": 10490,
+      "sentence": "- Affected product surface (Hosted/Dedicated/Private), region(s), model(s)",
+      "verbatim_check": true
+    },
+    {
+      "category": "path_fragment",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 10769,
+      "char_end": 10928,
+      "sentence": "- **Enterprise/Dedicated/Private:** CS lead (Rachel Kim or delegate) + **VP CS (Jasmine Liu)** approval; Finance/legal review if contract language is involved.",
+      "verbatim_check": true
+    },
+    {
+      "category": "passive_voice",
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "char_start": 1111,
+      "char_end": 1248,
+      "sentence": "Redwood to send a one-pager on how to forward Private audit logs to Splunk (HTTP Event Collector) and what fields are indexed by default.",
+      "verbatim_check": true
+    },
+    {
+      "category": "passive_voice",
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "char_start": 4928,
+      "char_end": 5062,
+      "sentence": "So the events are emitted by the Private control-plane components running in your cluster, and they can be forwarded out to your SIEM.",
+      "verbatim_check": true
+    },
+    {
+      "category": "passive_voice",
+      "doc_id": "dsid_7d9551aa21124d70b0e247c390d88622",
+      "source_type": "fireflies",
+      "title": "Marketplace onboarding walkthrough (internal dry run) \u2014 subscription \u2192 org provisioning \u2192 first key",
+      "char_start": 8107,
+      "char_end": 8238,
+      "sentence": "[03:53] Ethan Park: From an implementation standpoint, this sets the control plane region and where inference is served by default.",
+      "verbatim_check": true
+    },
+    {
+      "category": "passive_voice",
+      "doc_id": "dsid_9ed01291d81947f49500df5fb28ab724",
+      "source_type": "fireflies",
+      "title": "Private upgrades technical deep dive (design partner) - upgrade plan, backups, rollback",
+      "char_start": 28748,
+      "char_end": 28805,
+      "sentence": "[27:57] Evan Wu: And lock timeouts are configured by you?",
+      "verbatim_check": true
+    },
+    {
+      "category": "cross_type_ambiguity",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 11,
+      "char_end": 133,
+      "sentence": "This page defines Redwood Inference Support SLAs by customer tier (Self-serve Hosted API, Dedicated, Private, Enterprise).",
+      "verbatim_check": true
+    },
+    {
+      "category": "cross_type_ambiguity",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 1592,
+      "char_end": 1644,
+      "sentence": "- Typical: PLG / pay-as-you-go Hosted API customers.",
+      "verbatim_check": true
+    },
+    {
+      "category": "cross_type_ambiguity",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 1705,
+      "char_end": 1794,
+      "sentence": "- Reserved capacity customers (dedicated GPU pools, SLA-backed performance/uptime terms).",
+      "verbatim_check": true
+    },
+    {
+      "category": "cross_type_ambiguity",
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "char_start": 2004,
+      "char_end": 2120,
+      "sentence": "- Enterprise plan customers (may be Hosted, Dedicated, and/or Private) with contract terms and executive visibility.",
+      "verbatim_check": true
+    },
+    {
+      "category": "generic_cooccurrence",
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "char_start": 161,
+      "char_end": 430,
+      "sentence": "Redwood reviewed planned upgrade lifecycle events (upgrade started, prechecks pass/fail, backup started/completed, migration start/end, rollback invoked/completed), and discussed required fields to make logs useful in Splunk (who, what version, where, correlation IDs).",
+      "verbatim_check": true
+    },
+    {
+      "category": "generic_cooccurrence",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 390,
+      "char_end": 527,
+      "sentence": "Redwood outlined marketplace subscription \u2192 entitlement \u2192 Redwood org provisioning flow and noted typical entitlement propagation delays.",
+      "verbatim_check": true
+    },
+    {
+      "category": "generic_cooccurrence",
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "char_start": 3386,
+      "char_end": 3484,
+      "sentence": "- Redwood described onboarding flow and noted entitlement propagation delays can be a few minutes.",
+      "verbatim_check": true
+    },
+    {
+      "category": "generic_cooccurrence",
+      "doc_id": "dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+      "source_type": "fireflies",
+      "title": "GCP Marketplace onboarding + billing review (Redwood Inference)",
+      "char_start": 9,
+      "char_end": 292,
+      "sentence": "Redwood and the GCP Marketplace team reviewed how Redwood\u2019s new marketplace SKUs map to GCP billing dimensions (usage-based token/embedding meters vs subscription/commit dimensions), and what identifiers must be carried end-to-end (consumerId/entitlement) to ensure correct metering.",
+      "verbatim_check": true
+    }
+  ]
+}

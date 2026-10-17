@@ -1,0 +1,56 @@
+{
+  "phase": "G",
+  "evaluated_at": "2026-10-16",
+  "graph": "CompanyBrainBenchmark",
+  "method": "Deterministic lexical validation of each edge against the best candidate sentence drawn from chunks naming both endpoints. No LLM, no graph mutation, no human review.",
+  "total_relationships": 186,
+  "verification_status_counts": {
+    "insufficient_evidence": 107,
+    "endpoint_binding_only": 74,
+    "supported_by_evidence": 3,
+    "predicate_not_supported": 2
+  },
+  "by_predicate": {
+    "PART_OF_SYSTEM": {
+      "insufficient_evidence": 24,
+      "endpoint_binding_only": 5
+    },
+    "MEMBER_OF": {
+      "endpoint_binding_only": 16,
+      "insufficient_evidence": 7
+    },
+    "RELATED_TO": {
+      "insufficient_evidence": 49,
+      "endpoint_binding_only": 36
+    },
+    "INVOLVES": {
+      "endpoint_binding_only": 12,
+      "insufficient_evidence": 14
+    },
+    "DEPENDS_ON": {
+      "endpoint_binding_only": 1,
+      "insufficient_evidence": 6,
+      "supported_by_evidence": 2,
+      "predicate_not_supported": 2
+    },
+    "OWNS": {
+      "insufficient_evidence": 3,
+      "endpoint_binding_only": 3,
+      "supported_by_evidence": 1
+    },
+    "AFFECTS": {
+      "insufficient_evidence": 4,
+      "endpoint_binding_only": 1
+    }
+  },
+  "dependency_predicate_edges": 45,
+  "dependency_edges_supported": 2,
+  "eligible_for_strong_impact": 3,
+  "facts_that_are_verbatim_spans": 0,
+  "edges_with_no_shared_chunk": 9,
+  "caveats": [
+    "A status other than supported_by_evidence means the relationship is NOT established by the sentence examined. It is not a finding that the relationship is false.",
+    "supported_by_evidence is a machine verdict against one sentence. It is not a human review and does not promote any edge to source_supported.",
+    "Evidence split across sentences is graded as unestablished; recall is traded for precision deliberately."
+  ]
+}

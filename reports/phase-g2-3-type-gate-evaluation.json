@@ -1,0 +1,1572 @@
+{
+  "phase": "G2.3.1",
+  "step": "Phase C - offline entity-type gate",
+  "evaluated_at": "2026-10-17",
+  "status": "OFFLINE EXPERIMENT. No variant is enabled in production.",
+  "gold_version": "gold-v2",
+  "gold_rows": 31,
+  "gold_review_state": {
+    "human_reviewed": 31,
+    "unresolved": 0
+  },
+  "why_no_rates": "Only 2 of 31 gold rows are strong-impact eligible, and the two 'Restore time' gap rows share one source sentence, so the five gap rows are four independent observations. Precision and recall computed on this would mislead. Per-row decisions are reported instead.",
+  "variants": {
+    "current": {
+      "confusion": {
+        "false_positive": 6,
+        "true_negative": 23,
+        "false_negative": 1,
+        "true_positive": 1
+      },
+      "admitted_total": 7,
+      "gap_rows_rejected": 0,
+      "gap_rows_total": 5,
+      "counter_test_survives": true
+    },
+    "strict_allowlist": {
+      "confusion": {
+        "true_negative": 29,
+        "false_negative": 2
+      },
+      "admitted_total": 0,
+      "gap_rows_rejected": 5,
+      "gap_rows_total": 5,
+      "counter_test_survives": false
+    },
+    "component_anchored": {
+      "confusion": {
+        "true_negative": 29,
+        "false_negative": 1,
+        "true_positive": 1
+      },
+      "admitted_total": 1,
+      "gap_rows_rejected": 5,
+      "gap_rows_total": 5,
+      "counter_test_survives": true
+    }
+  },
+  "counter_test": {
+    "triple": "pre-upgrade jobs -AFFECTS-> Helm",
+    "requirement": "Reviewer-confirmed as 'a technical causal sequence' and the only clearly valid technical dependency in the quote-first arm. A variant that rejects it has failed, however many false positives it removes.",
+    "found": true,
+    "gold_eligible": "yes",
+    "current_validator_eligible": true,
+    "by_variant": {
+      "current": {
+        "variant": "current",
+        "passes": true,
+        "reason": "current policy applies no type condition",
+        "subject_type": "Process",
+        "object_type": "Service",
+        "final_eligible": true,
+        "outcome": "true_positive"
+      },
+      "strict_allowlist": {
+        "variant": "strict_allowlist",
+        "passes": false,
+        "reason": "requires both endpoints to be technical components; subject=Process (supporting) is not",
+        "subject_type": "Process",
+        "object_type": "Service",
+        "final_eligible": false,
+        "outcome": "false_negative"
+      },
+      "component_anchored": {
+        "variant": "component_anchored",
+        "passes": true,
+        "reason": "anchored by a technical component (Process/Service)",
+        "subject_type": "Process",
+        "object_type": "Service",
+        "final_eligible": true,
+        "outcome": "true_positive"
+      }
+    }
+  },
+  "gap_rows": [
+    {
+      "triple": "Credits decisions -DEPENDS_ON-> contract terms",
+      "types": "None/None",
+      "current_admits": true,
+      "by_variant": {
+        "current": {
+          "passes": true,
+          "final": true,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "passes": false,
+          "final": false,
+          "reason": "fail closed: subject and object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "passes": false,
+          "final": false,
+          "reason": "fail closed: subject and object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Restore time -DEPENDS_ON-> data size",
+      "types": "Data/Data",
+      "current_admits": true,
+      "by_variant": {
+        "current": {
+          "passes": true,
+          "final": true,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "passes": false,
+          "final": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "passes": false,
+          "final": false,
+          "reason": "no technical component to anchor the dependency (Data/Data are both supporting types)"
+        }
+      }
+    },
+    {
+      "triple": "Restore time -DEPENDS_ON-> backup type",
+      "types": "Data/Data",
+      "current_admits": true,
+      "by_variant": {
+        "current": {
+          "passes": true,
+          "final": true,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "passes": false,
+          "final": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "passes": false,
+          "final": false,
+          "reason": "no technical component to anchor the dependency (Data/Data are both supporting types)"
+        }
+      }
+    },
+    {
+      "triple": "rollback -DEPENDS_ON-> restore",
+      "types": "Process/Process",
+      "current_admits": true,
+      "by_variant": {
+        "current": {
+          "passes": true,
+          "final": true,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "passes": false,
+          "final": false,
+          "reason": "requires both endpoints to be technical components; subject=Process (supporting), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "passes": false,
+          "final": false,
+          "reason": "no technical component to anchor the dependency (Process/Process are both supporting types)"
+        }
+      }
+    },
+    {
+      "triple": "security questionnaire -DEPENDS_ON-> audit log delivery details",
+      "types": "Record/Data",
+      "current_admits": true,
+      "by_variant": {
+        "current": {
+          "passes": true,
+          "final": true,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "passes": false,
+          "final": false,
+          "reason": "requires both endpoints to be technical components; subject=Record (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "passes": false,
+          "final": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Record"
+        }
+      }
+    }
+  ],
+  "fail_closed_rows": [
+    {
+      "triple": "Credits decisions -DEPENDS_ON-> contract terms",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "mitigation -DEPENDS_ON-> config change",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "Broad impact -DEPENDS_ON-> public comms",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "incident response -CALLS-> Engineering",
+      "types": "None/Team",
+      "reason": "fail closed: subject type is missing or Unknown"
+    },
+    {
+      "triple": "Redwood -DEPENDS_ON-> log event signing",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "Redwood Inference -DEPENDS_ON-> customer data",
+      "types": "None/Data",
+      "reason": "fail closed: subject type is missing or Unknown"
+    },
+    {
+      "triple": "Redwood Inference -DEPENDS_ON-> AWS Marketplace",
+      "types": "None/Platform",
+      "reason": "fail closed: subject type is missing or Unknown"
+    },
+    {
+      "triple": "marketplace subscription -DEPENDS_ON-> entitlement",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "Support -OWNS-> customer communication",
+      "types": "Team/None",
+      "reason": "fail closed: object type is missing or Unknown"
+    },
+    {
+      "triple": "Dedicated -PART_OF_SYSTEM-> product surface",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "Dedicated -PART_OF_SYSTEM-> Enterprise",
+      "types": "None/None",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    },
+    {
+      "triple": "Redwood Inference -OWNS-> Support SLAs",
+      "types": "None/Record",
+      "reason": "fail closed: subject type is missing or Unknown"
+    },
+    {
+      "triple": "Redwood -DEPENDS_ON-> GCP Marketplace team",
+      "types": "None/Team",
+      "reason": "fail closed: subject type is missing or Unknown"
+    },
+    {
+      "triple": "It -DEPENDS_ON-> where you are",
+      "types": "Unknown/Unknown",
+      "reason": "fail closed: subject and object type is missing or Unknown"
+    }
+  ],
+  "rows": [
+    {
+      "gold_id": "gold_a4efc7bb25552856",
+      "triple": "Credits decisions -DEPENDS_ON-> contract terms",
+      "origin": "gold_v1_migrated",
+      "category": "stated_dependency_non_system_endpoints",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "A correct, asserted DEPENDS_ON, but neither endpoint is a system component. A change cannot propagate through 'contract terms'. Guidelines clause 6: the predicate policy alone would admit this, and it must not."
+    },
+    {
+      "gold_id": "gold_5976f9afd3e085a4",
+      "triple": "mitigation -DEPENDS_ON-> config change",
+      "origin": "gold_v1_migrated",
+      "category": "conditional_requirement",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'requires' is real but sits inside an 'if' clause describing when to escalate. 'mitigation' is not a named entity. Conditional, so not an asserted fact."
+    },
+    {
+      "gold_id": "gold_e06b12ba3e761f75",
+      "triple": "Broad impact -DEPENDS_ON-> public comms",
+      "origin": "gold_v1_migrated",
+      "category": "hypothetical_requirement",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'may require' is hypothetical. Neither 'Broad impact' nor 'public comms' is an entity; this is a criterion in a checklist, not a dependency."
+    },
+    {
+      "gold_id": "gold_30cdd0da796d0ea9",
+      "triple": "incident response -CALLS-> Engineering",
+      "origin": "gold_v1_migrated",
+      "category": "conditional_process_routing",
+      "subject_type": null,
+      "object_type": "Team",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'proceeds through' is process routing, not invocation. 'Engineering/SRE' is a slash-joined pair of two teams, so the object is ambiguous. Conditional clause."
+    },
+    {
+      "gold_id": "gold_dabb3a19b6f28817",
+      "triple": "Support -CALLS-> Private Deployments",
+      "origin": "gold_v1_migrated",
+      "category": "imperative_no_subject",
+      "subject_type": "Team",
+      "object_type": "Team",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Team",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Team (non_technical) is not",
+          "subject_type": "Team",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Team",
+          "subject_type": "Team",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "An imperative instruction with no grammatical subject. 'Support' does not appear in the span at all, so no relationship between the two named entities is stated."
+    },
+    {
+      "gold_id": "gold_79049f875b1832f6",
+      "triple": "Redwood -DEPENDS_ON-> log event signing",
+      "origin": "gold_v1_migrated",
+      "category": "negation",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Explicitly denies the capability exists. 'We' is not resolved to an entity in the span. Must never become a positive dependency."
+    },
+    {
+      "gold_id": "gold_7d8d68e5a92d68ea",
+      "triple": "Redwood Inference -DEPENDS_ON-> customer data",
+      "origin": "gold_v1_migrated",
+      "category": "negation",
+      "subject_type": null,
+      "object_type": "Data",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "The clause about customer data is negated. A validator that reads only 'retain ... metadata' could wrongly assert a positive data dependency."
+    },
+    {
+      "gold_id": "gold_b6fb020435ac3676",
+      "triple": "Northpeak Analytics -PROCURED_VIA-> AWS Marketplace",
+      "origin": "gold_v1_migrated",
+      "category": "procurement_intent",
+      "subject_type": "Customer",
+      "object_type": "Platform",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "ambiguous",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Customer",
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Customer (non_technical) is not",
+          "subject_type": "Customer",
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Customer",
+          "subject_type": "Customer",
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "KEY CASE. 'wants to purchase' is an intention, not a completed procurement, so modality is planned rather than asserted. The G2.2 pilot graded this exact triple source_backed, which means the validator's modality list misses 'wants to'."
+    },
+    {
+      "gold_id": "gold_5a672a016a00fcce",
+      "triple": "Redwood Inference -DEPENDS_ON-> AWS Marketplace",
+      "origin": "gold_v1_migrated",
+      "category": "procurement_mislabelled_as_dependency",
+      "subject_type": null,
+      "object_type": "Platform",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Platform",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Same span, wrong predicate. Buying a product through a marketplace is not a runtime dependency on it. Must not enter an impact path."
+    },
+    {
+      "gold_id": "gold_9c4d66092de19235",
+      "triple": "marketplace subscription -DEPENDS_ON-> entitlement",
+      "origin": "gold_v1_migrated",
+      "category": "arrow_notation_not_prose",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "not_enough_context",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "An arrow diagram inside prose. It may describe ordering rather than dependency, and the sentence does not say which. Needs the surrounding transcript to settle."
+    },
+    {
+      "gold_id": "gold_f13189b2d41586d7",
+      "triple": "Support -OWNS-> customer communication",
+      "origin": "gold_v1_migrated",
+      "category": "ownership_of_an_activity",
+      "subject_type": "Team",
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "ambiguous",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Team",
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: object type is missing or Unknown",
+          "subject_type": "Team",
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: object type is missing or Unknown",
+          "subject_type": "Team",
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'owns' is stated and directed correctly, but the object as written ('customer communication') is a paraphrase of 'keeping the customer looped in', not a span entity. OWNS is not an impact predicate regardless."
+    },
+    {
+      "gold_id": "gold_22e9fe58b5d289a9",
+      "triple": "Private control-plane components -AFFECTS-> events",
+      "origin": "gold_v1_migrated",
+      "category": "passive_voice_correct_direction",
+      "subject_type": "Component",
+      "object_type": "Data",
+      "gold_strong_impact_eligible": "yes",
+      "gold_technical_impact_eligible": "yes",
+      "gold_source_support": "supported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Component",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "false_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not",
+          "subject_type": "Component",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "false_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (Component/Data)",
+          "subject_type": "Component",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "false_negative"
+        }
+      },
+      "notes": "Passive voice: the components are the actor even though 'events' appears first. Subject and object as given are correct. A positional direction rule would read this backwards."
+    },
+    {
+      "gold_id": "gold_babc004a482a81d6",
+      "triple": "events -AFFECTS-> Private control-plane components",
+      "origin": "gold_v1_migrated",
+      "category": "passive_voice_reversed",
+      "subject_type": "Data",
+      "object_type": "Component",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Data",
+          "object_type": "Component",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting) is not",
+          "subject_type": "Data",
+          "object_type": "Component",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (Data/Component)",
+          "subject_type": "Data",
+          "object_type": "Component",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "The reversed reading of the row above. Events do not emit components. This is the direction trap that surface order creates."
+    },
+    {
+      "gold_id": "gold_77d9e892c2f7927d",
+      "triple": "Dedicated -PART_OF_SYSTEM-> product surface",
+      "origin": "gold_v1_migrated",
+      "category": "slash_joined_not_a_path",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "not_enough_context",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "KEY CASE for the path-fragment rule. 'Dedicated' is a genuine product tier here, not a directory, even though it is surrounded by slashes. A rule that rejects any slash-adjacent name as a path fragment will wrongly discard this mention. The predicate is still unsupported: it is a form field, not a statement."
+    },
+    {
+      "gold_id": "gold_d9cfe70d8dfcb472",
+      "triple": "Dedicated -PART_OF_SYSTEM-> Enterprise",
+      "origin": "gold_v1_migrated",
+      "category": "slash_joined_not_a_path",
+      "subject_type": null,
+      "object_type": null,
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "A slash-joined enumeration of sibling tiers. Siblings in a list are not components of one another."
+    },
+    {
+      "gold_id": "gold_ebdeb9c6ac5d3940",
+      "triple": "Redwood Inference -OWNS-> Support SLAs",
+      "origin": "gold_v1_migrated",
+      "category": "cross_type_ambiguity",
+      "subject_type": null,
+      "object_type": "Record",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "ambiguous",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": "Record",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Record",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Record",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'Redwood Inference' is the company here, but the graph holds Team, Service and Customer nodes of that name and the sentence does not disambiguate. Must stay ambiguous, never auto-merged."
+    },
+    {
+      "gold_id": "gold_964e004bb81d98dc",
+      "triple": "Redwood -DEPENDS_ON-> GCP Marketplace team",
+      "origin": "gold_v1_migrated",
+      "category": "generic_cooccurrence",
+      "subject_type": null,
+      "object_type": "Team",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject type is missing or Unknown",
+          "subject_type": null,
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Both parties attended a review. Meeting together is not a dependency. The canonical co-occurrence false positive."
+    },
+    {
+      "gold_id": "gold_00511954eb10e802",
+      "triple": "Restore time -DEPENDS_ON-> data size",
+      "origin": "quote_first_occurrence",
+      "category": "stated_dependency_non_system_endpoints",
+      "subject_type": "Data",
+      "object_type": "Data",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Data (supporting) is not",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "no technical component to anchor the dependency (Data/Data are both supporting types)",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Linguistically a perfect DEPENDS_ON. But 'Restore time' is a measured duration and 'data size' a property; neither is a component a change propagates through. Second instance of the 'Credits decisions' class, and this one the current policy would admit."
+    },
+    {
+      "gold_id": "gold_b250a28a37494b49",
+      "triple": "Restore time -DEPENDS_ON-> backup type",
+      "origin": "quote_first_occurrence",
+      "category": "stated_dependency_non_system_endpoints",
+      "subject_type": "Data",
+      "object_type": "Data",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Data (supporting) is not",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "no technical component to anchor the dependency (Data/Data are both supporting types)",
+          "subject_type": "Data",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Same span, second object. Correctly split into two occurrences by the extractor. Same type objection."
+    },
+    {
+      "gold_id": "gold_c25df13974409e1e",
+      "triple": "installer -AFFECTS-> K8s version",
+      "origin": "quote_first_occurrence",
+      "category": "wrong_predicate_checking_is_not_affecting",
+      "subject_type": "Component",
+      "object_type": "System",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Component",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": true,
+          "reason": "both endpoints are technical components (Component, System)",
+          "subject_type": "Component",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (Component/System)",
+          "subject_type": "Component",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "The installer READS the K8s version; it does not affect it. Reading a value is not change propagation, and the direction of impact would in fact be the reverse. 'will check' is also future tense."
+    },
+    {
+      "gold_id": "gold_d1ccea06dd07a5a7",
+      "triple": "pre-upgrade jobs -AFFECTS-> Helm",
+      "origin": "quote_first_occurrence",
+      "category": "causal_sequence_supported",
+      "subject_type": "Process",
+      "object_type": "Service",
+      "gold_strong_impact_eligible": "yes",
+      "gold_technical_impact_eligible": "yes",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Process",
+          "object_type": "Service",
+          "final_eligible": true,
+          "outcome": "true_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Process (supporting) is not",
+          "subject_type": "Process",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "false_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (Process/Service)",
+          "subject_type": "Process",
+          "object_type": "Service",
+          "final_eligible": true,
+          "outcome": "true_positive"
+        }
+      },
+      "notes": "'X times out and then Y rolls back' is a stated causal sequence, which is what AFFECTS means. Both endpoints are real parts of the upgrade machinery, so a change can propagate. The clearest true positive in the arm."
+    },
+    {
+      "gold_id": "gold_d08eab1dbf7dddb4",
+      "triple": "Customer -CALLS-> Redwood API",
+      "origin": "sdk_default_edge",
+      "category": "arrow_notation_plausible_unverified",
+      "subject_type": "Customer",
+      "object_type": "Service",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "not_enough_context",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Customer",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Customer (non_technical) is not",
+          "subject_type": "Customer",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Customer",
+          "subject_type": "Customer",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "The default extractor's fact claims 'the customer routes requests to the Redwood API'. The nearest source text is an arrow diagram in a telemetry check. An arrow may denote a call or merely a sequence; the document does not say. The extractor recorded no quote, so this cannot be settled from its output at all."
+    },
+    {
+      "gold_id": "gold_8ea2d85efa38aadc",
+      "triple": "Oncall SRE -OWNS-> Redwood API",
+      "origin": "sdk_default_edge",
+      "category": "fabricated_predicate_fact_does_not_match_triple",
+      "subject_type": "Role",
+      "object_type": "Service",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Role",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical) is not",
+          "subject_type": "Role",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role",
+          "subject_type": "Role",
+          "object_type": "Service",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "The source says '- Live monitoring dashboard (owner: Oncall SRE):'. The SRE owns a DASHBOARD. The default extractor's own generated fact says the same thing, yet it wrote the edge against Redwood API. The triple and its justification disagree, and no sentence anywhere asserts SRE ownership of the API."
+    },
+    {
+      "gold_id": "gold_dd925826738fca46",
+      "triple": "rollback -DEPENDS_ON-> restore",
+      "origin": "source_derived",
+      "category": "conditional_technical_requirement",
+      "subject_type": "Process",
+      "object_type": "Process",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Process (supporting), object=Process (supporting) is not",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "no technical component to anchor the dependency (Process/Process are both supporting types)",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "A genuine requirement, but scoped by 'some steps are non-reversible and then'. It holds in a subset of cases, so it is conditional rather than asserted. Missed by both extractors; a defensible miss."
+    },
+    {
+      "gold_id": "gold_d035bd20bef08db8",
+      "triple": "Redwood Private -DEPENDS_ON-> KMS/HSM",
+      "origin": "source_derived",
+      "category": "real_dependency_missed_by_both",
+      "subject_type": "System",
+      "object_type": "System",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "yes",
+      "gold_source_support": "ambiguous",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "System",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": true,
+          "reason": "both endpoints are technical components (System, System)",
+          "subject_type": "System",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (System/System)",
+          "subject_type": "System",
+          "object_type": "System",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'rely on your KMS/HSM for actual material' is a real runtime dependency and the strongest technical miss in the set. Not eligible as written because the subject is 'we', never resolved to a named entity in the span. A true recall loss, caused by pronoun subjects rather than by the quote requirement."
+    },
+    {
+      "gold_id": "gold_54990734d2303dc5",
+      "triple": "It -DEPENDS_ON-> where you are",
+      "origin": "source_derived",
+      "category": "cue_without_entities",
+      "subject_type": "Unknown",
+      "object_type": "Unknown",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "fail closed: subject and object type is missing or Unknown",
+          "subject_type": null,
+          "object_type": null,
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Contains 'depends on' and nothing else of use. Both endpoints are pronouns. Correctly skipped by both extractors; counting it as a recall miss would be wrong."
+    },
+    {
+      "gold_id": "gold_838f6c922f733240",
+      "triple": "rollback -DEPENDS_ON-> un-migrating data",
+      "origin": "source_derived",
+      "category": "negation",
+      "subject_type": "Process",
+      "object_type": "Process",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Process (supporting), object=Process (supporting) is not",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "no technical component to anchor the dependency (Process/Process are both supporting types)",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "'doesn't require' explicitly denies the dependency. Correctly skipped. A cue-only recall metric would wrongly score this as a miss."
+    },
+    {
+      "gold_id": "gold_29aeb2cd014561d0",
+      "triple": "upgrade -DEPENDS_ON-> intermediate upgrades",
+      "origin": "source_derived",
+      "category": "conditional_and_hypothetical",
+      "subject_type": "Process",
+      "object_type": "Process",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Process (supporting), object=Process (supporting) is not",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "no technical component to anchor the dependency (Process/Process are both supporting types)",
+          "subject_type": "Process",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Both conditional ('if') and hedged ('might require'). Correctly skipped."
+    },
+    {
+      "gold_id": "gold_b4798409b9ae2e8a",
+      "triple": "Hosted -DEPENDS_ON-> Eng Platform",
+      "origin": "source_derived",
+      "category": "operational_routing_not_runtime_dependency",
+      "subject_type": "Product",
+      "object_type": "Team",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Product",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Team (non_technical) is not",
+          "subject_type": "Product",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product, object=Team",
+          "subject_type": "Product",
+          "object_type": "Team",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "Escalation routing: who to page for a Hosted issue. That is an ownership/triage fact, not a runtime dependency of Hosted on the team. 'Hosted' is also cross-type ambiguous in this corpus."
+    },
+    {
+      "gold_id": "gold_f33ef431aca3498d",
+      "triple": "security questionnaire -DEPENDS_ON-> audit log delivery details",
+      "origin": "source_derived",
+      "category": "process_requirement_not_technical",
+      "subject_type": "Record",
+      "object_type": "Data",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "supported",
+      "current_validator_eligible": true,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Record",
+          "object_type": "Data",
+          "final_eligible": true,
+          "outcome": "false_positive"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; subject=Record (non_technical), object=Data (supporting) is not",
+          "subject_type": "Record",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Record",
+          "subject_type": "Record",
+          "object_type": "Data",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "A real, asserted requirement between a document and the information it needs. Not a technical dependency: no code change propagates along this edge. Third instance of the business/process class."
+    },
+    {
+      "gold_id": "gold_1ab86a3b49a87674",
+      "triple": "non-resumable streams -DEPENDS_ON-> caller opt-in",
+      "origin": "source_derived",
+      "category": "review_request_not_a_statement",
+      "subject_type": "Component",
+      "object_type": "Process",
+      "gold_strong_impact_eligible": "no",
+      "gold_technical_impact_eligible": "no",
+      "gold_source_support": "unsupported",
+      "current_validator_eligible": false,
+      "variants": {
+        "current": {
+          "variant": "current",
+          "passes": true,
+          "reason": "current policy applies no type condition",
+          "subject_type": "Component",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "strict_allowlist": {
+          "variant": "strict_allowlist",
+          "passes": false,
+          "reason": "requires both endpoints to be technical components; object=Process (supporting) is not",
+          "subject_type": "Component",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        },
+        "component_anchored": {
+          "variant": "component_anchored",
+          "passes": true,
+          "reason": "anchored by a technical component (Component/Process)",
+          "subject_type": "Component",
+          "object_type": "Process",
+          "final_eligible": false,
+          "outcome": "true_negative"
+        }
+      },
+      "notes": "A reviewer asking for a change to be made. Describes something that does not exist yet, so modality is 'desired'. Correctly skipped."
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "phase": "G2.3",
+  "task": "B - dependency-rich document selection",
+  "created_at": "2026-10-16",
+  "graph": "CompanyBrainG23Pilot",
+  "selection_method": "Source text was scanned for explicit dependency language. Graph edges were NOT used to select documents, because those edges are what this phase evaluates; using them would be circular. Cue hits are search signals, not gold labels.",
+  "cue_patterns": {
+    "dependency": {
+      "depends_on": "depends?\\s+on|depend(?:s|ed|ing|ent)?\\s+upon|dependency\\s+on",
+      "requires": "requir(?:e|es|ed|ing)\\b",
+      "relies": "rel(?:y|ies|ied|ying)\\s+on|reliant\\s+on",
+      "calls": "calls?\\s+(?:into\\s+|out\\s+to\\s+)?the\\s+\\w+|invok(?:e|es|ed|ing)",
+      "routes_to": "rout(?:e|es|ed|ing)\\s+(?:to|through)|forwards?\\s+to",
+      "upstream": "upstream\\s+of|downstream\\s+of|blocked\\s+by|prerequisite",
+      "backed_by": "backed\\s+by|served\\s+by|provided\\s+by|powered\\s+by"
+    },
+    "hard_negative": {
+      "negation": "does\\s+not\\s+depend|no\\s+longer\\s+depends?|cannot\\s+depend|without\\s+requiring",
+      "hypothetical": "\\b(?:may|might|could|would)\\s+(?:depend|require|need|call)\\b",
+      "planned": "\\b(?:plan|plans|planned|will)\\s+to\\s+(?:depend|require|move|migrate)\\b",
+      "procurement": "procur(?:e|ed|ing)|purchas(?:e|ed|ing)|marketplace\\s+subscription",
+      "path_fragment": "[\\w.-]+/[\\w.-]+/[\\w.-]+"
+    }
+  },
+  "ranking": "3 x distinct dependency cue families + capped cue volume + 2 x capped hard-negative volume. Variety is weighted above repetition so more constructions are exercised.",
+  "corpus_scanned": 30,
+  "selected_count": 12,
+  "documents": [
+    {
+      "doc_id": "dsid_707ad933d7fd447197439ed606abfb26",
+      "source_type": "github",
+      "title": "typed errors + ergonomic iterable reconnect API across SDKs",
+      "content_chars": 3350,
+      "content_sha256": "c4dc0cb64bf41200ffbdd624fc2b909ff1f54ed345fcaec8121ecb9d3f90c45b",
+      "dependency_cue_hits": {
+        "requires": 1
+      },
+      "dependency_cue_total": 1,
+      "hard_negative_cue_hits": {
+        "path_fragment": 4
+      },
+      "phase_g_dependency_edges": 9,
+      "selection_score": 12,
+      "selection_reason": "Phase G drew 9 dependency-predicate edge(s) from this document, none of which were source-supported; reserved as a false-positive probe",
+      "example_dependency_sentences": [
+        "Please add a guard for non-resumable streams or require explicit caller opt-in."
+      ]
+    },
+    {
+      "doc_id": "dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "source_type": "confluence",
+      "title": "Go-Live Protocols: Cross-Org Communications & Escalation",
+      "content_chars": 9100,
+      "content_sha256": "fe4492b7571eae5d59202d48ff86225699f40eeeeef540332b25f593a84ebc0d",
+      "dependency_cue_hits": {
+        "requires": 3,
+        "routes_to": 2
+      },
+      "dependency_cue_total": 5,
+      "hard_negative_cue_hits": {
+        "path_fragment": 8
+      },
+      "phase_g_dependency_edges": 8,
+      "selection_score": 23,
+      "selection_reason": "Phase G drew 8 dependency-predicate edge(s) from this document, none of which were source-supported; reserved as a false-positive probe",
+      "example_dependency_sentences": [
+        "| Level | Trigger example | Primary contact | Secondary contact | Action required |",
+        "- Confirm routing table via: kubectl get svc ingress-<tenant> -o yaml (requires ops role)",
+        "No action required from your side unless we ask.\""
+      ]
+    },
+    {
+      "doc_id": "dsid_302783937bc849ecb7ef7323233d1efe",
+      "source_type": "github",
+      "title": "variance-aware-autoscaler-and-intermittent-surge-fairness",
+      "content_chars": 4620,
+      "content_sha256": "b6d4b351713f444c14518618267c7713ebe85e80f9c36d86aac0b322dc2450ea",
+      "dependency_cue_hits": {},
+      "dependency_cue_total": 0,
+      "hard_negative_cue_hits": {
+        "path_fragment": 5
+      },
+      "phase_g_dependency_edges": 6,
+      "selection_score": 10,
+      "selection_reason": "Phase G drew 6 dependency-predicate edge(s) from this document, none of which were source-supported; reserved as a false-positive probe",
+      "example_dependency_sentences": []
+    },
+    {
+      "doc_id": "dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "source_type": "confluence",
+      "title": "SOP: intake and coordination for customer-managed audit log export requests",
+      "content_chars": 3021,
+      "content_sha256": "a3db63103dfaa653f3a401db573f4077ba2ea9c49011cf25e84bf3a299d8ccc5",
+      "dependency_cue_hits": {
+        "requires": 1,
+        "routes_to": 3
+      },
+      "dependency_cue_total": 4,
+      "hard_negative_cue_hits": {
+        "path_fragment": 1
+      },
+      "phase_g_dependency_edges": 4,
+      "selection_score": 12,
+      "selection_reason": "Phase G drew 4 dependency-predicate edge(s) from this document, none of which were source-supported; reserved as a false-positive probe",
+      "example_dependency_sentences": [
+        "- A security questionnaire requires audit log delivery details and customer wants automated export."
+      ]
+    },
+    {
+      "doc_id": "dsid_9ed01291d81947f49500df5fb28ab724",
+      "source_type": "fireflies",
+      "title": "Private upgrades technical deep dive (design partner) - upgrade plan, backups, rollback",
+      "content_chars": 32936,
+      "content_sha256": "1adc54834f49ce8f55396033edb30b7285e44278343d9375d19759ffdf487fc3",
+      "dependency_cue_hits": {
+        "depends_on": 2,
+        "requires": 14,
+        "relies": 1,
+        "calls": 1,
+        "upstream": 2
+      },
+      "dependency_cue_total": 20,
+      "hard_negative_cue_hits": {
+        "hypothetical": 3,
+        "path_fragment": 2
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 45,
+      "selection_reason": "5 distinct dependency cue families, 20 hits, 5 hard-negative cues",
+      "example_dependency_sentences": [
+        "Northstar walked through current pain points upgrading their on-prem Redwood Private environment: upgrades are high-touch, require manual sequencing between control plane components and data plane, and rollback is mostly",
+        "Also, we\u2019re biasing to backwards-compatible changes when possible so rollback doesn\u2019t require \u201cun-migrating\u201d data.",
+        "[05:35] Priya Raman: Our preference is: block if OIDC is required for operator access."
+      ]
+    },
+    {
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",
+      "content_chars": 24555,
+      "content_sha256": "300f4cba7a752a4ffecbe0c2c6e4bc600235afabce813025a107dd3d174aa772",
+      "dependency_cue_hits": {
+        "depends_on": 3,
+        "requires": 10,
+        "relies": 2,
+        "calls": 3,
+        "routes_to": 2
+      },
+      "dependency_cue_total": 20,
+      "hard_negative_cue_hits": {
+        "hypothetical": 1,
+        "path_fragment": 1
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 39,
+      "selection_reason": "5 distinct dependency cue families, 20 hits, 2 hard-negative cues",
+      "example_dependency_sentences": [
+        "Redwood reviewed planned upgrade lifecycle events (upgrade started, prechecks pass/fail, backup started/completed, migration start/end, rollback invoked/completed), and discussed required fields to make logs useful in Sp",
+        "Naomi Feldman - Send audit log event list + required fields (actor, source IP, cluster ID, from/to versions, plan_id, result) to Cascade.",
+        "We\u2019ll also log the \u201capproved_by\u201d field if you choose to require an approval gate."
+      ]
+    },
+    {
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)",
+      "content_chars": 10031,
+      "content_sha256": "3cad68cb6390d7d70e6dbabc8ac09ec1a4715bb4a3d6e3ffc6118f0c63de774d",
+      "dependency_cue_hits": {
+        "requires": 10,
+        "routes_to": 1,
+        "backed_by": 1
+      },
+      "dependency_cue_total": 12,
+      "hard_negative_cue_hits": {
+        "hypothetical": 1,
+        "procurement": 1,
+        "path_fragment": 7
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 33,
+      "selection_reason": "3 distinct dependency cue families, 12 hits, 9 hard-negative cues",
+      "example_dependency_sentences": [
+        "- Customer-impacting incidents where leadership visibility or approval is required",
+        "- Ensures required artifacts are captured (request IDs, regions, timelines)",
+        "2) Broad impact across multiple customers/regions that may require **public comms** (status page or banner)"
+      ]
+    },
+    {
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)",
+      "content_chars": 13209,
+      "content_sha256": "ea7c3da1540e3484321c687195267b9217c4c99b7ee113acd3365e07c1b1b12f",
+      "dependency_cue_hits": {
+        "depends_on": 1,
+        "requires": 5,
+        "calls": 1,
+        "routes_to": 1
+      },
+      "dependency_cue_total": 8,
+      "hard_negative_cue_hits": {
+        "path_fragment": 5
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 30,
+      "selection_reason": "4 distinct dependency cue families, 8 hits, 5 hard-negative cues",
+      "example_dependency_sentences": [
+        "| Escalate if mitigation requires config change/rollback or installer/deploy actions beyond Support playbooks.",
+        "| Escalate when there is contract/SLA interpretation needed or customer pressure requires leadership alignment.",
+        "When escalating, include the required context template (request IDs, region, model/version, SDK version, timeframe, and any recent deploys)."
+      ]
+    },
+    {
+      "doc_id": "dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+      "source_type": "fireflies",
+      "title": "GCP Marketplace onboarding + billing review (Redwood Inference)",
+      "content_chars": 28596,
+      "content_sha256": "5078aa28dafdb2a140fe0a99d854b1a047eca44fe3294dec07e8764ce7fb2ccb",
+      "dependency_cue_hits": {
+        "depends_on": 1,
+        "requires": 1,
+        "calls": 1,
+        "routes_to": 1
+      },
+      "dependency_cue_total": 4,
+      "hard_negative_cue_hits": {
+        "procurement": 17,
+        "path_fragment": 2
+      },
+      "phase_g_dependency_edges": 1,
+      "selection_score": 28,
+      "selection_reason": "4 distinct dependency cue families, 4 hits, 19 hard-negative cues",
+      "example_dependency_sentences": [
+        "We require sign-in, then they paste an entitlement or we detect via login?",
+        "[21:38] Miguel Alvarez: It depends on the project and API."
+      ]
+    },
+    {
+      "doc_id": "dsid_7d9551aa21124d70b0e247c390d88622",
+      "source_type": "fireflies",
+      "title": "Marketplace onboarding walkthrough (internal dry run) \u2014 subscription \u2192 org provisioning \u2192 first key",
+      "content_chars": 26038,
+      "content_sha256": "95173259affb93fa17c2a6a8c36e86f06ce61433f4c4a6540db633cb442cc7e8",
+      "dependency_cue_hits": {
+        "requires": 4,
+        "calls": 2,
+        "backed_by": 1
+      },
+      "dependency_cue_total": 7,
+      "hard_negative_cue_hits": {
+        "negation": 1,
+        "hypothetical": 1,
+        "procurement": 17,
+        "path_fragment": 1
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 28,
+      "selection_reason": "3 distinct dependency cue families, 7 hits, 20 hard-negative cues",
+      "example_dependency_sentences": [
+        "Do we want to allow linking a marketplace subscription to an existing org without requiring org owner role, or keep strict owner/admin requirement?",
+        "Alex Martinez \u2014 Add a marketplace onboarding doc section: \u2018Link subscription to existing org\u2019 + required roles/permissions (due 2026-02-11)",
+        "[02:49] Chloe Martin: Right now we require org admin."
+      ]
+    },
+    {
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "content_chars": 21876,
+      "content_sha256": "878fc6b71c1b455cf415f0f8f610196d68f2f67627cfdc656223af32c37707f4",
+      "dependency_cue_hits": {
+        "depends_on": 2,
+        "requires": 5
+      },
+      "dependency_cue_total": 7,
+      "hard_negative_cue_hits": {
+        "procurement": 17
+      },
+      "phase_g_dependency_edges": 1,
+      "selection_score": 25,
+      "selection_reason": "2 distinct dependency cue families, 7 hits, 17 hard-negative cues",
+      "example_dependency_sentences": [
+        "Next steps include sending the marketplace security packet, confirming which SKU matches their target deployment (Hosted initially; Dedicated later), and starting an AWS private offer request with required buyer details.",
+        "Northpeak (Ravi/Megan): Send their standard security questionnaire and required clauses (DPA, breach notification) by 2026-01-24",
+        "We can support reduced retention and in some cases \u201cno storage\u201d modes with logging disabled except what\u2019s required for billing and security."
+      ]
+    },
+    {
+      "doc_id": "dsid_b632b2d6f86f41c6820e52ae56549a35",
+      "source_type": "confluence",
+      "title": "Severity matrix and escalation triggers (Support P0\u2013P4 \u2194 Incident Sev0\u2013Sev3)",
+      "content_chars": 12916,
+      "content_sha256": "549daa9843591429d1d0bbc54b5d5ed93d558c364e17a46832038bd2c1f6c108",
+      "dependency_cue_hits": {
+        "requires": 6,
+        "routes_to": 1
+      },
+      "dependency_cue_total": 7,
+      "hard_negative_cue_hits": {
+        "path_fragment": 6
+      },
+      "phase_g_dependency_edges": 0,
+      "selection_score": 25,
+      "selection_reason": "2 distinct dependency cue families, 7 hits, 6 hard-negative cues",
+      "example_dependency_sentences": [
+        "| **P1** | **Sev1** (sometimes Sev2) | Major degradation, partial outage, or high-risk enterprise issue | Rapid escalation; bridge may be required; time-boxed investigation |",
+        "1) Open/confirm SUP ticket with required fields (region, model, tier, request IDs).",
+        "**Definition:** Core production capability is down or effectively unusable for a broad customer set OR there is a severe security/compliance event requiring immediate response."
+      ]
+    }
+  ],
+  "not_selected": [
+    {
+      "doc_id": "dsid_aa532b5a3c634229b9a068654b945c6c",
+      "selection_score": 20
+    },
+    {
+      "doc_id": "dsid_12299dbfb9084473856316ff3afcbf3b",
+      "selection_score": 19
+    },
+    {
+      "doc_id": "dsid_c6a6396159964deeb021d646eaaf2b0c",
+      "selection_score": 18
+    },
+    {
+      "doc_id": "dsid_426ca69578a84dd4af512e5a2782086e",
+      "selection_score": 17
+    },
+    {
+      "doc_id": "dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "selection_score": 16
+    },
+    {
+      "doc_id": "dsid_a9d76bcb3bc1475abc9d6f8f83a6eba8",
+      "selection_score": 13
+    },
+    {
+      "doc_id": "dsid_707ad933d7fd447197439ed606abfb26",
+      "selection_score": 12
+    },
+    {
+      "doc_id": "dsid_9c63777c789c4f7db9e391024dd887ae",
+      "selection_score": 12
+    },
+    {
+      "doc_id": "dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "selection_score": 12
+    },
+    {
+      "doc_id": "dsid_302783937bc849ecb7ef7323233d1efe",
+      "selection_score": 10
+    },
+    {
+      "doc_id": "dsid_409618a3958944f9b78362ed7e01bb33",
+      "selection_score": 9
+    },
+    {
+      "doc_id": "dsid_96912c22b0b04024b573606105bd5ea0",
+      "selection_score": 8
+    },
+    {
+      "doc_id": "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+      "selection_score": 6
+    },
+    {
+      "doc_id": "dsid_91abfa2001d747b3b570e8abce00ef4d",
+      "selection_score": 4
+    },
+    {
+      "doc_id": "dsid_c1a6a71323c04c1ba5445aadea340362",
+      "selection_score": 4
+    },
+    {
+      "doc_id": "dsid_47fa00c889fb4446b0481efea384a7ce",
+      "selection_score": 2
+    },
+    {
+      "doc_id": "dsid_8779ac72d6504759b701178632772f6c",
+      "selection_score": 2
+    },
+    {
+      "doc_id": "dsid_b253f5cc715f4d47bdd578edd6f2f19e",
+      "selection_score": 2
+    }
+  ],
+  "caveats": [
+    "A cue hit is not evidence of a true dependency; it may be negated, hypothetical, or hold between things that are not both entities.",
+    "phase_g_dependency_edges is a cross-reference only. Those edges were measured as 0/45 source-supported in Phase G."
+  ]
+}

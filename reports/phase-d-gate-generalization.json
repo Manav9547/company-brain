@@ -1,0 +1,3086 @@
+{
+  "phase": "G2.3.1 Phase D",
+  "step": "workstream 3 - gate generalization on unseen documents",
+  "evaluated_at": "2026-10-17",
+  "graph": "CompanyBrainG23PilotPart3",
+  "status": "OFFLINE. No variant enabled. No gold labels exist for these documents, so no precision or recall is reported.",
+  "edges_examined": 114,
+  "impact_predicate_edges": 1,
+  "predicate_distribution": {
+    "RELATED_TO": 83,
+    "PROCURED_VIA": 3,
+    "OWNS": 6,
+    "CALLS": 3,
+    "MEMBER_OF": 18,
+    "AFFECTS": 1
+  },
+  "entity_type_distribution": {
+    "Product": 12,
+    "Record": 12,
+    "Platform": 19,
+    "System": 5,
+    "Team": 19,
+    "Process": 18,
+    "Person": 66,
+    "Role": 9,
+    "Customer": 3,
+    "Data": 24,
+    "Service": 8,
+    "Pipeline": 3,
+    "Feature": 2,
+    "Unknown": 9,
+    "Organization": 12,
+    "Component": 6,
+    "Incident": 1
+  },
+  "current_policy_admissions": 0,
+  "by_variant": {
+    "current": {
+      "gate_passes": 114,
+      "composed_eligible": 0,
+      "gate_passes_impact_predicates_only": 1
+    },
+    "strict_allowlist": {
+      "gate_passes": 9,
+      "composed_eligible": 0,
+      "gate_passes_impact_predicates_only": 0
+    },
+    "component_anchored": {
+      "gate_passes": 15,
+      "composed_eligible": 0,
+      "gate_passes_impact_predicates_only": 0
+    }
+  },
+  "divergence": {
+    "definition": "Edges where strict_allowlist and component_anchored disagree at gate level. These are the cases the choice of variant actually decides.",
+    "count": 6,
+    "examples": [
+      {
+        "triple": "Redwood -RELATED_TO-> usage",
+        "types": "Platform/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      },
+      {
+        "triple": "API -RELATED_TO-> token usage",
+        "types": "Service/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      },
+      {
+        "triple": "GCP -RELATED_TO-> entitlement name",
+        "types": "Platform/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      },
+      {
+        "triple": "AWS -RELATED_TO-> 5\u201315 minutes",
+        "types": "Platform/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      },
+      {
+        "triple": "AWS -RELATED_TO-> entitlement delays",
+        "types": "Platform/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      },
+      {
+        "triple": "AWS -RELATED_TO-> customer identifier",
+        "types": "Platform/Data",
+        "predicate": "RELATED_TO",
+        "strict": false,
+        "anchored": true
+      }
+    ]
+  },
+  "fail_closed": {
+    "count": 8,
+    "note": "Edges with a missing, Unknown or unrecognised type."
+  },
+  "impact_predicate_cases": [
+    {
+      "triple": "docs -AFFECTS-> region",
+      "types": "Record/Unknown",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "quote": "docs need to clarify what region affects.",
+      "gate": {
+        "current": true,
+        "strict_allowlist": false,
+        "component_anchored": false
+      }
+    }
+  ],
+  "rows": [
+    {
+      "triple": "Redwood Inference -RELATED_TO-> Support SLAs",
+      "types": "Product/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "This page defines Redwood Inference Support SLAs by customer tier",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Redwood Inference -PROCURED_VIA-> AWS Marketplace",
+      "types": "Product/Platform",
+      "predicate": "PROCURED_VIA",
+      "is_impact_predicate": false,
+      "quote": "Northpeak Analytics wants to purchase Redwood Inference through AWS Marketplace",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    },
+    {
+      "triple": "Hosted API -RELATED_TO-> billing",
+      "types": "System/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted API + Console + billing",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Hosted API -RELATED_TO-> Console",
+      "types": "System/System",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted API + Console + billing",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (System, System)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (System/System)"
+        }
+      }
+    },
+    {
+      "triple": "Support -OWNS-> keeping the customer looped in",
+      "types": "Team/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Support owns keeping the customer looped in.",
+      "verification_status": "source_backed",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team"
+        }
+      }
+    },
+    {
+      "triple": "Support -RELATED_TO-> SLA policy page",
+      "types": "Team/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Use P0 comms cadence from the SLA policy page.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Support -CALLS-> escalation matrix",
+      "types": "Team/Record",
+      "predicate": "CALLS",
+      "is_impact_predicate": false,
+      "quote": "Page per escalation matrix (SRE vs Platform vs Runtime)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Support -CALLS-> P-level",
+      "types": "Team/Record",
+      "predicate": "CALLS",
+      "is_impact_predicate": false,
+      "quote": "Support assigns **P-level** in Jira.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Sofia Mendes -MEMBER_OF-> Legal",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Legal (Sofia Mendes)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Jasmine Liu -MEMBER_OF-> CS",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "VP CS (Jasmine Liu)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Jasmine Liu -MEMBER_OF-> VP CS",
+      "types": "Person/Role",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "VP CS (Jasmine Liu)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Role (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Role"
+        }
+      }
+    },
+    {
+      "triple": "Rachel Kim -MEMBER_OF-> CS",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "CS lead (Rachel Kim or delegate)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Rachel Kim -MEMBER_OF-> CS lead",
+      "types": "Person/Role",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "CS lead (Rachel Kim or delegate)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Role (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Role"
+        }
+      }
+    },
+    {
+      "triple": "SRE/Engineering On-Call -OWNS-> technical mitigation, incident updates, and operational truth",
+      "types": "Role/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Owns technical mitigation, incident updates, and operational truth",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role"
+        }
+      }
+    },
+    {
+      "triple": "Enterprise CS Lead -OWNS-> customer expectation management (within contract/SLA policy)",
+      "types": "Role/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Owns customer expectation management (within contract/SLA policy)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role"
+        }
+      }
+    },
+    {
+      "triple": "Enterprise CS Lead -OWNS-> customer expectation management",
+      "types": "Role/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Owns customer expectation management (within contract/SLA policy)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role"
+        }
+      }
+    },
+    {
+      "triple": "Enterprise CS Lead -OWNS-> executive relationship management and coordination with Sales",
+      "types": "Role/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Owns executive relationship management and coordination with Sales",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role"
+        }
+      }
+    },
+    {
+      "triple": "Support Incident Lead (SIL) -OWNS-> customer-safe communications cadence",
+      "types": "Role/Process",
+      "predicate": "OWNS",
+      "is_impact_predicate": false,
+      "quote": "Owns customer-safe communications cadence (or delegates)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role"
+        }
+      }
+    },
+    {
+      "triple": "Engineering/SRE -CALLS-> Sev-level",
+      "types": "Team/Record",
+      "predicate": "CALLS",
+      "is_impact_predicate": false,
+      "quote": "Engineering/SRE assigns **Sev-level** when an incident is declared",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Platform -RELATED_TO-> SRE",
+      "types": "Platform/Team",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "involve Platform + SRE",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Customer -RELATED_TO-> AWS Marketplace",
+      "types": "Customer/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Customer prefers AWS Marketplace purchasing to simplify vendor onboarding and apply spend to AWS commitments.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Customer (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Customer"
+        }
+      }
+    },
+    {
+      "triple": "Northpeak Analytics -PROCURED_VIA-> AWS Marketplace",
+      "types": "Customer/Platform",
+      "predicate": "PROCURED_VIA",
+      "is_impact_predicate": false,
+      "quote": "Northpeak Analytics - procurement via AWS Marketplace",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Customer (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Customer"
+        }
+      }
+    },
+    {
+      "triple": "Redwood -RELATED_TO-> usage",
+      "types": "Platform/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "AWS supports that via contract terms, and we map it to your usage in Redwood.",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Data)"
+        }
+      }
+    },
+    {
+      "triple": "AWS Marketplace -PROCURED_VIA-> hosted API",
+      "types": "Platform/Service",
+      "predicate": "PROCURED_VIA",
+      "is_impact_predicate": false,
+      "quote": "start with Hosted API via Marketplace for the pilot",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Platform, Service)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Service)"
+        }
+      }
+    },
+    {
+      "triple": "Splunk -RELATED_TO-> pipeline",
+      "types": "Product/Pipeline",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Export options include API export; we also have patterns to ship into SIEM like Splunk via your pipeline.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    },
+    {
+      "triple": "Hosted -RELATED_TO-> pinned model versions",
+      "types": "Product/Feature",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted supports pinned model versions and rollout policies.",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Feature (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product, object=Feature"
+        }
+      }
+    },
+    {
+      "triple": "Fireflies.ai -RELATED_TO-> Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "types": "Unknown/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Recorded by: Fireflies.ai\nTitle: Northpeak Analytics - procurement via AWS Marketplace (security + next steps)",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: subject and object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: subject and object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Naomi Feldman -RELATED_TO-> ISO 27001",
+      "types": "Person/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Naomi Feldman: We\u2019re aligned to ISO 27001 controls; we can provide our statement and program overview.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Naomi Feldman -RELATED_TO-> Cascade",
+      "types": "Person/Team",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Naomi Feldman - Send audit log event list + required fields (actor, source IP, cluster ID, from/to versions, plan_id, result) to Cascade.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Tom Alvarez -MEMBER_OF-> FinOps",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Tom Alvarez: Tom, FinOps.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Ravi Deshpande -RELATED_TO-> \u201cIn some cases\u201d",
+      "types": "Person/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ravi Deshpande: \u201cIn some cases\u201d worries me.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Ravi Deshpande -RELATED_TO-> Encryption",
+      "types": "Person/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ravi Deshpande: Encryption: in transit and at rest. TLS versions.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Ravi Deshpande -RELATED_TO-> ISO 27001",
+      "types": "Person/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ravi Deshpande: Okay. Next: ISO 27001?",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Ravi Deshpande -MEMBER_OF-> security and risk",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Ravi Deshpande: Ravi, security and risk.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Ravi Deshpande -RELATED_TO-> Data retention",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ravi Deshpande: Data retention: do you store prompts and completions?",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Megan Cho -RELATED_TO-> Hosted",
+      "types": "Person/Product",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Megan Cho: So Hosted can\u2019t do BYOK?",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Product"
+        }
+      }
+    },
+    {
+      "triple": "Megan Cho -MEMBER_OF-> platform engineering",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Megan Cho: Hey, Megan, platform engineering.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Dana Willis -MEMBER_OF-> procurement",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Dana Willis: Hi. Dana, procurement.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Naomi -MEMBER_OF-> security team",
+      "types": "Person/Team",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Naomi from our security team may hop in",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "Naomi -RELATED_TO-> SOC 2 Type II",
+      "types": "Person/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Naomi Feldman: Yes. We\u2019re SOC 2 Type II.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Markus -RELATED_TO-> Redwood Inference",
+      "types": "Person/Organization",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Markus is on with me as well, and Naomi from our security team may hop in",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Stephanie Nguyen -MEMBER_OF-> Redwood Inference",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "This is Stephanie from Redwood",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "legal team -RELATED_TO-> order form",
+      "types": "Team/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Also our legal team likes to see something with an order form.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "hosted API -RELATED_TO-> multi-region",
+      "types": "Service/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Our hosted API runs in multiple regions.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "entitlement service -RELATED_TO-> AWS Marketplace",
+      "types": "Service/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "AWS sends an entitlement signal to our entitlement service",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Service, Platform)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Service/Platform)"
+        }
+      }
+    },
+    {
+      "triple": "Ben -RELATED_TO-> wireframes",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ben will share screenshots/wireframes.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Ben -RELATED_TO-> screenshots",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Ben will share screenshots/wireframes.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Anika -RELATED_TO-> constraints",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel will send docs and constraints.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Anika -RELATED_TO-> docs",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel will send docs and constraints.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chris Osei -RELATED_TO-> marketplace refresh",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Chris, program lead on our side for the marketplace refresh",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chris Osei -RELATED_TO-> action items",
+      "types": "Person/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Yep, and we\u2019ll capture action items.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Miguel Alvarez -MEMBER_OF-> Google Cloud Marketplace",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel are the experts on the technical billing side",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Miguel Alvarez -RELATED_TO-> constraints",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel will send docs and constraints.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Miguel Alvarez -RELATED_TO-> docs",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel will send docs and constraints.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Anika Desai -MEMBER_OF-> Google Cloud Marketplace",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Anika and Miguel are the experts on the technical billing side",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Anika Desai -RELATED_TO-> checklist",
+      "types": "Person/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Anika can share the checklist.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "Priya Shah -MEMBER_OF-> Google Cloud Marketplace",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Priya here, partner dev manager",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Ben Carter -MEMBER_OF-> Redwood Inference",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "Ben on onboarding funnel",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Ben Carter -RELATED_TO-> Redwood",
+      "types": "Person/Organization",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "subscription -> entitlement -> Redwood org provisioning",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Ben Carter -RELATED_TO-> onboarding docs page",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "we have a dedicated onboarding docs page.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Nadia Rahman -MEMBER_OF-> Redwood Inference",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "we\u2019ve got Cole and Nadia on billing and metering",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Nadia Rahman -RELATED_TO-> pipeline",
+      "types": "Person/Pipeline",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "We also emit telemetry events in our pipeline.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Nadia Rahman -RELATED_TO-> Verify telemetry events fire for retry/refresh clicks and for successful org link completion; propose dashboard for time-to-entitlement",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Nadia Rahman \u2014 Verify telemetry events fire for retry/refresh clicks and for successful org link completion; propose dashboard for time-to-e",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -MEMBER_OF-> Redwood Inference",
+      "types": "Person/Organization",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "we\u2019ve got Cole and Nadia on billing and metering",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -RELATED_TO-> Cole",
+      "types": "Person/Person",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Cole will send draft mapping + payload examples",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Person"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -RELATED_TO-> product",
+      "types": "Person/Product",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "But tokens is more straightforward given your product.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Product"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -RELATED_TO-> example payloads",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Cole will send a proposed mapping table and example payloads.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -RELATED_TO-> mapping table",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Cole will send a proposed mapping table and example payloads.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Cole Summers -RELATED_TO-> Confirm final marketplace billing dimensions displayed in internal billing catalog match AWS/GCP submission fields; share mapping table link for Docs",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Cole Summers \u2014 Confirm final marketplace billing dimensions displayed in internal billing catalog match AWS/GCP submission fields; share map",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "GCP -RELATED_TO-> marketplace",
+      "types": "Organization/Feature",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "GCP marketplace",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Organization (non_technical), object=Feature (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Organization, object=Feature"
+        }
+      }
+    },
+    {
+      "triple": "Private deployment -RELATED_TO-> Cloud Commerce metering / billing integrations",
+      "types": "Product/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted API usage-based, Dedicated capacity, and Private deployment. We want the marketplace SKUs to map cleanly to our internal billing mete",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    },
+    {
+      "triple": "Dedicated capacity -RELATED_TO-> Cloud Commerce metering / billing integrations",
+      "types": "Product/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted API usage-based, Dedicated capacity, and Private deployment. We want the marketplace SKUs to map cleanly to our internal billing mete",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    },
+    {
+      "triple": "Hosted API usage-based -RELATED_TO-> Cloud Commerce metering / billing integrations",
+      "types": "Product/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Hosted API usage-based, Dedicated capacity, and Private deployment. We want the marketplace SKUs to map cleanly to our internal billing mete",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    },
+    {
+      "triple": "Redwood -RELATED_TO-> Marketplace",
+      "types": "Customer/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "existing Redwood customers may subscribe later through marketplace for procurement reasons.",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Customer (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Customer"
+        }
+      }
+    },
+    {
+      "triple": "GCP Marketplace -RELATED_TO-> plan",
+      "types": "Platform/Product",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Subscribe to plan in GCP Marketplace using test buyer",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: object=Product"
+        }
+      }
+    },
+    {
+      "triple": "procurement -RELATED_TO-> engineering",
+      "types": "Role/Team",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Sometimes procurement buys and engineering uses.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Role (non_technical), object=Team (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Role, object=Team"
+        }
+      }
+    },
+    {
+      "triple": "API -RELATED_TO-> token usage",
+      "types": "Service/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Our API already reports token usage per request in the response metadata.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Service/Data)"
+        }
+      }
+    },
+    {
+      "triple": "Webhook -RELATED_TO-> partner API",
+      "types": "Component/Component",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Webhook we considered but didn\u2019t want to rely solely on it.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Component, Component)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Component/Component)"
+        }
+      }
+    },
+    {
+      "triple": "Redwood control plane -RELATED_TO-> inference runtime",
+      "types": "Component/Component",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "We have a diagram showing subscription -> entitlement -> Redwood control plane -> inference runtime.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Component, Component)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Component/Component)"
+        }
+      }
+    },
+    {
+      "triple": "Platform Ops -MEMBER_OF-> Elena Petrova",
+      "types": "Team/Person",
+      "predicate": "MEMBER_OF",
+      "is_impact_predicate": false,
+      "quote": "only Platform Ops can execute",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team, object=Person"
+        }
+      }
+    },
+    {
+      "triple": "Redwood -RELATED_TO-> Private upgrades",
+      "types": "Team/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Redwood reviewed planned upgrade lifecycle events",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Team (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Team"
+        }
+      }
+    },
+    {
+      "triple": "Irene -RELATED_TO-> Terraform",
+      "types": "Person/Unknown",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Terraform changes are adding an upgrade window variable.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Elena Petrova -RELATED_TO-> Splunk",
+      "types": "Person/Service",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "We use Datadog for metrics and Splunk for logs.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Elena Petrova -RELATED_TO-> Datadog",
+      "types": "Person/Service",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "We use Datadog for metrics and Splunk for logs.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Marcus Lin -RELATED_TO-> manifest signature",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "For on-prem, we\u2019re exploring signing the upgrade plan artifact itself (manifest signature).",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Marcus Lin -RELATED_TO-> auditor",
+      "types": "Person/Role",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Read-only \u201cauditor\u201d role is an option.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Role (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Role"
+        }
+      }
+    },
+    {
+      "triple": "upgrade_id -RELATED_TO-> audit events",
+      "types": "Data/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "That\u2019s the upgrade_id.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "no technical component to anchor the dependency (Data/Data are both supporting types)"
+        }
+      }
+    },
+    {
+      "triple": "Redwood -RELATED_TO-> KMS",
+      "types": "System/Service",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "So Redwood never needs your key.",
+      "verification_status": "ambiguous",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (System, Service)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (System/Service)"
+        }
+      }
+    },
+    {
+      "triple": "Ethan Park -RELATED_TO-> entitlement service",
+      "types": "Person/Service",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "That\u2019s from the entitlement service.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Dev Patel -RELATED_TO-> support call",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "support call ran over.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Markus Klein -RELATED_TO-> Provide \u2018first call\u2019 curl/SDK snippet specifically for marketplace users (includes where to find org slug + API key) to add to docs and example app",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Markus Klein \u2014 Provide \u2018first call\u2019 curl/SDK snippet specifically for marketplace users (includes where to find org slug + API key) to add t",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Elliot Price -RELATED_TO-> Add docs troubleshooting for common entitlement error codes (E_ENTITLEMENT_NOT_FOUND, E_SUBSCRIPTION_NOT_ACTIVE, E_ORG_ALREADY_LINKED) with user-facing next steps",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Elliot Price \u2014 Add docs troubleshooting for common entitlement error codes (E_ENTITLEMENT_NOT_FOUND, E_SUBSCRIPTION_NOT_ACTIVE, E_ORG_ALREAD",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Alex Martinez -RELATED_TO-> Add a marketplace onboarding doc section: \u2018Link subscription to existing org\u2019 + required roles/permissions",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Alex Martinez \u2014 Add a marketplace onboarding doc section: \u2018Link subscription to existing org\u2019 + required roles/permissions",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> Update console error copy for entitlement propagation delays: include expected wait time, refresh button, and \u2018check again later\u2019 guidance",
+      "types": "Person/Process",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Chloe Martin \u2014 Update console error copy for entitlement propagation delays: include expected wait time, refresh button, and \u2018check again la",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Process (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> base URL",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "It\u2019s pulling the org slug and the base URL.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> org slug",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "It\u2019s pulling the org slug and the base URL.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> click event",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "We added a click event",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> /onboarding/marketplace",
+      "types": "Person/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "marketplace listing sends you to this URL, /onboarding/marketplace.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> entitlement delays",
+      "types": "Person/Incident",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Chloe, update copy for entitlement delays",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Incident (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Incident"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> rw-llama-3.1-70b-instruct",
+      "types": "Person/Product",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "It\u2019s currently \u201crw-llama-3.1-70b-instruct\u201d in staging.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical), object=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person, object=Product"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> Create your first API key",
+      "types": "Person/Component",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Now we land in \u201cCreate your first API key.\u201d",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> provisioning status screen",
+      "types": "Person/Component",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Here\u2019s the provisioning status screen.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Chloe Martin -RELATED_TO-> AWS/GCP portal",
+      "types": "Person/System",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Check subscription status in AWS/GCP portal.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Person (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Person"
+        }
+      }
+    },
+    {
+      "triple": "Partnerships -RELATED_TO-> AWS/GCP submission materials",
+      "types": "Organization/Record",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Send updated onboarding narrative to Partnerships for inclusion in AWS/GCP submission materials",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Organization (non_technical), object=Record (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Organization, object=Record"
+        }
+      }
+    },
+    {
+      "triple": "docs -AFFECTS-> region",
+      "types": "Record/Unknown",
+      "predicate": "AFFECTS",
+      "is_impact_predicate": true,
+      "quote": "docs need to clarify what region affects.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "fail closed: object type is missing or Unknown"
+        }
+      }
+    },
+    {
+      "triple": "Billing catalog -RELATED_TO-> org",
+      "types": "Data/Organization",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "Billing catalog supports multiple entitlements per org.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Data (supporting), object=Organization (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: object=Organization"
+        }
+      }
+    },
+    {
+      "triple": "GCP -RELATED_TO-> entitlement name",
+      "types": "Platform/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "and in GCP it\u2019s the entitlement name.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Data)"
+        }
+      }
+    },
+    {
+      "triple": "GCP -RELATED_TO-> AWS",
+      "types": "Platform/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "GCP is typically faster.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Platform, Platform)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Platform)"
+        }
+      }
+    },
+    {
+      "triple": "AWS -RELATED_TO-> 5\u201315 minutes",
+      "types": "Platform/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "AWS can be like 5\u201315 minutes in worst case, if their side is slow.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Data)"
+        }
+      }
+    },
+    {
+      "triple": "AWS -RELATED_TO-> entitlement delays",
+      "types": "Platform/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "AWS entitlement delays are longer than GCP, in our experience.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Data)"
+        }
+      }
+    },
+    {
+      "triple": "AWS -RELATED_TO-> customer identifier",
+      "types": "Platform/Data",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "In AWS it\u2019s the customer identifier",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; object=Data (supporting) is not"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Data)"
+        }
+      }
+    },
+    {
+      "triple": "AWS -RELATED_TO-> GCP",
+      "types": "Platform/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "AWS entitlement delays are longer than GCP, in our experience.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Platform, Platform)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Platform/Platform)"
+        }
+      }
+    },
+    {
+      "triple": "entitlement sync job -RELATED_TO-> AWS",
+      "types": "Pipeline/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "entitlement sync job hasn\u2019t picked it up.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "both endpoints are technical components (Pipeline, Platform)"
+        },
+        "component_anchored": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "anchored by a technical component (Pipeline/Platform)"
+        }
+      }
+    },
+    {
+      "triple": "Redwood Hosted \u2014 Marketplace -RELATED_TO-> Marketplace",
+      "types": "Product/Platform",
+      "predicate": "RELATED_TO",
+      "is_impact_predicate": false,
+      "quote": "You\u2019re entitled to Redwood Hosted \u2014 Marketplace.",
+      "verification_status": "extracted_not_verified",
+      "current_eligible": false,
+      "variants": {
+        "current": {
+          "gate_passes": true,
+          "composed_eligible": false,
+          "reason": "current policy applies no type condition"
+        },
+        "strict_allowlist": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "requires both endpoints to be technical components; subject=Product (non_technical) is not"
+        },
+        "component_anchored": {
+          "gate_passes": false,
+          "composed_eligible": false,
+          "reason": "a non-technical endpoint can never carry a technical dependency: subject=Product"
+        }
+      }
+    }
+  ]
+}

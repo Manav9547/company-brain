@@ -1,0 +1,244 @@
+Phase G2.2 - live extraction pilot
+  graph            CompanyBrainPhaseG2Live3
+  model            gemini/gemini-3.5-flash-lite
+  prompt version   g2.2-quote-first-2
+  doc  github      dsid_5d54f5f89bbc48a5b06b8dead aggregate artifact origins into release index 
+  doc  confluence  dsid_9c8cb10d65324c03a8ededbd9 Go-Live Protocols: Cross-Org Communications & 
+  doc  confluence  dsid_dd0fe40a2c71489793d566e46 SOP: intake and coordination for customer-mana
+  doc  fireflies   dsid_3c9fe2220c204f13b878bd7d3 Northpeak Analytics - procurement via AWS Mark
+
+  protected graphs {'CompanyBrainSmokeTest': {'nodes': 9, 'edges': 12, 'relates': 5}, 'CompanyBrainBenchmark': {'nodes': 573, 'edges': 1752, 'relates': 186}}
+  existing G2 evidence records preserved: 0
+
+Ingesting 4 documents with the custom extractor...
+  [1] dsid_5d54f5f89bbc48a5b06 nodes=16  rels=32  chunks=6    38.6s
+  [2] dsid_9c8cb10d65324c03a8e nodes=43  rels=81  chunks=6    48.2s
+  [3] dsid_dd0fe40a2c71489793d nodes=7   rels=12  chunks=2    74.1s
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  [4] dsid_3c9fe2220c204f13b87 nodes=37  rels=83  chunks=14   85.1s
+
+Extraction: 83 relationship occurrences from 28 chunks in 246.0s
+
+{
+  "phase": "G2.2",
+  "run_at": "2026-10-16",
+  "graph": "CompanyBrainPhaseG2Live3",
+  "sdk_version": "1.4.0",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "embedding_model": "gemini/gemini-embedding-001",
+  "prompt_version": "g2.2-quote-first-2",
+  "documents": {
+    "requested": [
+      "dsid_5d54f5f89bbc48a5b06b8ad2d1e3e0d5",
+      "dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "dsid_3c9fe2220c204f13b878b16bd2b8e8e"
+    ],
+    "missing_from_manifest": [],
+    "ingested": [
+      "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91"
+    ],
+    "failed": [],
+    "selection_rationale": {
+      "dsid_5d54f5f89bbc48a5b06b8ad2d1e3e0d5": "explicit dependency and call language, plus entity names that also appear inside file paths (the Phase G false positive)",
+      "dsid_9c8cb10d65324c03a8ededbd98c1b058": "Redwood API and Redwood Inference together; Redwood Inference is cross-type ambiguous in the benchmark graph",
+      "dsid_dd0fe40a2c71489793d566e46e95bb93": "short operational SOP naming Hosted, Dedicated and Private as deployment tiers; membership rather than dependency",
+      "dsid_3c9fe2220c204f13b878b16bd2b8e8e": "procurement through AWS Marketplace, which must not become a runtime dependency"
+    }
+  },
+  "extraction": {
+    "chunks_processed": 28,
+    "chunks_failed_at_api": 0,
+    "relationships_returned": 83,
+    "quotes_exact_raw": 83,
+    "quotes_exact_raw_pct": 100.0,
+    "quotes_empty": 0,
+    "quotes_not_in_chunk": 0,
+    "quotes_exact_only_after_normalisation": 0,
+    "elapsed_seconds": 246.0
+  },
+  "semantic_model_quote": {
+    "quote_status": {
+      "valid": 83
+    },
+    "endpoint_binding": {
+      "both_in_sentence": 57,
+      "one_endpoint_only": 26
+    },
+    "predicate_support": {
+      "not_supported": 79,
+      "supported": 4
+    },
+    "direction": {
+      "unclear": 80,
+      "as_stated": 3
+    },
+    "entity_identity": {
+      "unambiguous": 76,
+      "ambiguous_type": 7
+    },
+    "verification_status": {
+      "extracted_not_verified": 73,
+      "source_backed": 3,
+      "ambiguous": 7
+    }
+  },
+  "semantic_fallback": {
+    "quote_status": {
+      "valid": 68
+    },
+    "endpoint_binding": {
+      "both_in_sentence": 68
+    },
+    "predicate_support": {
+      "supported": 5,
+      "not_supported": 63
+    },
+    "direction": {
+      "as_stated": 3,
+      "unclear": 65
+    },
+    "entity_identity": {
+      "unambiguous": 62,
+      "ambiguous_type": 6
+    },
+    "verification_status": {
+      "source_backed": 3,
+      "extracted_not_verified": 59,
+      "ambiguous": 6
+    }
+  },
+  "strong_impact": {
+    "model_quote_eligible": 0,
+    "fallback_eligible": 0,
+    "unsupported_admitted": 0
+  },
+  "fallback_comparison": {
+    "occurrences_total": 83,
+    "model_quote_exact": 83,
+    "fallback_candidate_found": 68,
+    "fallback_no_candidate": 15,
+    "fallback_blocked_path_or_heading": 3,
+    "fallback_ambiguous": 0
+  },
+  "persistence": {
+    "evidence_records_written": 151,
+    "fully_linked": 151,
+    "read_back_quote_identical": 151,
+    "records_before_pilot": 0,
+    "records_after_first_write": 146,
+    "records_after_identical_rewrite": 146,
+    "idempotent": true,
+    "repeated_logical_pairs": {
+      "indexer__service|CALLS|origin-mapper__service": 4,
+      "origin-mapper__service|RELATED_TO|buildkite__service": 2,
+      "origin-mapper__service|RELATED_TO|jenkins__service": 2,
+      "author__person|RELATED_TO|origin-mapper__service": 2,
+      "origin-mapper__service|RELATED_TO|eviction_rules__data": 2,
+      "origin-mapper__service|AFFECTS|artifact__product": 2,
+      "release_pipeline__pipeline|RELATED_TO|staging_bucket__system": 2,
+      "sre__team|RELATED_TO|origin_queries__data": 2,
+      "compliance_teams__team|RELATED_TO|origin_queries__data": 2,
+      "lina__person|RELATED_TO|tests__unknown": 2,
+      "zoe__person|RELATED_TO|tests__unknown": 2,
+      "redwood_inference__organization|RELATED_TO|enterprise_tenant_cutovers__process": 2,
+      "solution_engineer_(se)__role|RELATED_TO|ingress__component": 2,
+      "solution_engineer_(se)__role|RELATED_TO|api_contract_verification__process": 2,
+      "redwood_api__service|RELATED_TO|synthetic_journey__process": 2,
+      "oncall_sre__role|OWNS|live_monitoring_dashboard__component": 2,
+      "csm__role|RELATED_TO|customer-facing_status_updates__process": 2,
+      "applied_ml__team|RELATED_TO|model_quality_regression_detected__incident": 2,
+      "se__role|RELATED_TO|model_quality_regression_detected__incident": 2,
+      "se__role|RELATED_TO|safe_rollback_to_previous_routing_config__process": 2,
+      "sre_lead__role|RELATED_TO|se__role": 2,
+      "sre__role|RELATED_TO|slo_breach__incident": 2,
+      "finance_ops__team|RELATED_TO|csm__team": 2,
+      "csm__role|RELATED_TO|customer_comms__process": 2,
+      "csm__role|RELATED_TO|executive_escalation__process": 2,
+      "se__role|RELATED_TO|onboarding_technical_lead__role": 2,
+      "se__role|RELATED_TO|api_contract_signoff__process": 2,
+      "se__role|RELATED_TO|whitelist_verification__process": 2,
+      "oncall_sre__role|RELATED_TO|monitoring__process": 2,
+      "oncall_sre__role|RELATED_TO|mitigation__process": 2,
+      "oncall_sre__role|RELATED_TO|platform_config_changes__process": 2,
+      "product/applied_ml__team|RELATED_TO|model_quality_regressions__incident": 2,
+      "product/applied_ml__team|RELATED_TO|rollbacks__process": 2,
+      "finance_ops__team|RELATED_TO|post-cutover_cost_anomalies__incident": 2,
+      "finance_ops__team|RELATED_TO|quota_adjustments__process": 2,
+      "priya_patel__person|RELATED_TO|csm__role": 2,
+      "customer_success__team|RELATED_TO|support__team": 2,
+      "support__team|RELATED_TO|internal-support__record": 2,
+      "eng_platform__team|RELATED_TO|platform_ops__team": 2,
+      "redwood__platform|RELATED_TO|platform_audit_logs__data": 2,
+      "northpeak_analytics__organization|PROCURED_VIA|aws_marketplace__platform": 2,
+      "redwood_inference__product|PROCURED_VIA|aws_marketplace__platform": 2,
+      "stephanie_nguyen__person|MEMBER_OF|redwood_inference__team": 2,
+      "markus_klein__person|MEMBER_OF|redwood_inference__team": 2,
+      "naomi_feldman__person|MEMBER_OF|redwood_inference__team": 2,
+      "dana_willis__person|MEMBER_OF|northpeak_analytics__organization": 2,
+      "ravi_deshpande__person|MEMBER_OF|northpeak_analytics__organization": 2,
+      "megan_cho__person|MEMBER_OF|northpeak_analytics__organization": 2,
+      "tom_alvarez__person|MEMBER_OF|northpeak_analytics__organization": 2,
+      "naomi__person|MEMBER_OF|security_team__team": 2,
+      "megan_cho__person|MEMBER_OF|platform_engineering__team": 2,
+      "ravi_deshpande__person|MEMBER_OF|security_and_risk__team": 2,
+      "tom_alvarez__person|MEMBER_OF|finops__team": 2,
+      "legal_team__team|RELATED_TO|order_form__record": 2,
+      "entitlement_service__service|RELATED_TO|entitlement_signal__data": 2,
+      "naomi__person|RELATED_TO|help__process": 2,
+      "naomi_feldman__person|RELATED_TO|iso_27001__unknown": 2,
+      "ravi_deshpande__person|RELATED_TO|encryption__unknown": 2,
+      "megan_cho__person|RELATED_TO|hosted__product": 2,
+      "ravi_deshpande__person|RELATED_TO|data_retention__data": 2,
+      "aws_marketplace__platform|RELATED_TO|dimensions__data": 2,
+      "hosted__product|PROCURED_VIA|marketplace__platform": 2,
+      "splunk__product|RELATED_TO|pipeline__pipeline": 2,
+      "marketplace__platform|RELATED_TO|aws_terms__record": 2,
+      "naomi_feldman__person|RELATED_TO|marketplace_security_packet__record": 2,
+      "naomi_feldman__person|RELATED_TO|trust_portal_access_process__process": 2,
+      "tom__person|RELATED_TO|spend_targets__data": 2
+    },
+    "container_restart_performed": false,
+    "durability_note": "Cross-process read-back only. The container has no mounted volume, so survival across container recreation was NOT tested and must not be claimed."
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12,
+        "relates": 5
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752,
+        "relates": 186
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12,
+        "relates": 5
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752,
+        "relates": 186
+      }
+    },
+    "unchanged": true
+  },
+  "caveats": [
+    "Extraction is non-deterministic; counts describe this run.",
+    "No record is human-reviewed; every status is machine-produced.",
+    "An exact quote is not proof the predicate or direction is right."
+  ]
+}
+
+report: C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\reports\phase-g2-live-pilot.json
+ledger: C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\reports\phase-g2-live-evidence-ledger.jsonl

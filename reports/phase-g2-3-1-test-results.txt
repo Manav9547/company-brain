@@ -1,0 +1,12 @@
+Phase G2.3.1 Phase B test run - 2026-10-16
+Baseline before G2.3.1: 483 unit, 205 integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+497 passed, 1 warning in 10.55s
+
+========================== 205 integration tests RAN ==========================
+205 passed, 1 warning in 13.52s
+
+Protected graphs after Phase B:
+CompanyBrainSmokeTest: nodes=9 edges=12 docs=1 entities=6 relates=5
+CompanyBrainBenchmark: nodes=573 edges=1752 docs=30 entities=319 relates=186

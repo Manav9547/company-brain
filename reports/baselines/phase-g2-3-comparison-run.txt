@@ -1,0 +1,611 @@
+Phase G2.3 Task C - extractor comparison
+  documents      5 of 12 in the manifest
+  quote-first    CompanyBrainG23Pilot
+  default (SDK)  CompanyBrainG23Baseline
+  model          gemini/gemini-3.5-flash-lite
+    confluence  dsid_9c8cb10d65324c03a8ede Go-Live Protocols: Cross-Org Communications 
+    confluence  dsid_dd0fe40a2c71489793d56 SOP: intake and coordination for customer-ma
+    fireflies   dsid_9ed01291d81947f49500d Private upgrades technical deep dive (design
+    github      dsid_707ad933d7fd447197439 typed errors + ergonomic iterable reconnect 
+    github      dsid_302783937bc849ecb7ef7 variance-aware-autoscaler-and-intermittent-s
+
+  protected before {'CompanyBrainSmokeTest': {'nodes': 9, 'edges': 12}, 'CompanyBrainBenchmark': {'nodes': 573, 'edges': 1752}}
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+quote-first: 68 occurrences from 32 chunks in 193s
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py:190: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1119.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 405 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 448 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 618 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 456 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 444 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+Step 2 returned invalid JSON for chunk ec7a070d-0455-46a7-8d15-34dcd2ea9e10
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 834.02it/s]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 399 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 551.29it/s]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 445 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 461 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 450 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 416 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 453 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 455 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 466 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 451 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 443 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 463 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 457 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 458 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\.venv\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 440 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 10 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 7 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 1/3), retrying in 1s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed (attempt 2/3), retrying in 2s: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 12 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 13 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 14 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 15 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 16 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 17 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+
+
+LiteLLM call failed after 3 attempts: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Batch LLM item 18 failed: RateLimitError: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+Step 2 returned invalid JSON for chunk 9cc4654d-c69d-485c-a0cd-c30a57fa8bdb
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 7: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 12.704279767s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.5-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "12s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 10: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 12.789085354s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "12s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 12: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 8.491508183s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "8s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 13: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 8.496086946s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "8s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 14: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 6.940263988s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "6s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 15: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 6.449328785s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "6s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 16: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 6.44650522s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-3.5-flash-lite",
+              "location": "global"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "6s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 17: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 6.252055821s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "6s"
+      }
+    ]
+  }
+}
+
+[tenant=default trace=47995a91] Step 2 verify+rels failed for chunk 18: litellm.RateLimitError: litellm.RateLimitError: geminiException - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite\nPlease retry in 6.123455266s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-3.5-flash-lite"
+            },
+            "quotaValue": "15"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "6s"
+      }
+    ]
+  }
+}
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 704.66it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1136.85it/s]
+default    : 28 edges in 151s
+
+{
+  "phase": "G2.3",
+  "task": "C - controlled extractor comparison",
+  "run_at": "2026-10-16",
+  "sdk_version": "1.4.0",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "embedding_model": "gemini/gemini-embedding-001",
+  "prompt_version": "g2.2-quote-first-2",
+  "ontology": "build_g2_ontology() for both arms",
+  "chunking": "SDK default SentenceTokenCapChunking",
+  "document_count": 5,
+  "note_on_denominators": "The two arms are not directly comparable row for row. The quote-first arm yields one row per extracted occurrence; the default arm yields one row per merged RELATES edge, because its writer keeps no occurrence-level record. Denominators are stated separately for each.",
+  "quote_first": {
+    "graph": "CompanyBrainG23Pilot",
+    "chunks_processed": 32,
+    "chunks_failed_at_api": 0,
+    "occurrences": 68,
+    "quotes_exact": 66,
+    "elapsed_seconds": 193.1,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 5,
+      "chunks": 32,
+      "entities": 99,
+      "relates": 66
+    },
+    "validation": {
+      "graded": 68,
+      "quote_status": {
+        "valid": 66,
+        "invalid": 2
+      },
+      "endpoint_binding": {
+        "both_in_sentence": 46,
+        "one_endpoint_only": 20,
+        "neither_endpoint": 2
+      },
+      "predicate_support": {
+        "not_supported": 65,
+        "supported": 2,
+        "uncertain": 1
+      },
+      "direction": {
+        "unclear": 66,
+        "as_stated": 2
+      },
+      "entity_identity": {
+        "ambiguous_type": 10,
+        "unambiguous": 58
+      },
+      "verification_status": {
+        "ambiguous": 10,
+        "extracted_not_verified": 54,
+        "source_backed": 2,
+        "insufficient_evidence": 2
+      },
+      "strong_impact_eligible": 2,
+      "dependency_predicate_rows": 4
+    }
+  },
+  "default_extractor": {
+    "graph": "CompanyBrainG23Baseline",
+    "merged_edges": 28,
+    "facts_verbatim_in_chunk": 0,
+    "edges_with_recoverable_sentence": 12,
+    "elapsed_seconds": 151.2,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 5,
+      "chunks": 32,
+      "entities": 96,
+      "relates": 28
+    },
+    "validation": {
+      "graded": 28,
+      "quote_status": {
+        "valid": 12,
+        "missing": 16
+      },
+      "endpoint_binding": {
+        "both_in_sentence": 12,
+        "neither_endpoint": 16
+      },
+      "predicate_support": {
+        "not_supported": 28
+      },
+      "direction": {
+        "unclear": 28
+      },
+      "entity_identity": {
+        "unambiguous": 28
+      },
+      "verification_status": {
+        "extracted_not_verified": 12,
+        "insufficient_evidence": 16
+      },
+      "strong_impact_eligible": 0,
+      "dependency_predicate_rows": 1
+    },
+    "evidence_note": "The default extractor records no source quote. To avoid scoring it on absent evidence, the local sentence fallback supplied the strongest sentence from a chunk naming both endpoints -- a deliberately generous reading of its output."
+  },
+
+
+written: C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\reports\phase-g2-dependency-pilot.json

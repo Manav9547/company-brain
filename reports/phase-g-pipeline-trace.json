@@ -1,0 +1,74 @@
+{
+  "phase": "G",
+  "traced_at": "2026-10-16",
+  "graph": "CompanyBrainBenchmark",
+  "question": "Where do unsupported or incorrectly bound relationships enter the pipeline?",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Document load and chunking",
+      "introduces_defects": false,
+      "finding": "Chunks carry verbatim document text. No relationship exists yet.",
+      "measurement": "30 documents, 223 chunks, all with embeddings."
+    },
+    {
+      "stage": 2,
+      "name": "LLM relation extraction (graphrag_sdk GraphExtraction)",
+      "introduces_defects": true,
+      "severity": "root cause",
+      "finding": "The model emits ExtractedRelation(source, target, type, description). The description is free text the model writes, not a quotation. GraphExtraction._relations_to_relationships then builds r.fact as f'({source}, {type}, {target}): {description}'. Nothing checks the source chunk.",
+      "measurement": "0 of 186 edge facts are a verbatim span of any chunk naming both endpoints."
+    },
+    {
+      "stage": 3,
+      "name": "Span recording",
+      "introduces_defects": true,
+      "severity": "high",
+      "finding": "ExtractedRelation declares no spans field, so getattr(rel, 'spans', None) reads a dynamically attached attribute. Where spans exist they do not locate the relation.",
+      "measurement": "All 186 edges carry a spans property. Resolving the offsets against chunk text: 10 quote both endpoints, 42 quote one, 134 quote neither."
+    },
+    {
+      "stage": 4,
+      "name": "Graph write",
+      "introduces_defects": false,
+      "finding": "Writes faithfully what extraction produced. It cannot detect an unsupported relation."
+    },
+    {
+      "stage": 5,
+      "name": "Retrieval and impact traversal",
+      "introduces_defects": false,
+      "finding": "Traversal is restricted to dependency predicates and path shape is checked, but a traversed edge is trusted as given."
+    },
+    {
+      "stage": 6,
+      "name": "Evidence grading (Phase F endpoint binding)",
+      "introduces_defects": false,
+      "mitigates": true,
+      "finding": "Catches edges whose endpoints never share a sentence, but treats co-occurrence as the ceiling of verification. It does not test the predicate, the direction, or negation."
+    }
+  ],
+  "earliest_entry_point": {
+    "stage": 2,
+    "component": "graphrag_sdk.ingestion.extraction_strategies.graph_extraction.GraphExtraction",
+    "why": "A relationship is created from model prose with no requirement that the source text asserts it. Every later stage faithfully propagates whatever extraction decided.",
+    "fixable_without_reingestion": false
+  },
+  "why_the_fix_is_at_read_time": "Correcting stage 2 means supplying a custom ExtractionStrategy, which only changes the graph on re-ingestion. Re-ingestion is out of scope for Phase G, so the bounded fix grades existing edges at read time and records the verdict beside the graph.",
+  "span_alignment": {
+    "method": "r.spans is a JSON string mapping chunk_id to [{start,end}]. Offsets were resolved against the chunk text and the quoted substring searched for each endpoint name with word boundaries.",
+    "edges_with_spans": 186,
+    "resolvable": 186,
+    "quote_both_endpoints": 10,
+    "quote_one_endpoint": 42,
+    "quote_neither": 134,
+    "example_misalignment": {
+      "edge": "(Oncall SRE) -[OWNS]-> (Redwood API)",
+      "span_quotes": "etrics (if applicable). 4. Whitelist and firewall confirm",
+      "note": "starts mid-word and names neither endpoint"
+    }
+  },
+  "fact_verbatim_rate": {
+    "verbatim": 0,
+    "total": 186
+  }
+}

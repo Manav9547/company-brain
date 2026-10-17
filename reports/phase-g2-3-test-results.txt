@@ -1,0 +1,14 @@
+Phase G2.3 test run - 2026-10-16
+Baseline before G2.3: 455 unit, 205 integration
+
+$ python -m pytest tests/unit -q
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+483 passed, 1 warning in 12.24s
+
+$ python -m pytest tests/integration --require-graph -q
+========================== 205 integration tests RAN ==========================
+205 passed, 1 warning in 13.68s
+
+Protected graphs after G2.3:
+CompanyBrainSmokeTest: nodes=9 edges=12 docs=1 entities=6 relates=5
+CompanyBrainBenchmark: nodes=573 edges=1752 docs=30 entities=319 relates=186

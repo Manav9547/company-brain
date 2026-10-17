@@ -1,0 +1,324 @@
+{
+  "phase": "G2.3.1",
+  "step": "Phase D workstream 2 - entity type backfill",
+  "applied_at": "2026-10-17",
+  "provenance": "Types were assigned from each row's own source span and the type vocabularies declared in this repository (evidence_extraction_strategy.ENTITY_TYPES and the benchmark ontology). They are AI-assigned and NOT human confirmed.",
+  "graph_cross_check": "UNAVAILABLE. FalkorDB was unreachable when this ran, so no assignment is corroborated against ingested entity types. This is the weakest part of the backfill and should be re-checked when the database is back.",
+  "endpoint_slots_considered": 34,
+  "endpoint_slots_resolved": 14,
+  "endpoint_slots_left_unresolved": 20,
+  "rows_changed": 10,
+  "policy": [
+    "Cross-type ambiguous names stay unresolved.",
+    "Non-entities stay unresolved rather than being forced into the nearest label.",
+    "Unresolved means None, which every gate variant fails closed on."
+  ],
+  "decisions": [
+    {
+      "gold_id": "gold_a4efc7bb25552856",
+      "side": "subject",
+      "name": "Credits decisions",
+      "assigned": null,
+      "evidence": "A nominalised activity ('decisions about credits'), not a named thing in the system. Forcing 'Process' would imply a technical step; this is a commercial judgement.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_a4efc7bb25552856",
+      "side": "object",
+      "name": "contract terms",
+      "assigned": null,
+      "evidence": "Contractual content, not a system entity. No declared label fits without overstating it.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_5976f9afd3e085a4",
+      "side": "subject",
+      "name": "mitigation",
+      "assigned": null,
+      "evidence": "A generic noun in a conditional clause, not a named entity.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_5976f9afd3e085a4",
+      "side": "object",
+      "name": "config change",
+      "assigned": null,
+      "evidence": "A category of action, not a named entity.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_e06b12ba3e761f75",
+      "side": "subject",
+      "name": "Broad impact",
+      "assigned": null,
+      "evidence": "A checklist criterion heading.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_e06b12ba3e761f75",
+      "side": "object",
+      "name": "public comms",
+      "assigned": null,
+      "evidence": "An activity named inside a criterion.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_30cdd0da796d0ea9",
+      "side": "subject",
+      "name": "incident response",
+      "assigned": null,
+      "evidence": "An activity. Could be argued as Process, but the span uses it as a general practice rather than a defined procedure.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_30cdd0da796d0ea9",
+      "side": "object",
+      "name": "Engineering",
+      "assigned": "Team",
+      "evidence": "'incident response proceeds through Engineering/SRE' \u2014 an escalation destination, i.e. an organisational group.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_dabb3a19b6f28817",
+      "side": "subject",
+      "name": "Support",
+      "assigned": "Team",
+      "evidence": "Named throughout the confluence runbooks as an owning function: 'Support owns keeping the customer looped in', 'Support's responsibility is to provide an accurate timeline'. Team is declared in both the benchmark ontology and the extractor vocabulary.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_dabb3a19b6f28817",
+      "side": "object",
+      "name": "Private Deployments",
+      "assigned": "Team",
+      "evidence": "'Page immediately to Private Deployments/Platform on-call', and 'route to Private Deployments engineering' \u2014 an on-call team.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_79049f875b1832f6",
+      "side": "subject",
+      "name": "Redwood",
+      "assigned": null,
+      "evidence": "Same ambiguity as 'Redwood Inference', used as a short form for the company and for the product.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_79049f875b1832f6",
+      "side": "object",
+      "name": "log event signing",
+      "assigned": null,
+      "evidence": "A capability discussed as absent ('We do not cryptographically sign every log event today'). Naming a type for something stated not to exist would be misleading.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_7d8d68e5a92d68ea",
+      "side": "subject",
+      "name": "Redwood Inference",
+      "assigned": null,
+      "evidence": "Cross-type ambiguous in this corpus: appears as the vendor company, a Team and a Service. Phase F recorded three nodes for this name. Resolving it here would erase the ambiguity the gold set exists to record.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_7d8d68e5a92d68ea",
+      "side": "object",
+      "name": "customer data",
+      "assigned": "Data",
+      "evidence": "A data category, named as such.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_b6fb020435ac3676",
+      "side": "subject",
+      "name": "Northpeak Analytics",
+      "assigned": "Customer",
+      "evidence": "'Northpeak Analytics wants to purchase Redwood Inference through AWS Marketplace' \u2014 the buying organisation, i.e. a customer account.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_b6fb020435ac3676",
+      "side": "object",
+      "name": "AWS Marketplace",
+      "assigned": "Platform",
+      "evidence": "A procurement marketplace. 'Platform' is the extractor's declared label for marketplaces (_TYPE_SYNONYMS maps 'marketplace' -> Platform).",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_5a672a016a00fcce",
+      "side": "subject",
+      "name": "Redwood Inference",
+      "assigned": null,
+      "evidence": "Cross-type ambiguous in this corpus: appears as the vendor company, a Team and a Service. Phase F recorded three nodes for this name. Resolving it here would erase the ambiguity the gold set exists to record.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_5a672a016a00fcce",
+      "side": "object",
+      "name": "AWS Marketplace",
+      "assigned": "Platform",
+      "evidence": "A procurement marketplace. 'Platform' is the extractor's declared label for marketplaces (_TYPE_SYNONYMS maps 'marketplace' -> Platform).",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_9c4d66092de19235",
+      "side": "subject",
+      "name": "marketplace subscription",
+      "assigned": null,
+      "evidence": "A step in an arrow diagram; whether it names a record or a stage is unsettled.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_9c4d66092de19235",
+      "side": "object",
+      "name": "entitlement",
+      "assigned": null,
+      "evidence": "Same arrow diagram; same objection.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_f13189b2d41586d7",
+      "side": "subject",
+      "name": "Support",
+      "assigned": "Team",
+      "evidence": "Named throughout the confluence runbooks as an owning function: 'Support owns keeping the customer looped in', 'Support's responsibility is to provide an accurate timeline'. Team is declared in both the benchmark ontology and the extractor vocabulary.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_f13189b2d41586d7",
+      "side": "object",
+      "name": "customer communication",
+      "assigned": null,
+      "evidence": "A paraphrase of 'keeping the customer looped in'; not a span entity at all.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_22e9fe58b5d289a9",
+      "side": "subject",
+      "name": "Private control-plane components",
+      "assigned": "Component",
+      "evidence": "'the events are emitted by the Private control-plane components running in your cluster' \u2014 deployed software parts, and the span calls them components.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_22e9fe58b5d289a9",
+      "side": "object",
+      "name": "events",
+      "assigned": "Data",
+      "evidence": "Emitted records consumed downstream: 'events are emitted ... and they can be forwarded out to your SIEM'.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_babc004a482a81d6",
+      "side": "subject",
+      "name": "events",
+      "assigned": "Data",
+      "evidence": "Emitted records consumed downstream: 'events are emitted ... and they can be forwarded out to your SIEM'.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_babc004a482a81d6",
+      "side": "object",
+      "name": "Private control-plane components",
+      "assigned": "Component",
+      "evidence": "'the events are emitted by the Private control-plane components running in your cluster' \u2014 deployed software parts, and the span calls them components.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_77d9e892c2f7927d",
+      "side": "subject",
+      "name": "Dedicated",
+      "assigned": null,
+      "evidence": "Appears as a deployment tier and, in the benchmark graph, as both Service and Component. Phase F left this unresolved and nothing since has settled it.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_77d9e892c2f7927d",
+      "side": "object",
+      "name": "product surface",
+      "assigned": null,
+      "evidence": "A form field label.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_d9cfe70d8dfcb472",
+      "side": "subject",
+      "name": "Dedicated",
+      "assigned": null,
+      "evidence": "Appears as a deployment tier and, in the benchmark graph, as both Service and Component. Phase F left this unresolved and nothing since has settled it.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_d9cfe70d8dfcb472",
+      "side": "object",
+      "name": "Enterprise",
+      "assigned": null,
+      "evidence": "Used as a customer tier in a slash-joined list ('Enterprise/Dedicated/Private'). Whether it names a product tier or a customer segment is not settled by the span.",
+      "cross_type_ambiguous": false,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_ebdeb9c6ac5d3940",
+      "side": "subject",
+      "name": "Redwood Inference",
+      "assigned": null,
+      "evidence": "Cross-type ambiguous in this corpus: appears as the vendor company, a Team and a Service. Phase F recorded three nodes for this name. Resolving it here would erase the ambiguity the gold set exists to record.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_ebdeb9c6ac5d3940",
+      "side": "object",
+      "name": "Support SLAs",
+      "assigned": "Record",
+      "evidence": "'This page defines Redwood Inference Support SLAs by customer tier' \u2014 a documented policy.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    },
+    {
+      "gold_id": "gold_964e004bb81d98dc",
+      "side": "subject",
+      "name": "Redwood",
+      "assigned": null,
+      "evidence": "Same ambiguity as 'Redwood Inference', used as a short form for the company and for the product.",
+      "cross_type_ambiguous": true,
+      "resolved": false
+    },
+    {
+      "gold_id": "gold_964e004bb81d98dc",
+      "side": "object",
+      "name": "GCP Marketplace team",
+      "assigned": "Team",
+      "evidence": "The span names it 'the GCP Marketplace team' explicitly.",
+      "cross_type_ambiguous": false,
+      "resolved": true
+    }
+  ]
+}

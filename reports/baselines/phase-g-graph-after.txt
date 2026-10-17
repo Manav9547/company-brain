@@ -1,0 +1,2 @@
+CompanyBrainSmokeTest: nodes=9 edges=12 docs=1 entities=6 relates=5
+CompanyBrainBenchmark: nodes=573 edges=1752 docs=30 entities=319 relates=186

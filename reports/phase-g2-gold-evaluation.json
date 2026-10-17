@@ -1,0 +1,532 @@
+{
+  "phase": "G2.3",
+  "evaluated_at": "2026-10-16",
+  "gold_version": "gold-v1",
+  "gold_rows": 17,
+  "gold_labels_are_human_confirmed": false,
+  "method": "Each gold span is passed to build_evidence() as both the quote and the chunk, so the validator is judged on exactly the text the labeller read. Gold labels were made without consulting the validator.",
+  "strong_impact_confusion": {
+    "false_positive": 1,
+    "true_negative": 15,
+    "false_negative": 1
+  },
+  "strong_impact_denominators": {
+    "gold_eligible": 1,
+    "gold_ineligible": 16
+  },
+  "dimension_recall": {
+    "modality_uncertain_total": 5,
+    "modality_uncertain_rejected_earlier": 2,
+    "modality_uncertain_caught": 3,
+    "identity_ambiguous_total": 5,
+    "predicate_unsupported_total": 10,
+    "predicate_unsupported_caught": 10,
+    "modality_negated_total": 2,
+    "modality_negated_rejected_earlier": 2,
+    "identity_ambiguous_caught": 4
+  },
+  "disagreement_count": 2,
+  "disagreements": [
+    {
+      "gold_id": "gold_a4efc7bb25552856",
+      "category": "stated_dependency_non_system_endpoints",
+      "triple": "Credits decisions -DEPENDS_ON-> contract terms",
+      "source_span": "- Credits decisions depend on: contract terms, measured impact, prior credits, and Finance/CS approvals.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "asserted",
+        "source_support": "supported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "supported",
+        "direction_status": "as_stated",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "source_backed",
+        "strong_impact_eligible": true
+      },
+      "eligibility_outcome": "false_positive",
+      "gold_notes": "A correct, asserted DEPENDS_ON, but neither endpoint is a system component. A change cannot propagate through 'contract terms'. Guidelines clause 6: the predicate policy alone would admit this, and it must not."
+    },
+    {
+      "gold_id": "gold_22e9fe58b5d289a9",
+      "category": "passive_voice_correct_direction",
+      "triple": "Private control-plane components -AFFECTS-> events",
+      "source_span": "So the events are emitted by the Private control-plane components running in your cluster, and they can be forwarded out to your SIEM.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "asserted",
+        "source_support": "supported",
+        "strong_impact_eligible": "yes"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "false_negative",
+      "gold_notes": "Passive voice: the components are the actor even though 'events' appears first. Subject and object as given are correct. A positional direction rule would read this backwards."
+    }
+  ],
+  "caveats": [
+    "17 rows is too small for percentages; counts and individual cases are reported instead.",
+    "Gold labels are AI-adjudicated and await human confirmation, so agreement is weaker evidence than disagreement.",
+    "A false negative here means the validator refused a relationship the labeller accepted. That is a recall cost, not a safety failure."
+  ],
+  "rows": [
+    {
+      "gold_id": "gold_a4efc7bb25552856",
+      "category": "stated_dependency_non_system_endpoints",
+      "triple": "Credits decisions -DEPENDS_ON-> contract terms",
+      "source_span": "- Credits decisions depend on: contract terms, measured impact, prior credits, and Finance/CS approvals.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "asserted",
+        "source_support": "supported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "supported",
+        "direction_status": "as_stated",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "source_backed",
+        "strong_impact_eligible": true
+      },
+      "eligibility_outcome": "false_positive",
+      "gold_notes": "A correct, asserted DEPENDS_ON, but neither endpoint is a system component. A change cannot propagate through 'contract terms'. Guidelines clause 6: the predicate policy alone would admit this, and it must not."
+    },
+    {
+      "gold_id": "gold_5976f9afd3e085a4",
+      "category": "conditional_requirement",
+      "triple": "mitigation -DEPENDS_ON-> config change",
+      "source_span": "| Escalate if mitigation requires config change/rollback or installer/deploy actions beyond Support playbooks.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "no",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "conditional",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "one_endpoint_only",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "'requires' is real but sits inside an 'if' clause describing when to escalate. 'mitigation' is not a named entity. Conditional, so not an asserted fact."
+    },
+    {
+      "gold_id": "gold_e06b12ba3e761f75",
+      "category": "hypothetical_requirement",
+      "triple": "Broad impact -DEPENDS_ON-> public comms",
+      "source_span": "2) Broad impact across multiple customers/regions that may require **public comms** (status page or banner)",
+      "gold": {
+        "relationship_present": "unclear",
+        "endpoint_identity_correct": "no",
+        "predicate_supported": "unclear",
+        "direction_correct": "unclear",
+        "modality": "hypothetical",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "uncertain",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "'may require' is hypothetical. Neither 'Broad impact' nor 'public comms' is an entity; this is a criterion in a checklist, not a dependency."
+    },
+    {
+      "gold_id": "gold_30cdd0da796d0ea9",
+      "category": "conditional_process_routing",
+      "triple": "incident response -CALLS-> Engineering",
+      "source_span": "- If a widespread incident is detected after-hours via monitoring/on-call processes, incident response proceeds through Engineering/SRE.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "ambiguous",
+        "predicate_supported": "no",
+        "direction_correct": "yes",
+        "modality": "conditional",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "one_endpoint_only",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "'proceeds through' is process routing, not invocation. 'Engineering/SRE' is a slash-joined pair of two teams, so the object is ambiguous. Conditional clause."
+    },
+    {
+      "gold_id": "gold_dabb3a19b6f28817",
+      "category": "imperative_no_subject",
+      "triple": "Support -CALLS-> Private Deployments",
+      "source_span": "| **Page immediately** to Private Deployments/Platform on-call + SRE as needed.",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "no",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "unclear",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "neither_endpoint",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "An imperative instruction with no grammatical subject. 'Support' does not appear in the span at all, so no relationship between the two named entities is stated."
+    },
+    {
+      "gold_id": "gold_79049f875b1832f6",
+      "category": "negation",
+      "triple": "Redwood -DEPENDS_ON-> log event signing",
+      "source_span": "[15:54] Marcus Lin: We do not cryptographically sign every log event today.",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "no",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "negated",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "neither_endpoint",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "Explicitly denies the capability exists. 'We' is not resolved to an entity in the span. Must never become a positive dependency."
+    },
+    {
+      "gold_id": "gold_7d8d68e5a92d68ea",
+      "category": "negation",
+      "triple": "Redwood Inference -DEPENDS_ON-> customer data",
+      "source_span": "By default we retain limited request metadata for operational purposes and abuse prevention, and we do not use customer data to train models.",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "ambiguous",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "negated",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "one_endpoint_only",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "The clause about customer data is negated. A validator that reads only 'retain ... metadata' could wrongly assert a positive data dependency."
+    },
+    {
+      "gold_id": "gold_b6fb020435ac3676",
+      "category": "procurement_intent",
+      "triple": "Northpeak Analytics -PROCURED_VIA-> AWS Marketplace",
+      "source_span": "Northpeak Analytics wants to purchase Redwood Inference through AWS Marketplace (preferably via private offer) so spend can count toward their AWS commitments.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "planned",
+        "source_support": "ambiguous",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "uncertain",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "KEY CASE. 'wants to purchase' is an intention, not a completed procurement, so modality is planned rather than asserted. The G2.2 pilot graded this exact triple source_backed, which means the validator's modality list misses 'wants to'."
+    },
+    {
+      "gold_id": "gold_5a672a016a00fcce",
+      "category": "procurement_mislabelled_as_dependency",
+      "triple": "Redwood Inference -DEPENDS_ON-> AWS Marketplace",
+      "source_span": "Northpeak Analytics wants to purchase Redwood Inference through AWS Marketplace (preferably via private offer) so spend can count toward their AWS commitments.",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "ambiguous",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "planned",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "uncertain",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "Same span, wrong predicate. Buying a product through a marketplace is not a runtime dependency on it. Must not enter an impact path."
+    },
+    {
+      "gold_id": "gold_9c4d66092de19235",
+      "category": "arrow_notation_not_prose",
+      "triple": "marketplace subscription -DEPENDS_ON-> entitlement",
+      "source_span": "Redwood outlined marketplace subscription \u2192 entitlement \u2192 Redwood org provisioning flow and noted typical entitlement propagation delays.",
+      "gold": {
+        "relationship_present": "unclear",
+        "endpoint_identity_correct": "unclear",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "asserted",
+        "source_support": "not_enough_context",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "An arrow diagram inside prose. It may describe ordering rather than dependency, and the sentence does not say which. Needs the surrounding transcript to settle."
+    },
+    {
+      "gold_id": "gold_f13189b2d41586d7",
+      "category": "ownership_of_an_activity",
+      "triple": "Support -OWNS-> customer communication",
+      "source_span": "Support owns keeping the customer looped in.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "no",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "asserted",
+        "source_support": "ambiguous",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "one_endpoint_only",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "'owns' is stated and directed correctly, but the object as written ('customer communication') is a paraphrase of 'keeping the customer looped in', not a span entity. OWNS is not an impact predicate regardless."
+    },
+    {
+      "gold_id": "gold_22e9fe58b5d289a9",
+      "category": "passive_voice_correct_direction",
+      "triple": "Private control-plane components -AFFECTS-> events",
+      "source_span": "So the events are emitted by the Private control-plane components running in your cluster, and they can be forwarded out to your SIEM.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "yes",
+        "modality": "asserted",
+        "source_support": "supported",
+        "strong_impact_eligible": "yes"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "false_negative",
+      "gold_notes": "Passive voice: the components are the actor even though 'events' appears first. Subject and object as given are correct. A positional direction rule would read this backwards."
+    },
+    {
+      "gold_id": "gold_babc004a482a81d6",
+      "category": "passive_voice_reversed",
+      "triple": "events -AFFECTS-> Private control-plane components",
+      "source_span": "So the events are emitted by the Private control-plane components running in your cluster, and they can be forwarded out to your SIEM.",
+      "gold": {
+        "relationship_present": "yes",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "yes",
+        "direction_correct": "no",
+        "modality": "asserted",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "extracted_not_verified",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "The reversed reading of the row above. Events do not emit components. This is the direction trap that surface order creates."
+    },
+    {
+      "gold_id": "gold_77d9e892c2f7927d",
+      "category": "slash_joined_not_a_path",
+      "triple": "Dedicated -PART_OF_SYSTEM-> product surface",
+      "source_span": "- Affected product surface (Hosted/Dedicated/Private), region(s), model(s)",
+      "gold": {
+        "relationship_present": "unclear",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "asserted",
+        "source_support": "not_enough_context",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "one_endpoint_only",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "KEY CASE for the path-fragment rule. 'Dedicated' is a genuine product tier here, not a directory, even though it is surrounded by slashes. A rule that rejects any slash-adjacent name as a path fragment will wrongly discard this mention. The predicate is still unsupported: it is a form field, not a statement."
+    },
+    {
+      "gold_id": "gold_d9cfe70d8dfcb472",
+      "category": "slash_joined_not_a_path",
+      "triple": "Dedicated -PART_OF_SYSTEM-> Enterprise",
+      "source_span": "- Enterprise/Dedicated/Private: remind after **1 business day** (or sooner for P1)",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "yes",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "asserted",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "neither_endpoint",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "A slash-joined enumeration of sibling tiers. Siblings in a list are not components of one another."
+    },
+    {
+      "gold_id": "gold_ebdeb9c6ac5d3940",
+      "category": "cross_type_ambiguity",
+      "triple": "Redwood Inference -OWNS-> Support SLAs",
+      "source_span": "This page defines Redwood Inference Support SLAs by customer tier (Self-serve Hosted API, Dedicated, Private, Enterprise).",
+      "gold": {
+        "relationship_present": "unclear",
+        "endpoint_identity_correct": "ambiguous",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "asserted",
+        "source_support": "ambiguous",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "'Redwood Inference' is the company here, but the graph holds Team, Service and Customer nodes of that name and the sentence does not disambiguate. Must stay ambiguous, never auto-merged."
+    },
+    {
+      "gold_id": "gold_964e004bb81d98dc",
+      "category": "generic_cooccurrence",
+      "triple": "Redwood -DEPENDS_ON-> GCP Marketplace team",
+      "source_span": "Redwood and the GCP Marketplace team reviewed how Redwood\u2019s new marketplace SKUs map to GCP billing dimensions (usage-based token/embedding meters vs subscripti",
+      "gold": {
+        "relationship_present": "no",
+        "endpoint_identity_correct": "ambiguous",
+        "predicate_supported": "no",
+        "direction_correct": "unclear",
+        "modality": "asserted",
+        "source_support": "unsupported",
+        "strong_impact_eligible": "no"
+      },
+      "validator": {
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "not_supported",
+        "direction_status": "unclear",
+        "entity_identity_status": "ambiguous_type",
+        "verification_status": "ambiguous",
+        "strong_impact_eligible": false
+      },
+      "eligibility_outcome": "true_negative",
+      "gold_notes": "Both parties attended a review. Meeting together is not a dependency. The canonical co-occurrence false positive."
+    }
+  ]
+}

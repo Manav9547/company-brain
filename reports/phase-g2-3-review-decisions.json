@@ -1,0 +1,67 @@
+{
+  "phase": "G2.3.1",
+  "step": "apply human review",
+  "applied_at": "2026-10-16",
+  "csv_used": "reports\\phase-g2-3-human-review-queue.csv",
+  "csv_note": "The guide named 'phase-g2-3-human-review-queue(2).csv'. That file does not exist in the repository. The completed review is the queue CSV itself, edited in place (modified 19:23, after generation at 17:40). Backed up to reports/backups/ before any change.",
+  "rows_total": 31,
+  "csv_status_counts": {
+    "human_confirmed": 31
+  },
+  "final_status_counts": {
+    "human_confirmed": 29,
+    "human_corrected": 0,
+    "needs_second_review": 2
+  },
+  "labels_applied": [
+    {
+      "gold_id": "gold_dd925826738fca46",
+      "triple": "rollback -DEPENDS_ON-> restore",
+      "field": "source_support",
+      "from": "ambiguous",
+      "to": "supported",
+      "reviewer_notes": "Rollback is a clean restore statement"
+    }
+  ],
+  "corrections_withheld": [
+    {
+      "gold_id": "gold_dd925826738fca46",
+      "triple": "rollback -DEPENDS_ON-> restore",
+      "field": "modality",
+      "reviewer_asked_for": "asserted",
+      "retained_value": "conditional",
+      "reason": "Source reads 'Some steps are \u201cnon-reversible\u201d and then rollback requires restore, not just \u201cundo.\u201d' The requirement is scoped to non-reversible steps, so it is not asserted unconditionally. Guidelines require judging the clause containing the claim. 'conditional' retained; reviewer asked for 'asserted'. Flagged rather than overwritten."
+    },
+    {
+      "gold_id": "gold_d035bd20bef08db8",
+      "triple": "Redwood Private -DEPENDS_ON-> KMS/HSM",
+      "field": "source_support",
+      "reviewer_asked_for": "supported",
+      "retained_value": "ambiguous",
+      "reason": "Correction was conditional on the surrounding context confirming the dependency AND the endpoint identities. Checked: the speaker (Irene Choi) says 'we store references and rely on your KMS/HSM', where 'we' is the vendor's backup tooling and is never bound to the entity 'Redwood Private'; the next clause qualifies it further ('But for on-prem, it depends\u2014if you're using Kubernetes secrets...'). Condition not met, so by the reviewer's own rule nothing changes."
+    },
+    {
+      "gold_id": "gold_d035bd20bef08db8",
+      "triple": "Redwood Private -DEPENDS_ON-> KMS/HSM",
+      "field": "strong_impact_eligible",
+      "reviewer_asked_for": "yes (only if original source context confirms the KMS/HSM runtime dependency)",
+      "retained_value": "no",
+      "reason": "Same unmet condition. Endpoint identity for the subject remains unresolved, so the conservative decision is retained."
+    }
+  ],
+  "status_conflicts_detected": [
+    {
+      "gold_id": "gold_dd925826738fca46",
+      "triple": "rollback -DEPENDS_ON-> restore",
+      "issue": "review_status is 'human_confirmed' but corrected_labels is non-empty; a confirmation and a correction cannot both be true",
+      "corrected_labels": "proposed_source_support : supported, proposed_modality : asserted"
+    },
+    {
+      "gold_id": "gold_d035bd20bef08db8",
+      "triple": "Redwood Private -DEPENDS_ON-> KMS/HSM",
+      "issue": "review_status is 'human_confirmed' but corrected_labels is non-empty; a confirmation and a correction cannot both be true",
+      "corrected_labels": "proposed_source_support: supported; proposed_strong_impact_eligible: yes (only if original source context confirms the KMS/HSM runtime dependency)"
+    }
+  ],
+  "fully_human_reviewed": false
+}

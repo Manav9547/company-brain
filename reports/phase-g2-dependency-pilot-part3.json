@@ -1,0 +1,172 @@
+{
+  "phase": "G2.3",
+  "task": "C - controlled extractor comparison",
+  "run_at": "2026-10-17",
+  "sdk_version": "1.4.0",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "embedding_model": "gemini/gemini-embedding-001",
+  "prompt_version": "g2.2-quote-first-2",
+  "ontology": "build_g2_ontology() for both arms",
+  "chunking": "SDK default SentenceTokenCapChunking",
+  "documents": [
+    {
+      "doc_id": "dsid_2dc6ac1e1db14588913165002c062961",
+      "source_type": "confluence",
+      "title": "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)"
+    },
+    {
+      "doc_id": "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+      "source_type": "confluence",
+      "title": "Executive Escalation Protocol (Support/CS \u2192 Leadership)"
+    },
+    {
+      "doc_id": "dsid_b632b2d6f86f41c6820e52ae56549a35",
+      "source_type": "confluence",
+      "title": "Severity matrix and escalation triggers (Support P0\u2013P4 \u2194 Incident Sev0\u2013Sev3)"
+    },
+    {
+      "doc_id": "dsid_3c9fe2220c204f13b878bd7d3a168f91",
+      "source_type": "fireflies",
+      "title": "Northpeak Analytics - procurement via AWS Marketplace (security + next steps)"
+    },
+    {
+      "doc_id": "dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+      "source_type": "fireflies",
+      "title": "GCP Marketplace onboarding + billing review (Redwood Inference)"
+    },
+    {
+      "doc_id": "dsid_05faa1ab6427403888a06d7083c7f0a9",
+      "source_type": "fireflies",
+      "title": "Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)"
+    },
+    {
+      "doc_id": "dsid_7d9551aa21124d70b0e247c390d88622",
+      "source_type": "fireflies",
+      "title": "Marketplace onboarding walkthrough (internal dry run) \u2014 subscription \u2192 org provisioning \u2192 first key"
+    }
+  ],
+  "document_count": 7,
+  "note_on_denominators": "The two arms are not directly comparable row for row. The quote-first arm yields one row per extracted occurrence; the default arm yields one row per merged RELATES edge, because its writer keeps no occurrence-level record. Denominators are stated separately for each.",
+  "quote_first": {
+    "graph": "CompanyBrainG23PilotPart3",
+    "chunks_processed": 86,
+    "chunks_failed_at_api": 21,
+    "occurrences": 127,
+    "quotes_exact": 118,
+    "elapsed_seconds": 219.0,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 7,
+      "chunks": 86,
+      "entities": 157,
+      "relates": 114
+    },
+    "validation": {
+      "graded": 127,
+      "quote_status": {
+        "valid": 118,
+        "invalid": 9
+      },
+      "endpoint_binding": {
+        "both_in_sentence": 56,
+        "neither_endpoint": 16,
+        "one_endpoint_only": 55
+      },
+      "predicate_support": {
+        "not_supported": 124,
+        "supported": 2,
+        "uncertain": 1
+      },
+      "direction": {
+        "unclear": 126,
+        "as_stated": 1
+      },
+      "entity_identity": {
+        "ambiguous_type": 15,
+        "unambiguous": 112
+      },
+      "verification_status": {
+        "ambiguous": 15,
+        "extracted_not_verified": 102,
+        "source_backed": 1,
+        "insufficient_evidence": 9
+      },
+      "strong_impact_eligible": 0,
+      "dependency_predicate_rows": 4
+    }
+  },
+  "default_extractor": {
+    "graph": "CompanyBrainG23BaselinePart3",
+    "merged_edges": 66,
+    "facts_verbatim_in_chunk": 0,
+    "edges_with_recoverable_sentence": 29,
+    "elapsed_seconds": 157.8,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 7,
+      "chunks": 86,
+      "entities": 164,
+      "relates": 66
+    },
+    "validation": {
+      "graded": 66,
+      "quote_status": {
+        "missing": 37,
+        "valid": 29
+      },
+      "endpoint_binding": {
+        "neither_endpoint": 37,
+        "both_in_sentence": 29
+      },
+      "predicate_support": {
+        "not_supported": 65,
+        "supported": 1
+      },
+      "direction": {
+        "unclear": 65,
+        "as_stated": 1
+      },
+      "entity_identity": {
+        "unambiguous": 60,
+        "ambiguous_type": 6
+      },
+      "verification_status": {
+        "insufficient_evidence": 37,
+        "extracted_not_verified": 22,
+        "ambiguous": 6,
+        "source_backed": 1
+      },
+      "strong_impact_eligible": 0,
+      "dependency_predicate_rows": 4
+    },
+    "evidence_note": "The default extractor records no source quote. To avoid scoring it on absent evidence, the local sentence fallback supplied the strongest sentence from a chunk naming both endpoints -- a deliberately generous reading of its output."
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "unchanged": true
+  },
+  "caveats": [
+    "Extraction is non-deterministic; one run is not a rate.",
+    "Both arms are scored by the same validator, whose gold-set calibration is reported in phase-g2-gold-evaluation.json.",
+    "SDK write counters were not used; graph counts are read back."
+  ]
+}

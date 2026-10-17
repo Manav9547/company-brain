@@ -1,0 +1,157 @@
+{
+  "phase": "G2.3",
+  "task": "C - controlled extractor comparison",
+  "run_at": "2026-10-16",
+  "sdk_version": "1.4.0",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "embedding_model": "gemini/gemini-embedding-001",
+  "prompt_version": "g2.2-quote-first-2",
+  "ontology": "build_g2_ontology() for both arms",
+  "chunking": "SDK default SentenceTokenCapChunking",
+  "documents": [
+    {
+      "doc_id": "dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "source_type": "confluence",
+      "title": "Go-Live Protocols: Cross-Org Communications & Escalation"
+    },
+    {
+      "doc_id": "dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "source_type": "confluence",
+      "title": "SOP: intake and coordination for customer-managed audit log export requests"
+    },
+    {
+      "doc_id": "dsid_9ed01291d81947f49500df5fb28ab724",
+      "source_type": "fireflies",
+      "title": "Private upgrades technical deep dive (design partner) - upgrade plan, backups, rollback"
+    },
+    {
+      "doc_id": "dsid_707ad933d7fd447197439ed606abfb26",
+      "source_type": "github",
+      "title": "typed errors + ergonomic iterable reconnect API across SDKs"
+    },
+    {
+      "doc_id": "dsid_302783937bc849ecb7ef7323233d1efe",
+      "source_type": "github",
+      "title": "variance-aware-autoscaler-and-intermittent-surge-fairness"
+    }
+  ],
+  "document_count": 5,
+  "note_on_denominators": "The two arms are not directly comparable row for row. The quote-first arm yields one row per extracted occurrence; the default arm yields one row per merged RELATES edge, because its writer keeps no occurrence-level record. Denominators are stated separately for each.",
+  "quote_first": {
+    "graph": "CompanyBrainG23Pilot",
+    "chunks_processed": 32,
+    "chunks_failed_at_api": 0,
+    "occurrences": 68,
+    "quotes_exact": 66,
+    "elapsed_seconds": 193.1,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 5,
+      "chunks": 32,
+      "entities": 99,
+      "relates": 66
+    },
+    "validation": {
+      "graded": 68,
+      "quote_status": {
+        "valid": 66,
+        "invalid": 2
+      },
+      "endpoint_binding": {
+        "both_in_sentence": 46,
+        "one_endpoint_only": 20,
+        "neither_endpoint": 2
+      },
+      "predicate_support": {
+        "not_supported": 65,
+        "supported": 2,
+        "uncertain": 1
+      },
+      "direction": {
+        "unclear": 66,
+        "as_stated": 2
+      },
+      "entity_identity": {
+        "ambiguous_type": 10,
+        "unambiguous": 58
+      },
+      "verification_status": {
+        "ambiguous": 10,
+        "extracted_not_verified": 54,
+        "source_backed": 2,
+        "insufficient_evidence": 2
+      },
+      "strong_impact_eligible": 2,
+      "dependency_predicate_rows": 4
+    }
+  },
+  "default_extractor": {
+    "graph": "CompanyBrainG23Baseline",
+    "merged_edges": 28,
+    "facts_verbatim_in_chunk": 0,
+    "edges_with_recoverable_sentence": 12,
+    "elapsed_seconds": 151.2,
+    "ingest_failures": [],
+    "graph_counts_read_back": {
+      "documents": 5,
+      "chunks": 32,
+      "entities": 96,
+      "relates": 28
+    },
+    "validation": {
+      "graded": 28,
+      "quote_status": {
+        "valid": 12,
+        "missing": 16
+      },
+      "endpoint_binding": {
+        "both_in_sentence": 12,
+        "neither_endpoint": 16
+      },
+      "predicate_support": {
+        "not_supported": 28
+      },
+      "direction": {
+        "unclear": 28
+      },
+      "entity_identity": {
+        "unambiguous": 28
+      },
+      "verification_status": {
+        "extracted_not_verified": 12,
+        "insufficient_evidence": 16
+      },
+      "strong_impact_eligible": 0,
+      "dependency_predicate_rows": 1
+    },
+    "evidence_note": "The default extractor records no source quote. To avoid scoring it on absent evidence, the local sentence fallback supplied the strongest sentence from a chunk naming both endpoints -- a deliberately generous reading of its output."
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "unchanged": true
+  },
+  "caveats": [
+    "Extraction is non-deterministic; one run is not a rate.",
+    "Both arms are scored by the same validator, whose gold-set calibration is reported in phase-g2-gold-evaluation.json.",
+    "SDK write counters were not used; graph counts are read back."
+  ]
+}

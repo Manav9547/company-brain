@@ -1,0 +1,17 @@
+Phase G test run - 2026-10-16
+Baseline before Phase G: 304 unit passed; 176 integration passed, 1 skipped
+
+$ python -m pytest tests/unit -q
+........................................................................ [ 82%]
+............................................................             [100%]
+348 passed in 10.28s
+
+$ python -m pytest tests/integration --require-graph -q
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================== 188 integration tests RAN ==========================
+188 passed, 1 warning in 13.15s
+
+Graph integrity after Phase G (no mutation):
+CompanyBrainSmokeTest: nodes=9 edges=12 docs=1 entities=6 relates=5
+CompanyBrainBenchmark: nodes=573 edges=1752 docs=30 entities=319 relates=186

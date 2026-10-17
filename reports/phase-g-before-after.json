@@ -1,0 +1,56 @@
+{
+  "phase": "G",
+  "compared_at": "2026-10-16",
+  "before": "Phase F: an edge is trusted when one sentence names both endpoints.",
+  "after": "Phase G: endpoint binding, predicate support, direction and polarity graded separately.",
+  "questions": [
+    {
+      "question": "What depends on Redwood API?",
+      "answer_status": "partial",
+      "supported_paths": 4,
+      "distinct_edges": 4,
+      "edges_endpoint_bound_before": 3,
+      "edges_supported_after": 0,
+      "downgraded": [
+        {
+          "edge": "customer__customer|DEPENDS_ON|redwood_api__service",
+          "phase_g_status": "endpoint_binding_only",
+          "reason": "both endpoints appear but no DEPENDS_ON cue is present; this is co-occurrence, not a stated relationship"
+        },
+        {
+          "edge": "redwood_inference__team|DEPENDS_ON|aws_marketplace__service",
+          "phase_g_status": "insufficient_evidence",
+          "reason": "only 'AWS Marketplace' is named; a sentence naming one endpoint cannot establish a relationship between two"
+        },
+        {
+          "edge": "redwood__service|AFFECTS|customer__customer",
+          "phase_g_status": "insufficient_evidence",
+          "reason": "only 'customer' is named; a sentence naming one endpoint cannot establish a relationship between two"
+        }
+      ]
+    },
+    {
+      "question": "What depends on Origin-mapper?",
+      "answer_status": "partial",
+      "supported_paths": 2,
+      "distinct_edges": 2,
+      "edges_endpoint_bound_before": 2,
+      "edges_supported_after": 2,
+      "downgraded": []
+    },
+    {
+      "question": "What depends on Redwood?",
+      "answer_status": "abstained",
+      "supported_paths": 0,
+      "distinct_edges": 0,
+      "edges_endpoint_bound_before": 0,
+      "edges_supported_after": 0,
+      "downgraded": []
+    }
+  ],
+  "totals": {
+    "distinct_edges": 6,
+    "endpoint_bound_before": 5,
+    "supported_after": 2
+  }
+}

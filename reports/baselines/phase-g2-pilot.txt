@@ -1,0 +1,98 @@
+{
+  "phase": "G2",
+  "evaluated_at": "2026-10-16",
+  "graph": "CompanyBrainPhaseG2",
+  "method": "Deterministic fixtures, not live LLM extraction. Each case is built through build_evidence(), written through the evidence store, then re-read from a separate OS process.",
+  "cases_total": 12,
+  "cases_matching_expectation": 12,
+  "cases_mismatched": [],
+  "strong_impact_eligible": 2,
+  "false_strong_rate": {
+    "unsupported_cases": 10,
+    "admitted_to_strong_impact": 0
+  },
+  "quote_exactness": {
+    "records_with_complete_provenance": 12,
+    "claimed_valid_but_not_in_chunk": 0,
+    "correctly_marked_invalid_or_missing": 2
+  },
+  "multiplicity": {
+    "evidence_for_indexer_origin_pair": 5
+  },
+  "idempotency": {
+    "after_first_write": 12,
+    "after_identical_rewrite": 12,
+    "stable": true
+  },
+  "persistence": {
+    "rdb_save": {
+      "attempted": true,
+      "ok": true,
+      "lastsave_advanced": true
+    },
+    "records_in_graph": 12,
+    "records_read_in_fresh_process": 12,
+    "identical_across_processes": true,
+    "quotes_identical_across_processes": true,
+    "container_restart_performed": false,
+    "container_restart_note": "The FalkorDB container has no volume mounted (docker inspect Mounts: []), so recreating it would destroy the protected graphs. A restart was deliberately not performed."
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12,
+        "relates": 5
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752,
+        "relates": 186
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12,
+        "relates": 5
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752,
+        "relates": 186
+      }
+    },
+    "unchanged": true
+  },
+  "statuses": {
+    "source_backed": 2,
+    "extracted_not_verified": 4,
+    "insufficient_evidence": 2,
+    "ambiguous": 2,
+    "contradicted": 1,
+    "quarantined": 1,
+    "human_reviewed": 0
+  },
+  "caveats": [
+    "Fixtures are controlled text, not live LLM extraction, so these results measure the evidence model and store, not extraction quality.",
+    "A tiny pilot cannot support an accuracy claim.",
+    "No record is human-reviewed; every status is machine-produced."
+  ]
+}
+
+per-case:
+  ok  positive_explicit_dependency           eligible=True  source_backed
+  ok  positive_second_occurrence             eligible=True  source_backed
+  ok  negative_path_prefix_subject           eligible=False extracted_not_verified
+  ok  negative_reversed_direction            eligible=False extracted_not_verified
+  ok  negative_negation                      eligible=False contradicted
+  ok  negative_hypothetical                  eligible=False extracted_not_verified
+  ok  negative_procurement_predicate         eligible=False ambiguous
+  ok  negative_procurement_as_dependency     eligible=False ambiguous
+  ok  negative_unrelated_cooccurrence        eligible=False extracted_not_verified
+  ok  negative_quote_not_in_chunk            eligible=False insufficient_evidence
+  ok  negative_missing_quote                 eligible=False insufficient_evidence
+  ok  negative_unknown_predicate             eligible=False quarantined
+
+ledger:  C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\reports\phase-g2-evidence-ledger.jsonl
+summary: C:\Users\jinda\OneDrive - iiit-b\Desktop\CompanyBrain\reports\phase-g2-evaluation.json
