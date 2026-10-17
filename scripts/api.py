@@ -1,0 +1,344 @@
+"""Minimal FastAPI surface over the benchmark graph.
+
+    python -m uvicorn scripts.api:app --reload --port 8000
+
+Three endpoints:
+
+    GET  /health                    reachability, no secrets
+    GET  /entities/search?q=&type=  candidate entities
+    POST /investigations/impact     bounded, evidence-graded impact
+
+No caller text becomes Cypher. A question is resolved to an entity
+through the constrained resolver in ``retrieval``; only named,
+parameterized queries run against the database.
+
+Nothing here claims a component will break. Results are candidates for
+review, each carrying its supporting fact, source documents and the
+evidence level that justifies it. See docs/evidence-policy.md.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Literal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fastapi import FastAPI, HTTPException, Query  # noqa: E402
+from pydantic import BaseModel, Field  # noqa: E402
+
+from evidence import DEPENDENCY_PREDICATES  # noqa: E402
+from retrieval import (  # noqa: E402
+    DEFAULT_HOPS,
+    DEFAULT_RESULTS,
+    ENTITY_TYPES,
+    MAX_HOPS,
+    MAX_QUERY_LENGTH,
+    MAX_RESULTS,
+    GraphRetriever,
+    GraphUnavailable,
+    RetrievalError,
+)
+
+app = FastAPI(
+    title="Company Brain retrieval",
+    version="0.3.0",
+    description=(
+        "Evidence-graded dependency and impact investigation over the "
+        "EnterpriseRAG-Bench knowledge graph. A graph path is a lead to "
+        "investigate, not proof that a change will break something."
+    ),
+)
+
+_retriever: GraphRetriever | None = None
+
+
+def retriever() -> GraphRetriever:
+    global _retriever
+    if _retriever is None:
+        _retriever = GraphRetriever()
+    return _retriever
+
+
+STANDARD_LIMITATIONS = [
+    "Relationships are LLM-extracted. A Day 2 audit found one of three "
+    "sampled relationships bound to the wrong target entity, so an "
+    "'extracted_not_verified' claim may be incorrect.",
+    "The graph covers 30 of 511,962 benchmark documents, from four of "
+    "nine source types. Jira, Linear and Slack are absent.",
+    "The dataset publishes no timestamps, URLs, authors or permissions, "
+    "so none are returned.",
+    "A path is a candidate for review, never proof that a change breaks "
+    "anything.",
+]
+
+
+# -- Schemas -----------------------------------------------------------
+
+
+class EntityOut(BaseModel):
+    id: str
+    name: str
+    type: str
+    aliases: list[str] = []
+    description: str = ""
+    document_count: int = 0
+
+
+class SearchResponse(BaseModel):
+    query: str
+    count: int
+    entities: list[EntityOut]
+    limitations: list[str] = []
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok", "degraded"]
+    graph_reachable: bool
+    graph: str
+    entities: int | None = None
+    documents: int | None = None
+    relationships: int | None = None
+    detail: str | None = None
+
+
+class ImpactRequest(BaseModel):
+    entity_id: str | None = Field(
+        None, description="Resolved entity id. Preferred over `question`."
+    )
+    question: str | None = Field(
+        None,
+        max_length=MAX_QUERY_LENGTH,
+        description=(
+            "A name or short question. Resolved through entity lookup only; "
+            "never translated into Cypher."
+        ),
+    )
+    entity_type: str | None = Field(
+        None, description=f"Optional filter. One of: {', '.join(ENTITY_TYPES)}"
+    )
+    hops: int = Field(DEFAULT_HOPS, ge=1, le=MAX_HOPS)
+    limit: int = Field(DEFAULT_RESULTS, ge=1, le=MAX_RESULTS)
+    include_context: bool = Field(
+        True,
+        description=(
+            "Include one-hop weak/contextual relationships alongside "
+            "impact candidates."
+        ),
+    )
+
+
+class ImpactResponse(BaseModel):
+    query: str
+    resolved_entity: EntityOut | None = None
+    ambiguities: list[EntityOut] = []
+    impact_candidates: list[dict] = []
+    context_relationships: list[dict] = []
+    supporting_documents: list[dict] = []
+    summary: str = ""
+    limitations: list[str] = []
+
+
+# -- Error handling ----------------------------------------------------
+
+
+def _unavailable(exc: GraphUnavailable) -> HTTPException:
+    return HTTPException(
+        status_code=503,
+        detail={"error": "graph_unavailable", "message": str(exc)},
+    )
+
+
+def _bad_request(exc: RetrievalError) -> HTTPException:
+    return HTTPException(
+        status_code=400, detail={"error": "invalid_request", "message": str(exc)}
+    )
+
+
+# -- Endpoints ---------------------------------------------------------
+
+
+@app.get("/health", response_model=HealthResponse)
+def health() -> HealthResponse:
+    """Reachability and graph size. Never reports credentials."""
+    info = retriever().health()
+    return HealthResponse(
+        status="ok" if info["graph_reachable"] else "degraded", **info
+    )
+
+
+@app.get("/entities/search", response_model=SearchResponse)
+def search_entities(
+    q: str = Query(..., min_length=1, max_length=MAX_QUERY_LENGTH),
+    type: str | None = Query(None, description=f"One of: {', '.join(ENTITY_TYPES)}"),
+    limit: int = Query(DEFAULT_RESULTS, ge=1, le=MAX_RESULTS),
+) -> SearchResponse:
+    try:
+        found = retriever().search_entities(q, type, limit)
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except RetrievalError as exc:
+        raise _bad_request(exc) from exc
+
+    limitations = []
+    if not found:
+        limitations.append(
+            f"No entity matched {q!r}. The graph holds 30 of 511,962 "
+            "benchmark documents, so absence here is not absence in the corpus."
+        )
+    return SearchResponse(
+        query=q,
+        count=len(found),
+        entities=[EntityOut(**c.to_dict()) for c in found],
+        limitations=limitations,
+    )
+
+
+@app.post("/investigations/impact", response_model=ImpactResponse)
+def investigate_impact(request: ImpactRequest) -> ImpactResponse:
+    """What might be affected by a change to this entity.
+
+    Returns candidates for review. Impact candidates are restricted to
+    direction-consistent paths whose every edge is a dependency-bearing
+    predicate with a supporting fact and a reachable source document.
+    Everything else is returned separately as context.
+    """
+    if not request.entity_id and not request.question:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "invalid_request",
+                "message": "provide either 'entity_id' or 'question'",
+            },
+        )
+
+    api = retriever()
+    query_text = request.question or request.entity_id or ""
+
+    # -- resolve -------------------------------------------------------
+    try:
+        if request.entity_id:
+            entity = api.get_entity(request.entity_id)
+            if entity is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail={
+                        "error": "entity_not_found",
+                        "message": f"no entity with id {request.entity_id!r}",
+                    },
+                )
+            resolved = EntityOut(
+                id=entity["id"],
+                name=entity["name"],
+                type=entity["type"],
+                aliases=entity["aliases"],
+                description=entity["description"],
+                document_count=len(entity["document_ids"]),
+            )
+            ambiguous: list = []
+        else:
+            candidate, candidates = api.resolve(request.question, request.entity_type)
+            if candidate is None and not candidates:
+                return ImpactResponse(
+                    query=query_text,
+                    summary=(
+                        f"No entity in the graph matches {query_text!r}. No "
+                        "impact can be assessed."
+                    ),
+                    limitations=[
+                        "The entity was not found. It may exist in the wider "
+                        "corpus, which is not ingested."
+                    ]
+                    + STANDARD_LIMITATIONS,
+                )
+            if candidate is None:
+                return ImpactResponse(
+                    query=query_text,
+                    ambiguities=[EntityOut(**c.to_dict()) for c in candidates],
+                    summary=(
+                        f"{query_text!r} matches {len(candidates)} entities. "
+                        "Choose one by 'entity_id' and retry; no impact was "
+                        "assessed, to avoid picking the wrong one."
+                    ),
+                    limitations=STANDARD_LIMITATIONS,
+                )
+            resolved = EntityOut(**candidate.to_dict())
+            ambiguous = []
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except RetrievalError as exc:
+        raise _bad_request(exc) from exc
+
+    # -- retrieve ------------------------------------------------------
+    try:
+        paths = api.impact_paths(resolved.id, hops=request.hops, limit=request.limit)
+        context = (
+            api.one_hop(resolved.id, limit=request.limit)
+            if request.include_context
+            else []
+        )
+        evidence = api.evidence_for(resolved.id, limit=10)
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except RetrievalError as exc:
+        raise _bad_request(exc) from exc
+
+    impact = [p for p in paths if p["supports_impact_claim"]]
+    downgraded = [p for p in paths if not p["supports_impact_claim"]]
+
+    from evidence import claim_to_dict
+
+    weak = [
+        claim_to_dict(c)
+        for c in context
+        if not claim_to_dict(c)["supports_impact_claim"]
+    ]
+
+    limitations = list(STANDARD_LIMITATIONS)
+    if downgraded:
+        limitations.append(
+            f"{len(downgraded)} path(s) were found but excluded from impact: "
+            "their edges do not form a consistent direction, so the endpoints "
+            "share a neighbour rather than depending on one another."
+        )
+    if weak:
+        limitations.append(
+            f"{len(weak)} one-hop relationship(s) are weak or contextual "
+            "(generic RELATED_TO, or organisational rather than dependency) "
+            "and cannot support an impact claim on their own."
+        )
+    if not impact:
+        limitations.append(
+            "No dependency-bearing path was found. That is not evidence that "
+            "nothing depends on this entity -- only that this graph records "
+            f"none via {sorted(DEPENDENCY_PREDICATES)}."
+        )
+
+    if impact:
+        endpoints = sorted({p["endpoint"]["name"] for p in impact if p["endpoint"]})
+        summary = (
+            f"{len(impact)} path(s) suggest {resolved.name} is connected to "
+            f"{len(endpoints)} entit{'y' if len(endpoints) == 1 else 'ies'} "
+            f"worth reviewing: {', '.join(endpoints[:8])}"
+            f"{'...' if len(endpoints) > 8 else ''}. "
+            "These are candidates for review, not confirmed breakages; each "
+            "carries its supporting fact and source document."
+        )
+    else:
+        summary = (
+            f"No dependency-bearing path was found from {resolved.name} within "
+            f"{request.hops} hop(s). Any relationships listed under context are "
+            "too weak to support an impact claim."
+        )
+
+    return ImpactResponse(
+        query=query_text,
+        resolved_entity=resolved,
+        ambiguities=ambiguous,
+        impact_candidates=impact,
+        context_relationships=weak,
+        supporting_documents=evidence,
+        summary=summary,
+        limitations=limitations,
+    )

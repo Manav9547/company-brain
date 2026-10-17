@@ -28,3 +28,8 @@ pytest==9.1.1
 # HTTP range requests, so the 1.4 GB corpus is never downloaded whole.
 pyarrow==26.0.0
 fsspec==2026.9.0
+
+# Day 3: retrieval API.
+fastapi==0.143.2
+uvicorn==0.54.0
+httpx==0.28.1

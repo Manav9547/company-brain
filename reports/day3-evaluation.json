@@ -1,0 +1,425 @@
+{
+  "graph": "CompanyBrainBenchmark",
+  "benchmark_questions": [
+    {
+      "question_id": "qst_0025",
+      "question_type": "basic",
+      "question": "In the enterprise tenant cutover go-live runbook, what latency threshold triggers escalation based on the 95th percentile being too high, and how long does it need to be sustained?",
+      "expected_doc_ids": [
+        "dsid_9c8cb10d65324c03a8ededbd98c1b058"
+      ],
+      "expected_graph_ids": [
+        "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
+      ],
+      "linked_entities": [],
+      "retrieved_document_ids": [],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
+      ],
+      "claims_checked": 0,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": true,
+      "gold_answer": "Escalation is triggered if P95 latency exceeds 2000 ms and stays above that level for 10 minutes."
+    },
+    {
+      "question_id": "qst_0033",
+      "question_type": "basic",
+      "question": "In the security review meeting about private cloud upgrades for a financial services customer, what was the stated minimum audit log retention period they wanted?",
+      "expected_doc_ids": [
+        "dsid_05faa1ab6427403888a06d7083c7f0a9"
+      ],
+      "expected_graph_ids": [
+        "erb:fireflies:dsid_05faa1ab6427403888a06d7083c7f0a9"
+      ],
+      "linked_entities": [
+        {
+          "id": "private__service",
+          "name": "Private",
+          "type": "Service",
+          "documents": [
+            "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+            "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+          ]
+        },
+        {
+          "id": "private__component",
+          "name": "Private",
+          "type": "Component",
+          "documents": [
+            "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91"
+          ]
+        }
+      ],
+      "retrieved_document_ids": [
+        "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+      ],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:fireflies:dsid_05faa1ab6427403888a06d7083c7f0a9"
+      ],
+      "claims_checked": 4,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": false,
+      "gold_answer": "Cascade stated they need audit logs retained for 400 days (ideally in an immutable store)."
+    },
+    {
+      "question_id": "qst_0041",
+      "question_type": "basic",
+      "question": "In the security review call about buying an LLM inference service through AWS Marketplace, what was said about whether cross-region failover is enabled by default for the hosted endpoint?",
+      "expected_doc_ids": [
+        "dsid_862bb899faac43feab4f92a12d320e7c"
+      ],
+      "expected_graph_ids": [
+        "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c"
+      ],
+      "linked_entities": [
+        {
+          "id": "hosted__service",
+          "name": "Hosted",
+          "type": "Service",
+          "documents": [
+            "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+            "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+            "erb:fireflies:dsid_7d9551aa21124d70b0e247c390d88622",
+            "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c"
+          ]
+        },
+        {
+          "id": "hosted__component",
+          "name": "Hosted",
+          "type": "Component",
+          "documents": [
+            "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91"
+          ]
+        }
+      ],
+      "retrieved_document_ids": [
+        "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "erb:fireflies:dsid_7d9551aa21124d70b0e247c390d88622",
+        "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c"
+      ],
+      "document_recall_hit": true,
+      "missing_expected_documents": [],
+      "claims_checked": 8,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": false,
+      "gold_answer": "They said cross-region failover (cross-region fallback) is not enabled by default for the hosted regional endpoint-requests are processed in the selected region unless the customer explicitly turns on cross-region fallback."
+    },
+    {
+      "question_id": "qst_0074",
+      "question_type": "basic",
+      "question": "How does the new v1 chat compatibility layer handle invalid tool or function schemas, and what HTTP status does it return when validation fails?",
+      "expected_doc_ids": [
+        "dsid_8779ac72d6504759b701178632772f6c"
+      ],
+      "expected_graph_ids": [
+        "erb:github:dsid_8779ac72d6504759b701178632772f6c"
+      ],
+      "linked_entities": [],
+      "retrieved_document_ids": [],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:github:dsid_8779ac72d6504759b701178632772f6c"
+      ],
+      "claims_checked": 0,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": true,
+      "gold_answer": "The compatibility layer validates forced tool/function calls against the registered schemas and fails closed if the schema is invalid. On validation failure, it returns an HTTP 422 with a structured error payload (and emits a telemetry event)."
+    },
+    {
+      "question_id": "qst_0089",
+      "question_type": "basic",
+      "question": "What are the three runtime precision settings introduced for controlling fp32 vs lower precision execution, and what does each mode allow?",
+      "expected_doc_ids": [
+        "dsid_426ca69578a84dd4af512e5a2782086e"
+      ],
+      "expected_graph_ids": [
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e"
+      ],
+      "linked_entities": [
+        {
+          "id": "runtime__service",
+          "name": "runtime",
+          "type": "Service",
+          "documents": [
+            "erb:github:dsid_426ca69578a84dd4af512e5a2782086e"
+          ]
+        }
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e"
+      ],
+      "document_recall_hit": true,
+      "missing_expected_documents": [],
+      "claims_checked": 2,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": false,
+      "gold_answer": "The PR introduces three precision modes: **strict** (fp32 only), **balanced** (fp16 allowed but only under strict runtime validators), and **aggressive** (fp16/int8 allowed once the deployment has warmed and validators have a recent success window)."
+    },
+    {
+      "question_id": "qst_0125",
+      "question_type": "basic",
+      "question": "What is the formula used by the new autoscaling approach that combines a high-percentile request rate with request variability to compute effective demand, including the default weights?",
+      "expected_doc_ids": [
+        "dsid_302783937bc849ecb7ef7323233d1efe"
+      ],
+      "expected_graph_ids": [
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe"
+      ],
+      "linked_entities": [],
+      "retrieved_document_ids": [],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe"
+      ],
+      "claims_checked": 0,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": true,
+      "gold_answer": "Effective demand is computed as: effective_demand = alpha * p95_rate + beta * sqrt(variance), with default weights alpha = 1.0 and beta = 0.5."
+    },
+    {
+      "question_id": "qst_0189",
+      "question_type": "semantic",
+      "question": "In our offline installer release process, how do we expose per-component supply chain provenance so an operator can see which build system and commit produced each piece and optionally enforce that missing or bad attestations fail the index step?",
+      "expected_doc_ids": [
+        "dsid_5d54f5f89bbc48a5b06b8dead39729b3"
+      ],
+      "expected_graph_ids": [
+        "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3"
+      ],
+      "linked_entities": [],
+      "retrieved_document_ids": [],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3"
+      ],
+      "claims_checked": 0,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": true,
+      "gold_answer": "We extend the private-installer release index (schema v2) to include an per-artifact `origins` block that records the source repo, build system/job ID, build commit, and optional SBOM/cosign references, populated by the indexer querying an origin-mapper service and cross-referencing artifact digests to upstream build metadata. The indexer verifies cosign signatures on the origin blobs and records the verification result, and operators can make failed/missing origin verification a hard failure by running the indexer with `--enforce-origin-verification`."
+    },
+    {
+      "question_id": "qst_0232",
+      "question_type": "semantic",
+      "question": "In our agent runtime, parallel tool responses sometimes stomp each other and the final structured payload varies run to run; where is the proposal that adds a deterministic way to combine overlapping JSON outputs plus per-invocation jittered exponential retry limits to prevent retry storms?",
+      "expected_doc_ids": [
+        "dsid_b253f5cc715f4d47bdd578edd6f2f19e"
+      ],
+      "expected_graph_ids": [
+        "erb:github:dsid_b253f5cc715f4d47bdd578edd6f2f19e"
+      ],
+      "linked_entities": [],
+      "retrieved_document_ids": [],
+      "document_recall_hit": false,
+      "missing_expected_documents": [
+        "erb:github:dsid_b253f5cc715f4d47bdd578edd6f2f19e"
+      ],
+      "claims_checked": 0,
+      "claims_without_fact": 0,
+      "claims_without_provenance": 0,
+      "abstained": true,
+      "gold_answer": "It's in the proposal/PR titled \"tool-result-merge-policy-and-exponential-backoff-for-parallel-calls,\" which introduces deterministic tool result merge policies (including depth-aware merge_patch) and a per-invocation RetryPolicy with jittered exponential backoff and an overall retry_budget_ms to prevent retry storms."
+    }
+  ],
+  "behaviour_cases": [
+    {
+      "case": "direct_relationship",
+      "input": "Redwood API",
+      "passed": true,
+      "detail": "2 one-hop dependency relationship(s), all with facts",
+      "sample": [
+        {
+          "source": {
+            "id": "redwood_api__service",
+            "name": "Redwood API",
+            "type": "Service"
+          },
+          "target": {
+            "id": "redwood_inference__team",
+            "name": "Redwood Inference",
+            "type": "Team"
+          },
+          "rel_type": "PART_OF_SYSTEM",
+          "physical_type": "RELATES",
+          "fact": "(Redwood API, PART_OF_SYSTEM, Redwood Inference): Redwood API is a core system endpoint evaluated during Redwood Inference synthetic journey sanity checks.",
+          "evidence_level": "extracted_not_verified",
+          "evidence_reasons": [
+            "a supporting sentence and source document exist for 'PART_OF_SYSTEM', but the entity binding has not been independently verified"
+          ],
+          "supports_impact_claim": true,
+          "provenance": {
+            "document_ids": [
+              "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
+            ],
+            "source_types": [
+              "confluence"
+            ],
+            "document_titles": [
+              "Go-Live Protocols: Cross-Org Communications & Escalation"
+            ]
+          }
+        },
+        {
+          "source": {
+            "id": "customer__customer",
+            "name": "customer",
+            "type": "Customer"
+          },
+          "target": {
+            "id": "redwood_api__service",
+            "name": "Redwood API",
+            "type": "Service"
+          },
+          "rel_type": "DEPENDS_ON",
+          "physical_type": "RELATES",
+          "fact": "(Customer, DEPENDS_ON, Redwood API): The customer synthetic journey sends requests to the Redwood API as part of the sanity check.",
+          "evidence_level": "extracted_not_verified",
+          "evidence_reasons": [
+            "a supporting sentence and source document exist for 'DEPENDS_ON', but the entity binding has not been independently verified"
+          ],
+          "supports_impact_claim": true,
+          "provenance": {
+            "document_ids": [
+              "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+              "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+              "erb:confluence:dsid_409618a3958944f9b78362ed7e01bb33",
+              "erb:confluence:dsid_b632b2d6f86f41c6820e52ae56549a35",
+              "erb:confluence:dsid_12299dbfb9084473856316ff3afcbf3b"
+            ],
+            "source_types": [
+              "confluence"
+            ],
+            "document_titles": [
+              "Go-Live Protocols: Cross-Org Communications & Escalation",
+              "SOP: intake and coordination for customer-managed audit log export requests",
+              "Dedicated Throughput SLO Escalation Playbook",
+              "Severity matrix and escalation triggers (Support P0–P4 ↔ Incident Sev0–Sev3)",
+              "Workaround: Private installer upgrade stuck at \"Running migrations\""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "multi_hop_path",
+      "input": "Redwood API (2 hops)",
+      "passed": true,
+      "detail": "2 direction-consistent 2-hop path(s); 10 path(s) downgraded",
+      "sample": [
+        {
+          "chain": [
+            "Redwood API",
+            "Redwood Inference",
+            "AWS Marketplace"
+          ],
+          "rel_types": [
+            "PART_OF_SYSTEM",
+            "DEPENDS_ON"
+          ],
+          "shape": "chain"
+        },
+        {
+          "chain": [
+            "Redwood API",
+            "customer",
+            "Redwood"
+          ],
+          "rel_types": [
+            "DEPENDS_ON",
+            "AFFECTS"
+          ],
+          "shape": "chain"
+        }
+      ]
+    },
+    {
+      "case": "missing_entity",
+      "input": "zzz-no-such-entity-zzz",
+      "passed": true,
+      "detail": "resolver returned no entity and no candidates"
+    },
+    {
+      "case": "ambiguous_entity",
+      "input": "Redwood Inference",
+      "passed": true,
+      "detail": "3 candidates returned without choosing: Redwood Inference (Team), Redwood Inference (Service), Redwood Inference (Customer)"
+    },
+    {
+      "case": "related_to_not_a_dependency",
+      "input": "all RELATED_TO edges around 'Redwood*'",
+      "passed": true,
+      "detail": "22 RELATED_TO edge(s) examined; 0 marked impact-eligible (must be 0)",
+      "sample": [
+        {
+          "triple": "Maya Patel -[RELATED_TO]-> Redwood",
+          "evidence_level": "weak_contextual",
+          "reason": "semantic type 'RELATED_TO' is generic and cannot support a dependency claim"
+        },
+        {
+          "triple": "Ravi Menon -[RELATED_TO]-> Redwood",
+          "evidence_level": "weak_contextual",
+          "reason": "semantic type 'RELATED_TO' is generic and cannot support a dependency claim"
+        }
+      ]
+    },
+    {
+      "case": "known_wrong_target_excluded",
+      "input": "(Oncall SRE) -[OWNS]-> (Redwood API)",
+      "passed": true,
+      "detail": "the Day 2 audit found this edge's target wrong (the source says Oncall SRE owns the monitoring dashboard, not the API). It is excluded from impact results because OWNS is not a dependency predicate.",
+      "sample": [
+        {
+          "source": {
+            "id": "oncall_sre__team",
+            "name": "Oncall SRE",
+            "type": "Team"
+          },
+          "target": {
+            "id": "redwood_api__service",
+            "name": "Redwood API",
+            "type": "Service"
+          },
+          "rel_type": "OWNS",
+          "physical_type": "RELATES",
+          "fact": "(Oncall SRE, OWNS, Redwood API): The Oncall SRE owns the live monitoring dashboard tracking Redwood API performance metrics.",
+          "evidence_level": "extracted_not_verified",
+          "evidence_reasons": [
+            "a supporting sentence and source document exist for 'OWNS', but the entity binding has not been independently verified"
+          ],
+          "supports_impact_claim": false,
+          "provenance": {
+            "document_ids": [
+              "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
+            ],
+            "source_types": [
+              "confluence"
+            ],
+            "document_titles": [
+              "Go-Live Protocols: Cross-Org Communications & Escalation"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "document_recall_hits": 2,
+    "questions": 8,
+    "abstentions": 5,
+    "claims_inspected": 14,
+    "claims_without_fact": 0,
+    "claims_without_provenance": 0,
+    "behaviour_passed": 6,
+    "behaviour_total": 6
+  }
+}
