@@ -1,0 +1,46 @@
+========================================================================
+Day 4 evaluation
+========================================================================
+
+Metrics are reported separately. The behaviour pass rate is NOT
+answer accuracy: this layer returns evidence, not prose answers.
+
+------------------------------------------------------------------------
+Benchmark questions (content mode)
+------------------------------------------------------------------------
+qst_0025 [basic] MISS  status=partial
+qst_0033 [basic] MISS  status=partial
+qst_0041 [basic] HIT rank 1  status=partial
+qst_0074 [basic] HIT rank 1  status=partial
+qst_0089 [basic] HIT rank 1  status=partial
+qst_0125 [basic] HIT rank 1  status=partial
+qst_0189 [semantic] HIT rank 1  status=partial
+qst_0232 [semantic] MISS  status=partial
+
+------------------------------------------------------------------------
+Day 4 required cases
+------------------------------------------------------------------------
+  [PASS] technical_content    10 passage(s) with provenance
+  [PASS] multi_hop_impact     1 multi-hop chain(s); evidence on every edge=True
+  [PASS] unanswerable         answer_status=abstained
+  [PASS] ambiguous_entity     3 candidates, no impact assessed
+
+========================================================================
+Metrics, reported separately
+========================================================================
+  document recall (top 5)        5/8   (Day 3 graph-only: 2/8)
+  top-1 document precision       5/8
+  behaviour-test pass rate       4/4   (NOT answer accuracy)
+  unsupported claims             0
+  evidence integrity problems    0
+  correct abstentions            1/1
+  benchmark questions abstained  0/8
+
+Limitations
+  - Lexical retrieval finds wording, not meaning. A passage that
+    answers in different words is missed.
+  - Nothing here judges whether a retrieved passage actually
+    answers the question. That needs a human or a separate eval.
+  - Twelve questions is a smoke evaluation, not a benchmark result.
+
+Written to reports\baselines\phase-a-evaluation.json

@@ -1,0 +1,4 @@
+  graphs: ['CompanyBrainSmokeTest', 'CompanyBrainSmokeTest__ontology', 'CompanyBrainBenchmark', 'CompanyBrainBenchmark__ontology']
+  smoke fingerprint (n,e,d,ent,tri): (9, 12, 1, 6, 5)  matches 9/12/1/6/5: True
+  benchmark: docs=30 chunks=223 entities=319 RELATES=186
+  dependency-predicate edges: 45

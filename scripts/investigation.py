@@ -36,6 +36,87 @@ from retrieval import (  # noqa: E402
 )
 
 
+def mentions(text: str, name: str) -> bool:
+    """Whether `text` names `name`, respecting word boundaries.
+
+    Naive substring matching over-matches badly on short entity names:
+    "Hosted" appears inside "hosted service", "SRE" inside "SREs",
+    "Private" inside "Private Deployments". Each of those is a
+    different entity in this graph, so a substring hit would invent
+    co-occurrence that the source does not support.
+
+    Boundaries are non-word characters, so punctuation and angle
+    brackets still delimit a match ("<customer>" matches "customer").
+    """
+    if not name or not text:
+        return False
+    return re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text, re.IGNORECASE) is not None
+
+
+def find_mention(text: str, name: str) -> int:
+    """Offset of the first word-boundary mention, or -1."""
+    if not name or not text:
+        return -1
+    found = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text, re.IGNORECASE)
+    return found.start() if found else -1
+
+
+# A lexical hit is not relevance. The audit found qst_0025 returning a
+# passage about autoscaling variance and qst_0033 one about P0/P1
+# severity -- neither related to its question -- while the response
+# still reported `partial`, implying the source answered.
+#
+# The gate below is deliberately weak rather than strict: it asks only
+# that a passage carry at least one *distinctive* query term. That
+# still admits paraphrases of the surrounding sentence, which a
+# stricter "must contain the answer" rule would reject. Requiring a
+# question's exact words would be brittle and would discard correct
+# paraphrased evidence.
+MIN_SPECIFIC_TERMS_FOR_RELEVANCE = 1
+
+# Share of the question's distinctive terms a passage must carry.
+#
+# HONESTY NOTE: this threshold is *tuned*, not derived. Measured term
+# coverage of the top passage across the eight benchmark questions:
+#
+#     answer-bearing   qst_0074 0.38  qst_0089 0.45
+#                      qst_0125 0.38  qst_0189 0.35
+#     not answer-bearing
+#                      qst_0025 0.17  qst_0232 0.14
+#                      qst_0041 0.29  qst_0033 0.36
+#
+# 0.30 keeps all four answer-bearing cases and rejects three of the
+# four others; qst_0033 (0.36) still passes. Eight observations with
+# one known misclassification is weak evidence for any cutoff, so this
+# is a conservative heuristic to stop the worst overclaiming, not a
+# calibrated relevance model. It should be revisited against a larger
+# question set, and it is a prime candidate for replacement by
+# semantic scoring over the existing chunk vector index.
+MIN_TERM_COVERAGE_FOR_RELEVANCE = 0.30
+
+
+def term_coverage(item, total_specific: int) -> float:
+    """Fraction of the question's distinctive terms present in a passage."""
+    if total_specific <= 0:
+        return 0.0
+    return len(item.specific_terms_matched) / total_specific
+
+
+def relevant_evidence(items, total_specific: int) -> list:
+    """Passages carrying enough of the question to address it.
+
+    Deliberately permissive about wording: it counts distinctive query
+    terms, not the answer, so a passage that paraphrases the answer
+    still qualifies as long as it is about the right subject.
+    """
+    return [
+        item
+        for item in items
+        if len(item.specific_terms_matched) >= MIN_SPECIFIC_TERMS_FOR_RELEVANCE
+        and term_coverage(item, total_specific) >= MIN_TERM_COVERAGE_FOR_RELEVANCE
+    ]
+
+
 class Mode(str, Enum):
     CONTENT = "content"
     IMPACT = "impact"
@@ -46,6 +127,19 @@ class AnswerStatus(str, Enum):
     ANSWERED = "answered"
     PARTIAL = "partial"
     ABSTAINED = "abstained"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    """Passages were retrieved but none carries a distinctive query
+    term, so nothing here can be said to address the question."""
+
+
+class RetrievalOutcome(str, Enum):
+    """Why an answer status was reached. Reported for evaluation."""
+
+    NO_MATCH = "no_match"
+    IRRELEVANT_MATCH = "irrelevant_match"
+    RELEVANT_PASSAGE = "relevant_passage"
+    AMBIGUOUS_ENTITY = "ambiguous_entity"
+    GENERIC_QUERY = "generic_query"
 
 
 class ClaimStatus(str, Enum):
@@ -139,9 +233,10 @@ class InvestigationService:
     def _content(self, question: str, max_results: int) -> ContentResult:
         return self.api.search_content(question, limit=max_results)
 
-    def _content_claims(self, result: ContentResult) -> list[Claim]:
+    def _content_claims_from(self, items) -> list[Claim]:
+        """Claims for passages that passed the relevance gate."""
         claims: list[Claim] = []
-        for item in result.evidence[:5]:
+        for item in items[:5]:
             if item.status.value == "incomplete":
                 continue
             qualifier_note = (
@@ -221,24 +316,52 @@ class InvestigationService:
         ]
         return resolved, candidates, paths, [c for c in context if not c["supports_impact_claim"]]
 
-    def _impact_claims(self, paths, evidence_by_edge) -> list[Claim]:
+    def _impact_claims(
+        self, paths, evidence_by_edge, shows_relationship
+    ) -> list[Claim]:
+        """One claim per impact path, graded by its weakest hop.
+
+        A claim is only as good as the worst-evidenced edge in its
+        chain. A path where some hop has context but no sentence naming
+        both endpoints is reported as a hypothesis, not as an
+        extraction-backed finding -- citing it otherwise is exactly the
+        overclaim the audit found.
+        """
         claims: list[Claim] = []
         for path in paths:
             if not path["supports_impact_claim"]:
                 continue
             names = [n["name"] for n in path["entities"]]
-            ids = [
-                evidence_by_edge.get(
-                    f"{rel['source']['id']}|{rel['rel_type']}|{rel['target']['id']}"
-                )
+            keys = [
+                f"{rel['source']['id']}|{rel['rel_type']}|{rel['target']['id']}"
                 for rel in path["relationships"]
             ]
-            ids = [i for i in ids if i]
-            status = (
-                ClaimStatus.EXTRACTED_NOT_VERIFIED
-                if ids
-                else ClaimStatus.INFERRED_HYPOTHESIS
-            )
+            ids = [evidence_by_edge[k] for k in keys if k in evidence_by_edge]
+            shown = sum(1 for k in keys if shows_relationship.get(k))
+            total = len(keys)
+
+            if total and shown == total:
+                status = ClaimStatus.EXTRACTED_NOT_VERIFIED
+                evidence_note = (
+                    f"All {total} edge(s) cite a sentence naming both "
+                    "endpoints. That locates each pair in the source; it "
+                    "does not establish the predicate or direction."
+                )
+            elif ids:
+                status = ClaimStatus.INFERRED_HYPOTHESIS
+                evidence_note = (
+                    f"Only {shown} of {total} edge(s) cite a sentence naming "
+                    "both endpoints. The remaining hop(s) have verbatim "
+                    "context but nothing showing the relationship, so this "
+                    "chain is a hypothesis."
+                )
+            else:
+                status = ClaimStatus.INFERRED_HYPOTHESIS
+                evidence_note = (
+                    "No source passage was recoverable for this path, so it "
+                    "is a hypothesis only."
+                )
+
             claims.append(
                 Claim(
                     text=(
@@ -249,13 +372,7 @@ class InvestigationService:
                     evidence_ids=ids,
                     detail=(
                         f"Path shape {path['path_shape']}; every edge uses a "
-                        f"dependency predicate. "
-                        + (
-                            "Each edge cites a source passage."
-                            if ids
-                            else "No source passage was recoverable for this "
-                            "path, so it is a hypothesis only."
-                        )
+                        f"dependency predicate. {evidence_note}"
                     ),
                 )
             )
@@ -299,7 +416,6 @@ class InvestigationService:
 
         if run_content:
             content_result = self._content(question, limit)
-            claims.extend(self._content_claims(content_result))
 
         if run_impact:
             resolved, candidates, paths, context = self._impact(
@@ -309,6 +425,7 @@ class InvestigationService:
         # Attach a source passage to every impact edge, so an impact
         # claim can cite evidence ids just as a content claim does.
         evidence_by_edge: dict[str, str] = {}
+        shows_relationship: dict[str, bool] = {}
         edge_evidence: list[dict] = []
         for path in paths:
             for rel in path["relationships"]:
@@ -320,20 +437,54 @@ class InvestigationService:
                     passage = self._edge_passage(rel)
                     if passage:
                         evidence_by_edge[key] = passage["evidence_id"]
+                        shows_relationship[key] = passage["shows_relationship"]
                         edge_evidence.append(passage)
                 rel["evidence_id"] = evidence_by_edge.get(key)
-        claims.extend(self._impact_claims(paths, evidence_by_edge))
+                rel["evidence_shows_relationship"] = shows_relationship.get(key, False)
+        claims.extend(
+            self._impact_claims(paths, evidence_by_edge, shows_relationship)
+        )
+
+        for path in paths:
+            rels = path["relationships"]
+            shown = sum(1 for r in rels if r.get("evidence_shows_relationship"))
+            path["edges_with_relationship_evidence"] = shown
+            path["edge_count"] = len(rels)
+            path["fully_evidenced"] = bool(rels) and shown == len(rels)
 
         impact_claims = [c for c in claims if c.status is not ClaimStatus.WEAK_CONTEXTUAL]
-        has_content = bool(content_result and content_result.evidence)
+
+        retrieved = list(content_result.evidence) if content_result else []
+        total_specific = (
+            len(content_result.terms.specific) if content_result else 0
+        )
+        relevant = relevant_evidence(retrieved, total_specific)
+        has_content = bool(relevant)
         has_impact = any(p["supports_impact_claim"] for p in paths)
 
-        if not has_content and not has_impact:
-            status = AnswerStatus.ABSTAINED
-        elif has_content and has_impact:
-            status = AnswerStatus.ANSWERED
+        if content_result:
+            claims = self._content_claims_from(relevant) + claims
+
+        if candidates:
+            outcome = RetrievalOutcome.AMBIGUOUS_ENTITY
+        elif content_result and content_result.terms.is_generic_only:
+            outcome = RetrievalOutcome.GENERIC_QUERY
+        elif relevant:
+            outcome = RetrievalOutcome.RELEVANT_PASSAGE
+        elif retrieved:
+            outcome = RetrievalOutcome.IRRELEVANT_MATCH
         else:
+            outcome = RetrievalOutcome.NO_MATCH
+
+        if has_content and has_impact:
+            status = AnswerStatus.ANSWERED
+        elif has_content or has_impact:
             status = AnswerStatus.PARTIAL
+        elif outcome is RetrievalOutcome.IRRELEVANT_MATCH:
+            # Something matched lexically, nothing addressed the question.
+            status = AnswerStatus.INSUFFICIENT_EVIDENCE
+        else:
+            status = AnswerStatus.ABSTAINED
 
         limitations = list(STANDARD_LIMITATIONS)
         if content_result and content_result.abstained:
@@ -360,9 +511,11 @@ class InvestigationService:
             "routing_reason": reason,
             "answer_status": status.value,
             "summary": self._summary(status, chosen, content_result, paths, candidates),
-            "content_evidence": (
-                [e.to_dict() for e in content_result.evidence] if content_result else []
-            ),
+            "content_evidence": [e.to_dict() for e in relevant],
+            "retrieved_but_irrelevant": [
+                e.to_dict() for e in retrieved if e not in relevant
+            ],
+            "retrieval_outcome": outcome.value,
             "impact_paths": paths,
             "edge_evidence": edge_evidence,
             "context_relationships": context,
@@ -387,11 +540,51 @@ class InvestigationService:
             },
         }
 
-    def _edge_passage(self, rel: dict) -> dict | None:
-        """A verbatim passage supporting one graph edge, if recoverable."""
-        from content_retrieval import evidence_id, find_heading
+    def _endpoint_names(self, rel: dict, which: str) -> list[str]:
+        """An endpoint's name plus any aliases recorded on the entity.
 
-        names = (rel["source"]["name"], rel["target"]["name"])
+        A merge keeps the folded-away spelling in ``aliases``
+        (``Hosted`` carries ``hosted service``), so evidence written
+        with the old wording still counts.
+        """
+        names = [rel[which]["name"]]
+        entity = self.api.get_entity(rel[which]["id"])
+        if entity:
+            names.extend(entity.get("aliases") or [])
+        return [n for n in names if n]
+
+    def _edge_passage(self, rel: dict) -> dict | None:
+        """Evidence about one graph edge, labelled for what it shows.
+
+        Two outcomes, never conflated:
+
+        * **endpoint_cooccurrence** -- a single sentence names both
+          endpoints. ``shows_relationship`` is true. This still does not
+          establish the predicate, the direction, or that the mention
+          refers to this entity rather than a same-named one.
+        * **insufficient_for_relationship** -- only one endpoint could be
+          located, or they never share a sentence. A verbatim
+          ``context_passage`` is still returned because it is useful, but
+          ``shows_relationship`` is false.
+
+        The previous implementation accepted a window around *either*
+        endpoint and labelled it ``supports: A -[PRED]-> B``. The audit
+        measured 6 of 15 such passages naming only one endpoint --
+        including ``Redwood Inference -[DEPENDS_ON]-> AWS Marketplace``,
+        whose cited paragraph never mentions AWS Marketplace.
+
+        Absence here is not proof the edge is false: the supporting text
+        may live in a chunk neither entity is linked to.
+        """
+        from content_retrieval import evidence_id, find_heading
+        from evidence import _sentences
+
+        source_names = self._endpoint_names(rel, "source")
+        target_names = self._endpoint_names(rel, "target")
+        edge_key = (
+            f"{rel['source']['id']}|{rel['rel_type']}|{rel['target']['id']}"
+        )
+
         chunks = list(
             self.api._run(
                 "chunk_texts_for_entity", {"id": rel["source"]["id"], "limit": 10}
@@ -405,34 +598,91 @@ class InvestigationService:
             )
             if row[0] not in seen
         ]
-        for chunk_id, text in chunks:
-            if not text:
-                continue
-            lowered = text.casefold()
-            positions = [lowered.find(n.casefold()) for n in names if n and n.casefold() in lowered]
-            if not positions:
-                continue
-            start = max(0, min(positions) - 150)
-            end = min(len(text), max(positions) + 350)
+
+        def build(chunk_id, text, start, end, *, shows, sentence, matched):
             passage = text[start:end]
-            if passage not in text:
-                continue
+            if passage not in text:  # defensive: never emit a non-quote
+                return None
             return {
-                "evidence_id": evidence_id(chunk_id, start, end),
+                "evidence_id": evidence_id(chunk_id, start, end, scope=edge_key),
+                "edge": f"{rel['source']['name']} -[{rel['rel_type']}]-> "
+                        f"{rel['target']['name']}",
                 "chunk_id": chunk_id,
                 "document_ids": rel["provenance"]["document_ids"],
                 "document_titles": rel["provenance"]["document_titles"],
                 "source_types": rel["provenance"]["source_types"],
                 "passage": passage,
+                "context_passage": passage,
                 "source_locator": find_heading(text, start),
-                "supports": f"{names[0]} -[{rel['rel_type']}]-> {names[1]}",
+                "shows_relationship": shows,
+                "evidence_status": (
+                    "endpoint_cooccurrence" if shows
+                    else "insufficient_for_relationship"
+                ),
+                "relationship_sentence": sentence,
+                "endpoints_matched": matched,
                 "status": "exact_passage",
                 "caveat": (
-                    "The passage is verbatim from the chunk. It shows the "
-                    "entities in context; it is not proof that the predicate "
-                    "is correct."
+                    "Both endpoints appear in one sentence of this verbatim "
+                    "passage. That locates the pair in the source; it does "
+                    "NOT establish the predicate, the direction, or that "
+                    "these mentions refer to these entities rather than "
+                    "same-named ones."
+                    if shows else
+                    "This passage is verbatim context only. It does not name "
+                    "both endpoints in one sentence, so it does not show the "
+                    "relationship. That is not evidence the edge is false -- "
+                    "supporting text may exist elsewhere."
                 ),
             }
+
+        # Pass 1 -- a sentence naming both endpoints.
+        for chunk_id, text in chunks:
+            if not text:
+                continue
+            for sentence in _sentences(text):
+                hit_source = next(
+                    (n for n in source_names if mentions(sentence, n)), None
+                )
+                hit_target = next(
+                    (n for n in target_names if mentions(sentence, n)), None
+                )
+                if not (hit_source and hit_target):
+                    continue
+                offset = text.find(sentence)
+                if offset < 0:
+                    continue
+                start = max(0, offset - 150)
+                end = min(len(text), offset + len(sentence) + 150)
+                built = build(
+                    chunk_id, text, start, end,
+                    shows=True,
+                    sentence=sentence[:400],
+                    matched=[hit_source, hit_target],
+                )
+                if built:
+                    return built
+
+        # Pass 2 -- context only, clearly labelled as insufficient.
+        for chunk_id, text in chunks:
+            if not text:
+                continue
+            found = [
+                (find_mention(text, n), n)
+                for n in source_names + target_names
+                if mentions(text, n)
+            ]
+            if not found:
+                continue
+            position, name = min(found)
+            start = max(0, position - 150)
+            end = min(len(text), position + 350)
+            built = build(
+                chunk_id, text, start, end,
+                shows=False, sentence=None, matched=[name],
+            )
+            if built:
+                return built
         return None
 
     @staticmethod

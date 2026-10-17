@@ -134,9 +134,24 @@ def parse_query(text: str) -> QueryTerms:
                       generic=tuple(generic))
 
 
-def evidence_id(chunk_id: str, start: int, end: int) -> str:
-    """Stable id for one passage, so a claim can cite it."""
-    digest = hashlib.sha256(f"{chunk_id}:{start}:{end}".encode()).hexdigest()
+def evidence_id(chunk_id: str, start: int, end: int, scope: str = "") -> str:
+    """Stable id for one piece of evidence, so a claim can cite it.
+
+    ``scope`` distinguishes evidence that happens to share a passage
+    window. Without it, two different graph edges resolving to the same
+    chunk offsets collide on one id -- observed in the audit, where
+    ``Redwood API -[PART_OF_SYSTEM]-> Redwood Inference`` and
+    ``customer -[DEPENDS_ON]-> Redwood API`` both cited
+    ``ev_40b3a93af9ed9433``. Callers attaching evidence to an edge pass
+    that edge's identity; content retrieval passes nothing, since a
+    passage is its own scope there.
+
+    Deterministic: the same chunk, offsets and scope always produce the
+    same id.
+    """
+    digest = hashlib.sha256(
+        f"{scope}|{chunk_id}:{start}:{end}".encode()
+    ).hexdigest()
     return f"ev_{digest[:16]}"
 
 
