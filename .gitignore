@@ -28,3 +28,12 @@ Thumbs.db
 # text is deliberately kept out of version control. The manifest, which
 # records ids and content hashes but no text, IS tracked.
 data/benchmark/cache/
+
+# Cached benchmark corpus.
+# EnterpriseRAG-Bench is MIT licensed but its terms ask that the data
+# not appear in training corpora, and a public repository is scraped.
+# data/benchmark/manifest.json IS committed: it records every doc id,
+# content hash and the dataset revision, so the exact corpus can be
+# re-fetched. Short evidential quotations inside reports/ are kept --
+# they are what the evidence work is about.
+data/benchmark/cache/
