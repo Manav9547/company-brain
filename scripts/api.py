@@ -30,7 +30,11 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 from evidence import DEPENDENCY_PREDICATES  # noqa: E402
 from investigation import InvestigationService  # noqa: E402
-from content_retrieval import ContentError  # noqa: E402
+from content_retrieval import (  # noqa: E402
+    DEFAULT_RETRIEVAL_MODE,
+    ContentError,
+    RetrievalMode,
+)
 from retrieval import (  # noqa: E402
     DEFAULT_HOPS,
     DEFAULT_RESULTS,
@@ -163,6 +167,13 @@ class InvestigationRequest(BaseModel):
     )
     max_results: int = Field(DEFAULT_RESULTS, ge=1, le=MAX_RESULTS)
     hops: int = Field(DEFAULT_HOPS, ge=1, le=MAX_HOPS)
+    retrieval_mode: Literal["lexical", "vector", "hybrid"] | None = Field(
+        None,
+        description=(
+            "Content candidate generation. Omit for the lexical baseline. "
+            "Does not affect graph traversal or the evidence policy."
+        ),
+    )
 
 
 class InvestigationResponse(BaseModel):
@@ -423,6 +434,7 @@ def investigate(request: InvestigationRequest) -> InvestigationResponse:
             entity=request.entity,
             max_results=request.max_results,
             hops=request.hops,
+            retrieval_mode=request.retrieval_mode,
         )
     except GraphUnavailable as exc:
         raise _unavailable(exc) from exc
@@ -435,10 +447,21 @@ def investigate(request: InvestigationRequest) -> InvestigationResponse:
 def search_content_endpoint(
     q: str = Query(..., min_length=1, max_length=MAX_QUERY_LENGTH * 2),
     limit: int = Query(10, ge=1, le=MAX_RESULTS),
+    mode: Literal["lexical", "vector", "hybrid"] | None = Query(
+        None,
+        description=(
+            "Candidate generation. Omit for the lexical baseline, which "
+            "remains the default."
+        ),
+    ),
 ) -> dict:
-    """Chunk-level passage retrieval with exact provenance."""
+    """Chunk-level passage retrieval with exact provenance.
+
+    `mode` is additive: omitting it preserves the previous behaviour
+    exactly.
+    """
     try:
-        result = retriever().search_content(q, limit=limit)
+        result = retriever().search_content(q, limit=limit, mode=mode)
     except GraphUnavailable as exc:
         raise _unavailable(exc) from exc
     except (RetrievalError, ContentError) as exc:

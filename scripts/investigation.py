@@ -117,6 +117,45 @@ def relevant_evidence(items, total_specific: int) -> list:
     ]
 
 
+
+# -- Impact trust contract ---------------------------------------------
+#
+# Deliberately several fields rather than one boolean. A path can pass
+# the mechanical endpoint-binding rule and still assert a semantically
+# wrong predicate, so "has evidence" and "is verified" must never
+# collapse into the same flag.
+#
+#   relationship_evidence  did a sentence name both endpoints?
+#   verification_status    has a human reviewed predicate + direction?
+#   path_evidence_status   does EVERY hop pass the endpoint rule?
+#   contains_unverified_edges
+#   claim_status           source_backed | inferred_hypothesis |
+#                          insufficient_evidence
+
+class VerificationStatus(str, Enum):
+    EXTRACTED_NOT_VERIFIED = "extracted_not_verified"
+    """Default for every edge. No human has checked predicate,
+    direction or entity identity."""
+
+    HUMAN_REVIEWED = "human_reviewed"
+    """A recorded review exists. Nothing in the graph reaches this
+    state today; the review ledger holds proposals, not confirmations."""
+
+
+class PathEvidenceStatus(str, Enum):
+    ALL_HOPS_ENDPOINT_BOUND = "all_hops_endpoint_bound"
+    PARTIAL_ENDPOINT_BINDING = "partial_endpoint_binding"
+    NO_ENDPOINT_BINDING = "no_endpoint_binding"
+
+
+ENDPOINT_BINDING_CAVEAT = (
+    "Endpoint binding means a sentence in the cited source names both "
+    "entities. It is NOT semantic verification: it does not establish "
+    "the predicate, the direction, or that the mention refers to this "
+    "entity rather than a same-named one."
+)
+
+
 class Mode(str, Enum):
     CONTENT = "content"
     IMPACT = "impact"
@@ -230,8 +269,10 @@ class InvestigationService:
 
     # -- content ------------------------------------------------------
 
-    def _content(self, question: str, max_results: int) -> ContentResult:
-        return self.api.search_content(question, limit=max_results)
+    def _content(
+        self, question: str, max_results: int, mode=None
+    ) -> ContentResult:
+        return self.api.search_content(question, limit=max_results, mode=mode)
 
     def _content_claims_from(self, items) -> list[Claim]:
         """Claims for passages that passed the relevance gate."""
@@ -387,6 +428,7 @@ class InvestigationService:
         entity: str | None = None,
         max_results: int | None = None,
         hops: int | None = None,
+        retrieval_mode=None,
     ) -> dict:
         if not question or not question.strip():
             raise RetrievalError("question must be a non-empty string")
@@ -415,7 +457,7 @@ class InvestigationService:
         run_impact = chosen in (Mode.IMPACT, Mode.AUTO)
 
         if run_content:
-            content_result = self._content(question, limit)
+            content_result = self._content(question, limit, retrieval_mode)
 
         if run_impact:
             resolved, candidates, paths, context = self._impact(
@@ -451,6 +493,34 @@ class InvestigationService:
             path["edges_with_relationship_evidence"] = shown
             path["edge_count"] = len(rels)
             path["fully_evidenced"] = bool(rels) and shown == len(rels)
+
+            # -- trust contract, per path --
+            if not rels or shown == 0:
+                evidence_status = PathEvidenceStatus.NO_ENDPOINT_BINDING
+            elif shown == len(rels):
+                evidence_status = PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND
+            else:
+                evidence_status = PathEvidenceStatus.PARTIAL_ENDPOINT_BINDING
+            path["path_evidence_status"] = evidence_status.value
+
+            for rel in rels:
+                rel["relationship_evidence"] = bool(
+                    rel.get("evidence_shows_relationship")
+                )
+                rel["verification_status"] = (
+                    VerificationStatus.EXTRACTED_NOT_VERIFIED.value
+                )
+            path["contains_unverified_edges"] = any(
+                rel["verification_status"]
+                != VerificationStatus.HUMAN_REVIEWED.value
+                for rel in rels
+            )
+            path["claim_status"] = (
+                "source_backed"
+                if evidence_status is PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND
+                else "inferred_hypothesis"
+            )
+            path["caveat"] = ENDPOINT_BINDING_CAVEAT
 
         impact_claims = [c for c in claims if c.status is not ClaimStatus.WEAK_CONTEXTUAL]
 
@@ -525,6 +595,9 @@ class InvestigationService:
             "limitations": limitations,
             "retrieval_metadata": {
                 "content_method": content_result.method if content_result else None,
+                "content_diagnostics": (
+                    content_result.diagnostics if content_result else {}
+                ),
                 "content_abstained": bool(content_result and content_result.abstained),
                 "graph_hops": depth,
                 "max_results": limit,

@@ -82,6 +82,87 @@ class ContentError(RuntimeError):
     """Invalid content query."""
 
 
+class RetrievalMode(str, Enum):
+    """How candidate chunks are found. Orthogonal to relevance policy."""
+
+    LEXICAL = "lexical"
+    """FULLTEXT index over Chunk.text, IDF-weighted. The baseline."""
+
+    VECTOR = "vector"
+    """Cosine nearest neighbours over the Chunk.embedding index."""
+
+    HYBRID = "hybrid"
+    """Reciprocal-rank fusion of the two candidate lists."""
+
+
+DEFAULT_RETRIEVAL_MODE = RetrievalMode.LEXICAL
+"""Lexical stays the default until evaluation justifies a change and
+the owner approves it."""
+
+MAX_TOP_K = 50
+DEFAULT_TOP_K = 10
+
+# Reciprocal-rank fusion constant. 60 is the value from the original
+# RRF paper and is used unchanged; it damps the influence of a single
+# retriever's top rank without needing per-retriever calibration.
+RRF_K = 60
+
+
+def validate_mode(mode) -> "RetrievalMode":
+    """Accept a mode name, reject anything else."""
+    if mode is None or mode == "":
+        return DEFAULT_RETRIEVAL_MODE
+    if isinstance(mode, RetrievalMode):
+        return mode
+    try:
+        return RetrievalMode(str(mode).strip().lower())
+    except ValueError as exc:
+        allowed = ", ".join(m.value for m in RetrievalMode)
+        raise ContentError(
+            f"unknown retrieval mode {mode!r}; allowed: {allowed}"
+        ) from exc
+
+
+def validate_top_k(top_k) -> int:
+    if top_k is None:
+        return DEFAULT_TOP_K
+    if not isinstance(top_k, int) or isinstance(top_k, bool):
+        raise ContentError("top_k must be an integer")
+    if top_k < 1:
+        raise ContentError("top_k must be at least 1")
+    if top_k > MAX_TOP_K:
+        raise ContentError(f"top_k must not exceed {MAX_TOP_K}")
+    return top_k
+
+
+def reciprocal_rank_fusion(ranked_lists: dict, k: int = RRF_K) -> list:
+    """Fuse ranked candidate lists by rank, not by raw score.
+
+    ``ranked_lists`` maps a retriever name to an ordered list of chunk
+    ids, best first. Returns ``[(chunk_id, fused_score, {retriever:
+    rank})]`` ordered best first.
+
+    Rank-based because the two retrievers' scores are not comparable:
+    the FULLTEXT index returns a relevance score where higher is
+    better, the vector index returns a cosine *distance* where lower is
+    better. Normalising them against each other would invent a
+    calibration neither provides. RRF only needs the ordering.
+
+    Ties break on chunk id, so the output is deterministic.
+    """
+    contributions: dict[str, dict[str, int]] = {}
+    scores: dict[str, float] = {}
+    for retriever, chunk_ids in ranked_lists.items():
+        for rank, chunk_id in enumerate(chunk_ids, start=1):
+            contributions.setdefault(chunk_id, {})[retriever] = rank
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (k + rank)
+    return sorted(
+        ((cid, scores[cid], contributions[cid]) for cid in scores),
+        key=lambda row: (-row[1], row[0]),
+    )
+
+
+
 class EvidenceStatus(str, Enum):
     EXACT_PASSAGE = "exact_passage"
     """The excerpt is a verified literal substring of the chunk."""
@@ -260,6 +341,8 @@ class ContentEvidence:
     source_locator: str | None = None
     status: EvidenceStatus = EvidenceStatus.EXACT_PASSAGE
     limitations: list[str] = field(default_factory=list)
+    retriever_ranks: dict = field(default_factory=dict)
+    """Each retriever's rank for this chunk, kept for diagnostics."""
 
     def to_dict(self) -> dict:
         return {
@@ -285,6 +368,7 @@ class ContentEvidence:
             "generic_terms_matched": list(self.generic_terms_matched),
             "qualifiers_present": list(self.qualifiers_present),
             "source_locator": self.source_locator,
+            "retriever_ranks": self.retriever_ranks,
             "status": self.status.value,
             "limitations": self.limitations,
         }
@@ -298,6 +382,7 @@ class ContentResult:
     terms: QueryTerms
     evidence: list[ContentEvidence]
     method: str
+    diagnostics: dict = field(default_factory=dict)
     abstained: bool = False
     abstain_reason: str | None = None
     limitations: list[str] = field(default_factory=list)
@@ -310,6 +395,7 @@ class ContentResult:
                 "generic": list(self.terms.generic),
             },
             "method": self.method,
+            "diagnostics": self.diagnostics,
             "abstained": self.abstained,
             "abstain_reason": self.abstain_reason,
             "count": len(self.evidence),

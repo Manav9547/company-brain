@@ -1,0 +1,31 @@
+==============================================================================
+Evidence-integrity evaluation — eight metrics, measured separately
+==============================================================================
+
+Document recall is NOT answer accuracy. The gold-fact check is a
+lexical lower bound and can miss paraphrases.
+
+qid       doc  relevant  gold  cite  abstain-ok  status                  
+------------------------------------------------------------------------------
+qst_0025  no   no        no    yes   yes         insufficient_evidence   
+qst_0033  no   yes       no    yes   no          partial                 
+qst_0041  yes  no        no    yes   no          partial                 
+qst_0074  yes  yes       yes   yes   yes         partial                 
+qst_0089  yes  yes       yes   yes   yes         partial                 
+qst_0125  yes  yes       yes   yes   yes         partial                 
+qst_0189  yes  yes       yes   yes   yes         partial                 
+qst_0232  no   no        no    yes   yes         insufficient_evidence   
+
+==============================================================================
+Metrics
+==============================================================================
+  1 document recall           5/8   expected document retrieved at all
+  2 passage relevance         5/8   a shown passage is about the subject
+  3 answer-bearing evidence   4/8   expected doc's passage carries the fact
+  4 citation integrity        8/8   every quote verbatim in its chunk
+  5 abstention quality        6/8   abstained iff no answer-bearing evidence
+  6 relationship evidence     3/12   edge passages naming both endpoints
+  7 impact quality            2/4   paths evidenced at every hop
+  8 determinism / latency     stable   mean 0.20s per question
+
+Written to reports\baselines\phase-f-evidence-baseline.json

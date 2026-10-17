@@ -71,7 +71,9 @@ def test_every_content_result_carries_exact_provenance(api):
         assert item.evidence_id.startswith("ev_")
         assert item.document_id
         assert item.chunk_id
-        assert item.match_method == "falkordb_fulltext_index"
+        # The method string is now the retrieval mode. Lexical is the
+        # default and remains the baseline retriever.
+        assert item.match_method == "lexical"
         assert item.rank >= 1
 
 
@@ -271,7 +273,7 @@ def test_content_search_endpoint(http):
     response = http.get("/content/search", params={"q": CONTENT_QUESTION, "limit": 3})
     assert response.status_code == 200
     body = response.json()
-    assert body["method"] == "fulltext"
+    assert body["method"] == "lexical"
     assert len(body["evidence"]) <= 3
     for item in body["evidence"]:
         assert "score_semantics" in item
@@ -285,6 +287,6 @@ def test_retrieval_metadata_is_reported(http):
         "/investigations", json={"question": CONTENT_QUESTION, "mode": "content"}
     ).json()
     meta = body["retrieval_metadata"]
-    assert meta["content_method"] == "fulltext"
+    assert meta["content_method"] == "lexical"
     assert meta["graph_hops"] <= 3
     assert set(meta["traversable_predicates"]) == DEPENDENCY_PREDICATES

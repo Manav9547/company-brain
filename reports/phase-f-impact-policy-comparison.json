@@ -1,0 +1,235 @@
+{
+  "per_question": [
+    {
+      "question": "What depends on Redwood API?",
+      "resolved": "Redwood API",
+      "ambiguous": 0,
+      "current": {
+        "paths_returned": 4,
+        "paths_dropped": 0,
+        "multi_hop_paths": 2,
+        "chain_paths": 4,
+        "paths_using_flagged_edges": 2,
+        "edges_used": 4,
+        "fully_evidenced_paths": 2,
+        "endpoints": [
+          "AWS Marketplace",
+          "Redwood",
+          "Redwood Inference",
+          "customer"
+        ]
+      },
+      "conservative": {
+        "paths_returned": 2,
+        "paths_dropped": 2,
+        "multi_hop_paths": 1,
+        "chain_paths": 2,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 2,
+        "fully_evidenced_paths": 2,
+        "endpoints": [
+          "Redwood",
+          "customer"
+        ]
+      },
+      "human_reviewed": {
+        "paths_returned": 0,
+        "paths_dropped": 4,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      }
+    },
+    {
+      "question": "What depends on Hosted?",
+      "resolved": null,
+      "ambiguous": 2,
+      "current": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      },
+      "conservative": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      },
+      "human_reviewed": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      }
+    },
+    {
+      "question": "What is impacted by Support?",
+      "resolved": "Support",
+      "ambiguous": 0,
+      "current": {
+        "paths_returned": 3,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 3,
+        "paths_using_flagged_edges": 1,
+        "edges_used": 3,
+        "fully_evidenced_paths": 2,
+        "endpoints": [
+          "Gmail",
+          "Jira",
+          "Slack"
+        ]
+      },
+      "conservative": {
+        "paths_returned": 2,
+        "paths_dropped": 1,
+        "multi_hop_paths": 0,
+        "chain_paths": 2,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 2,
+        "fully_evidenced_paths": 2,
+        "endpoints": [
+          "Jira",
+          "Slack"
+        ]
+      },
+      "human_reviewed": {
+        "paths_returned": 0,
+        "paths_dropped": 3,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      }
+    },
+    {
+      "question": "What depends on Redwood Inference Service?",
+      "resolved": null,
+      "ambiguous": 5,
+      "current": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      },
+      "conservative": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      },
+      "human_reviewed": {
+        "paths_returned": 0,
+        "paths_dropped": 0,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      }
+    },
+    {
+      "question": "What depends on AWS Marketplace?",
+      "resolved": "AWS Marketplace",
+      "ambiguous": 0,
+      "current": {
+        "paths_returned": 10,
+        "paths_dropped": 0,
+        "multi_hop_paths": 9,
+        "chain_paths": 10,
+        "paths_using_flagged_edges": 9,
+        "edges_used": 10,
+        "fully_evidenced_paths": 1,
+        "endpoints": [
+          "Customer Success",
+          "Dedicated",
+          "Hosted",
+          "Private",
+          "Product",
+          "Redwood API",
+          "Redwood Inference",
+          "SRE",
+          "Sales",
+          "Solutions Engineering"
+        ]
+      },
+      "conservative": {
+        "paths_returned": 1,
+        "paths_dropped": 9,
+        "multi_hop_paths": 0,
+        "chain_paths": 1,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 1,
+        "fully_evidenced_paths": 1,
+        "endpoints": [
+          "Redwood Inference"
+        ]
+      },
+      "human_reviewed": {
+        "paths_returned": 0,
+        "paths_dropped": 10,
+        "multi_hop_paths": 0,
+        "chain_paths": 0,
+        "paths_using_flagged_edges": 0,
+        "edges_used": 0,
+        "fully_evidenced_paths": 0,
+        "endpoints": []
+      }
+    }
+  ],
+  "totals": {
+    "current": {
+      "paths_returned": 17,
+      "multi_hop_paths": 11,
+      "chain_paths": 17,
+      "paths_using_flagged_edges": 12,
+      "edges_used": 17,
+      "fully_evidenced_paths": 5
+    },
+    "conservative": {
+      "paths_returned": 5,
+      "multi_hop_paths": 1,
+      "chain_paths": 5,
+      "paths_using_flagged_edges": 0,
+      "edges_used": 5,
+      "fully_evidenced_paths": 5
+    },
+    "human_reviewed": {
+      "paths_returned": 0,
+      "multi_hop_paths": 0,
+      "chain_paths": 0,
+      "paths_using_flagged_edges": 0,
+      "edges_used": 0,
+      "fully_evidenced_paths": 0
+    }
+  },
+  "flagged_edges": 33,
+  "human_reviewed_edges": 0
+}

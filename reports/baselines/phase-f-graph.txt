@@ -1,0 +1,9 @@
+  graphs: ['CompanyBrainBenchmark', 'CompanyBrainBenchmark__ontology', 'CompanyBrainSmokeTest__ontology', 'CompanyBrainSmokeTest']
+  smoke (9, 12, 1, 6, 5)  expected (9,12,1,6,5): True
+  benchmark 30/223/319/186  expected 30/223/319/186: True
+  Chunk.embedding 223/223 populated: True
+  configured embedder: gemini/gemini-embedding-001 dim=256
+
+  === vector index usable + dimension check ===
+   Chunk index: {'embedding': ['VECTOR'], 'text': ['FULLTEXT']}
+   __GraphRAGConfig__ says: [['gemini/gemini-embedding-001', 256]]

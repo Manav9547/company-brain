@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from app_config import AppConfig, load_config  # noqa: E402
 from content_retrieval import (  # noqa: E402
     DEFAULT_CONTENT_RESULTS,
+    DEFAULT_RETRIEVAL_MODE,
     MAX_CONTENT_RESULTS,
     MAX_EXCERPT_CHARS,
     QUALIFIER_PATTERN,
@@ -37,7 +38,12 @@ from content_retrieval import (  # noqa: E402
     evidence_id,
     find_heading,
     parse_query,
+    reciprocal_rank_fusion,
+    RetrievalMode,
+    RRF_K,
     select_passage,
+    validate_mode,
+    validate_top_k,
 )
 from entity_resolution import normalize_name  # noqa: E402
 from evidence import (  # noqa: E402
@@ -182,6 +188,22 @@ LIMIT $limit
 # distinctive terms above common ones, so "fp32" counts for more than
 # "threshold". Scans the chunk set (223 nodes here) inside the
 # database; nothing is pulled into Python.
+# Nearest neighbours over the Chunk.embedding index. The query vector
+# is a bound parameter; the index and property names are fixed here and
+# never come from a caller.
+#
+# NOTE ON ORDERING: this index returns a cosine *distance* -- smaller is
+# closer. The lexical index returns a relevance score where larger is
+# better. The two are not comparable, which is why fusion is rank-based.
+Q_VECTOR_CHUNKS = """
+CALL db.idx.vector.queryNodes('Chunk', 'embedding', $k, vecf32($vector))
+YIELD node, score
+MATCH (d:Document)-[:PART_OF]->(node)
+RETURN node.id AS chunk_id, node.index AS chunk_index, node.text AS text,
+       d.id AS document_id, d.path AS document_path, score
+ORDER BY score ASC, node.id ASC
+"""
+
 Q_COUNT_CHUNKS = """
 MATCH (c:Chunk) RETURN count(c) AS total
 """
@@ -232,6 +254,7 @@ NAMED_QUERIES = {
     "fulltext_chunks": Q_FULLTEXT_CHUNKS,
     "term_document_frequency": Q_TERM_DOCUMENT_FREQUENCY,
     "count_chunks": Q_COUNT_CHUNKS,
+    "vector_chunks": Q_VECTOR_CHUNKS,
 }
 
 
@@ -763,88 +786,118 @@ class GraphRetriever:
     # -- capability 8: chunk-level content retrieval -------------------
 
     def search_content(
-        self, text: str, limit: int | None = None, allow_generic: bool = False
+        self,
+        text: str,
+        limit: int | None = None,
+        allow_generic: bool = False,
+        mode=None,
     ) -> ContentResult:
         """Retrieve source passages matching a question.
 
-        Abstains rather than guessing when the question carries no
-        specific term: a query of only generic words (runtime, service,
-        system...) would match almost any chunk, which is how the Day 3
-        evaluation recorded a false hit.
+        ``mode`` selects candidate generation: ``lexical`` (default),
+        ``vector`` or ``hybrid``. The relevance and abstention policy is
+        applied downstream and is identical for all three, so changing
+        mode cannot make a weak answer look strong.
+
+        Abstains before retrieval when the question carries no specific
+        term. That gate is mode-independent on purpose: a generic query
+        has nearest neighbours in vector space just as it has lexical
+        matches, and neither makes it answerable.
         """
+        chosen = validate_mode(mode)
         terms = parse_query(text)
         cap = min(validate_limit(limit or DEFAULT_CONTENT_RESULTS),
                   MAX_CONTENT_RESULTS)
 
+        def abstain(reason, extra=None):
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method=chosen.value,
+                abstained=True, abstain_reason=reason,
+                limitations=extra or [],
+            )
+
         if terms.is_empty:
-            return ContentResult(
-                query=text, terms=terms, evidence=[], method="fulltext",
-                abstained=True,
-                abstain_reason="no searchable terms after removing stopwords",
-                limitations=["The question contained no indexable term."],
-            )
+            return abstain("no searchable terms after removing stopwords",
+                           ["The question contained no indexable term."])
         if terms.is_generic_only and not allow_generic:
-            return ContentResult(
-                query=text, terms=terms, evidence=[], method="fulltext",
-                abstained=True,
-                abstain_reason=(
-                    "every term in the question is generic "
-                    f"({', '.join(terms.generic)}); these match most chunks "
-                    "and cannot establish relevance on their own"
-                ),
-                limitations=[
-                    "Add a distinguishing term, or set allow_generic to "
-                    "search anyway and treat the results as weak.",
-                ],
+            return abstain(
+                "every term in the question is generic "
+                f"({', '.join(terms.generic)}); these match most chunks "
+                "and cannot establish relevance on their own",
+                ["Applies to every retrieval mode: vector neighbours of a "
+                 "generic query are no more answer-bearing than lexical "
+                 "matches.",
+                 "Add a distinguishing term, or set allow_generic to search "
+                 "anyway and treat the results as weak."],
             )
 
-        # Terms are joined with the index's OR operator. Measured on
-        # this index: space means AND, and a six-term AND matches
-        # nothing, while the same terms OR-ed rank the right chunk
-        # first. Relevance is then controlled by score order and by
-        # requiring a specific term in the returned passage.
-        #
-        # Characters with meaning in the index's query syntax are
-        # stripped from the search string only; the original term is
-        # kept for highlighting. The string is still a bound parameter.
-        search_terms = self._select_search_terms(terms)
-        if not search_terms:
-            return ContentResult(
-                query=text, terms=terms, evidence=[], method="fulltext",
-                abstained=True,
-                abstain_reason="no term survived sanitisation for the index",
-                limitations=["Query terms were punctuation-only after cleaning."],
-            )
-        # Over-fetch a bounded candidate pool, then re-rank. The index
-        # ranks an OR query by raw term hits, which lets a chunk full of
-        # common words outrank the one chunk containing the rare term
-        # the question actually turns on.
         pool = min(cap * 4, MAX_CONTENT_RESULTS * 4)
-        try:
-            rows = self._run(
-                "fulltext_chunks",
-                {"search": "|".join(search_terms), "limit": pool},
-            )
-        except Exception as exc:  # noqa: BLE001 - index may reject syntax
-            return ContentResult(
-                query=text, terms=terms, evidence=[], method="fulltext",
-                abstained=True,
-                abstain_reason=f"full-text query failed: {type(exc).__name__}",
-                limitations=[str(exc)[:200]],
+        diagnostics: dict = {"mode": chosen.value}
+        by_chunk: dict = {}
+        lexical_rank: dict = {}
+        vector_rank: dict = {}
+
+        if chosen in (RetrievalMode.LEXICAL, RetrievalMode.HYBRID):
+            rows, diag = self._lexical_candidates(terms, pool)
+            diagnostics["lexical"] = diag
+            for rank, row in enumerate(rows, start=1):
+                by_chunk.setdefault(row[0], row)
+                lexical_rank.setdefault(row[0], rank)
+
+        if chosen in (RetrievalMode.VECTOR, RetrievalMode.HYBRID):
+            rows, diag = self._vector_candidates(text, pool)
+            diagnostics["vector"] = diag
+            for rank, row in enumerate(rows, start=1):
+                by_chunk.setdefault(row[0], row)
+                vector_rank.setdefault(row[0], rank)
+            if diag.get("error") and chosen is RetrievalMode.VECTOR:
+                # Surfaced, never silently answered with lexical results:
+                # a caller asking for vector must not receive lexical
+                # output under the vector label.
+                return abstain(
+                    f"vector retrieval unavailable: {diag['error']}",
+                    [diag.get("detail", ""),
+                     "No fallback was applied. Re-run with mode='lexical' "
+                     "to use the baseline retriever."],
+                )
+
+        if not by_chunk:
+            return abstain(
+                "no chunk matched the specific terms",
+                ["Scores are ranking signals within one result set; they "
+                 "are not probabilities and are not comparable across "
+                 "queries or modes."],
             )
 
-        rows = self._rerank_by_idf(rows, terms)[:cap]
+        if chosen is RetrievalMode.HYBRID:
+            lists = {}
+            if lexical_rank:
+                lists["lexical"] = sorted(lexical_rank, key=lexical_rank.get)
+            if vector_rank:
+                lists["vector"] = sorted(vector_rank, key=vector_rank.get)
+            ordered = reciprocal_rank_fusion(lists)
+            diagnostics["fusion"] = {
+                "method": "reciprocal_rank_fusion",
+                "k": RRF_K,
+                "fused_candidates": len(ordered),
+                "in_both_lists": sum(1 for _, _, parts in ordered
+                                     if len(parts) > 1),
+            }
+        elif chosen is RetrievalMode.VECTOR:
+            ordered = [(cid, None, {"vector": vector_rank[cid]})
+                       for cid in sorted(vector_rank, key=vector_rank.get)]
+        else:
+            ordered = [(cid, None, {"lexical": lexical_rank[cid]})
+                       for cid in sorted(lexical_rank, key=lexical_rank.get)]
 
         meta = self.document_metadata()
         evidence: list[ContentEvidence] = []
-        for rank, (chunk_id, chunk_index, chunk_text, doc_id, doc_path, score) in enumerate(
-            rows, start=1
-        ):
+        for rank, (chunk_id, fused, parts) in enumerate(ordered[:cap], start=1):
+            row = by_chunk[chunk_id]
+            _, chunk_index, chunk_text, doc_id, doc_path, raw_score = row
             chunk_text = chunk_text or ""
-            passage, start, end, specific_hits = select_passage(chunk_text, terms)
+            passage, start_off, end_off, _ = select_passage(chunk_text, terms)
 
-            # A quote is never invented: the excerpt must be a literal
-            # substring of the stored chunk.
             status = EvidenceStatus.EXACT_PASSAGE
             limitations: list[str] = []
             if not passage or passage not in chunk_text:
@@ -863,10 +916,10 @@ class GraphRetriever:
             lowered = passage.casefold()
             matched_specific = tuple(t for t in terms.specific if t in lowered)
             matched_generic = tuple(t for t in terms.generic if t in lowered)
-            qualifiers = tuple(
-                sorted({m.group(0).strip().casefold()
-                        for m in QUALIFIER_PATTERN.finditer(passage)})
-            )
+            qualifiers = tuple(sorted({
+                m.group(0).strip().casefold()
+                for m in QUALIFIER_PATTERN.finditer(passage)
+            }))
             if qualifiers:
                 limitations.append(
                     "the passage contains qualifying or negating language "
@@ -881,7 +934,7 @@ class GraphRetriever:
             entry = meta.get(doc_id) or {}
             evidence.append(
                 ContentEvidence(
-                    evidence_id=evidence_id(chunk_id, start, end),
+                    evidence_id=evidence_id(chunk_id, start_off, end_off),
                     document_id=doc_id,
                     document_path=doc_path,
                     document_title=entry.get("title"),
@@ -889,53 +942,35 @@ class GraphRetriever:
                     chunk_id=chunk_id,
                     chunk_index=chunk_index,
                     passage=passage,
-                    passage_start=start,
-                    passage_end=end,
-                    match_method="falkordb_fulltext_index",
-                    score=float(score),
+                    passage_start=start_off,
+                    passage_end=end_off,
+                    match_method=chosen.value,
+                    score=float(fused if fused is not None else (raw_score or 0.0)),
                     rank=rank,
                     specific_terms_matched=matched_specific,
                     generic_terms_matched=matched_generic,
                     qualifiers_present=qualifiers,
-                    source_locator=find_heading(chunk_text, start),
+                    source_locator=find_heading(chunk_text, start_off),
                     status=status,
                     limitations=limitations,
+                    retriever_ranks=dict(parts),
                 )
             )
 
-        result_limitations = [
-            "Scores are lexical relevance within this result set only; "
-            "they are not probabilities and are not comparable across "
-            "queries.",
-            "Lexical matching finds wording, not meaning: a passage that "
-            "answers the question in different words will be missed.",
-        ]
-        if not evidence:
-            return ContentResult(
-                query=text, terms=terms, evidence=[], method="fulltext",
-                abstained=True,
-                abstain_reason="no chunk matched the specific terms",
-                limitations=result_limitations,
-            )
         return ContentResult(
-            query=text, terms=terms, evidence=evidence, method="fulltext",
-            limitations=result_limitations,
+            query=text, terms=terms, evidence=evidence, method=chosen.value,
+            diagnostics=diagnostics,
+            limitations=[
+                "Scores are ranking signals only. Lexical scores come from "
+                "the FULLTEXT index (higher is better), vector scores are "
+                "cosine distances (lower is better), and hybrid scores are "
+                "reciprocal-rank fusion values. None is a probability and "
+                "none is comparable across modes or queries.",
+                "Retrieval finds candidate passages; it does not establish "
+                "that a passage answers the question.",
+            ],
         )
 
-
-
-    # Searching with every term buries the answer. Measured on
-    # qst_0089 ("three runtime precision settings ... fp32"):
-    #
-    #   all 8 terms            expected document not in the top 12
-    #   top-4 by IDF           rank 10
-    #   top-2 by IDF           rank 1
-    #   rarest term alone      rank 1
-    #
-    # An OR of many terms lets chunks that match several common words
-    # outrank the one chunk containing the rare word the question turns
-    # on. So the search uses only the most distinctive terms; the rest
-    # still count when re-ranking and highlighting.
     SEARCH_TERM_LIMIT = 3
 
     def _select_search_terms(self, terms) -> list[str]:
@@ -987,6 +1022,74 @@ class GraphRetriever:
             # that does contain them is exactly what we want.
             weights[term] = math.log(1 + total / (1 + frequency))
         return weights
+
+    # -- candidate generation, per mode --------------------------------
+    #
+    # Candidate generation is kept separate from the relevance and
+    # abstention policy: these decide what to look at, the policy in
+    # InvestigationService decides whether any of it is good enough to
+    # answer with.
+
+    def embed_query(self, text: str) -> list[float]:
+        """Embed a query with the same model and dimension as the chunks.
+
+        A mismatch would silently return nonsense neighbours, so the
+        dimension is checked on every call rather than trusted.
+        """
+        import litellm
+
+        litellm.suppress_debug_info = True
+        response = litellm.embedding(
+            model=self.config.embedding_model,
+            api_key=self.config.llm_api_key,
+            input=text,
+            dimensions=self.config.embedding_dimension,
+            num_retries=1,
+        )
+        vector = response.data[0]["embedding"]
+        if len(vector) != self.config.embedding_dimension:
+            raise RetrievalError(
+                f"query embedding has {len(vector)} dimensions but the "
+                f"index expects {self.config.embedding_dimension}; refusing "
+                "to query with an incompatible vector"
+            )
+        return vector
+
+    def _lexical_candidates(self, terms, pool: int):
+        """(rows, diagnostics) from the FULLTEXT index."""
+        search_terms = self._select_search_terms(terms)
+        if not search_terms:
+            return [], {"search_terms": [],
+                        "error": "no term survived sanitisation"}
+        try:
+            rows = self._run(
+                "fulltext_chunks",
+                {"search": "|".join(search_terms), "limit": pool},
+            )
+        except Exception as exc:  # noqa: BLE001
+            return [], {"search_terms": search_terms,
+                        "error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+        rows = self._rerank_by_idf(rows, terms)
+        return rows, {"search_terms": search_terms, "candidates": len(rows)}
+
+    def _vector_candidates(self, text: str, pool: int):
+        """(rows, diagnostics) from the Chunk.embedding index.
+
+        A failure is reported, never silently replaced by lexical
+        results.
+        """
+        try:
+            vector = self.embed_query(text)
+        except Exception as exc:  # noqa: BLE001
+            return [], {"error": f"embedding failed: {type(exc).__name__}",
+                        "detail": str(exc)[:160]}
+        try:
+            rows = self._run("vector_chunks", {"k": pool, "vector": vector})
+        except Exception as exc:  # noqa: BLE001
+            return [], {"error": f"vector query failed: {type(exc).__name__}",
+                        "detail": str(exc)[:160]}
+        return rows, {"candidates": len(rows),
+                      "embedding_dimension": len(vector)}
 
     def _rerank_by_idf(self, rows, terms):
         """Order candidates by summed IDF of the terms they contain."""

@@ -157,6 +157,7 @@ def test_named_queries_are_a_closed_set():
         "fulltext_chunks",
         "term_document_frequency",
         "count_chunks",
+        "vector_chunks",
     }
 
 
