@@ -29,6 +29,8 @@ from fastapi import FastAPI, HTTPException, Query  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from evidence import DEPENDENCY_PREDICATES  # noqa: E402
+from investigation import InvestigationService  # noqa: E402
+from content_retrieval import ContentError  # noqa: E402
 from retrieval import (  # noqa: E402
     DEFAULT_HOPS,
     DEFAULT_RESULTS,
@@ -52,6 +54,7 @@ app = FastAPI(
 )
 
 _retriever: GraphRetriever | None = None
+_service: InvestigationService | None = None
 
 
 def retriever() -> GraphRetriever:
@@ -59,6 +62,14 @@ def retriever() -> GraphRetriever:
     if _retriever is None:
         _retriever = GraphRetriever()
     return _retriever
+
+
+def service() -> InvestigationService:
+    """The shared service behind both investigation endpoints."""
+    global _service
+    if _service is None or _service.api is not retriever():
+        _service = InvestigationService(retriever())
+    return _service
 
 
 STANDARD_LIMITATIONS = [
@@ -138,6 +149,37 @@ class ImpactResponse(BaseModel):
     supporting_documents: list[dict] = []
     summary: str = ""
     limitations: list[str] = []
+
+
+
+class InvestigationRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=MAX_QUERY_LENGTH * 2)
+    mode: Literal["content", "impact", "auto"] | None = Field(
+        None, description="Omit to let the deterministic router choose."
+    )
+    entity: str | None = Field(
+        None, max_length=MAX_QUERY_LENGTH,
+        description="Optional entity name or id to anchor an impact query.",
+    )
+    max_results: int = Field(DEFAULT_RESULTS, ge=1, le=MAX_RESULTS)
+    hops: int = Field(DEFAULT_HOPS, ge=1, le=MAX_HOPS)
+
+
+class InvestigationResponse(BaseModel):
+    question: str
+    mode_used: str
+    routing_reason: str
+    answer_status: str
+    summary: str
+    content_evidence: list[dict] = []
+    impact_paths: list[dict] = []
+    edge_evidence: list[dict] = []
+    context_relationships: list[dict] = []
+    resolved_entity: dict | None = None
+    ambiguities: list[dict] = []
+    claims: list[dict] = []
+    limitations: list[str] = []
+    retrieval_metadata: dict = {}
 
 
 # -- Error handling ----------------------------------------------------
@@ -364,3 +406,41 @@ def investigate_impact(request: ImpactRequest) -> ImpactResponse:
         summary=summary,
         limitations=limitations,
     )
+
+
+@app.post("/investigations", response_model=InvestigationResponse)
+def investigate(request: InvestigationRequest) -> InvestigationResponse:
+    """Content retrieval, graph impact, or both.
+
+    Additive: the existing endpoints are unchanged and share the same
+    underlying service. Every claim cites the evidence ids it rests on;
+    a claim with no evidence is labelled `inferred_hypothesis`.
+    """
+    try:
+        result = service().investigate(
+            question=request.question,
+            mode=request.mode,
+            entity=request.entity,
+            max_results=request.max_results,
+            hops=request.hops,
+        )
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except RetrievalError as exc:
+        raise _bad_request(exc) from exc
+    return InvestigationResponse(**result)
+
+
+@app.get("/content/search")
+def search_content_endpoint(
+    q: str = Query(..., min_length=1, max_length=MAX_QUERY_LENGTH * 2),
+    limit: int = Query(10, ge=1, le=MAX_RESULTS),
+) -> dict:
+    """Chunk-level passage retrieval with exact provenance."""
+    try:
+        result = retriever().search_content(q, limit=limit)
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except (RetrievalError, ContentError) as exc:
+        raise _bad_request(exc) from exc
+    return result.to_dict()

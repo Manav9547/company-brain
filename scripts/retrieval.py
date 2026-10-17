@@ -16,6 +16,8 @@ Schema this is written against, verified against the live graph:
 
 from __future__ import annotations
 
+import math
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,6 +25,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app_config import AppConfig, load_config  # noqa: E402
+from content_retrieval import (  # noqa: E402
+    DEFAULT_CONTENT_RESULTS,
+    MAX_CONTENT_RESULTS,
+    MAX_EXCERPT_CHARS,
+    QUALIFIER_PATTERN,
+    ContentError,
+    ContentEvidence,
+    ContentResult,
+    EvidenceStatus,
+    evidence_id,
+    find_heading,
+    parse_query,
+    select_passage,
+)
 from entity_resolution import normalize_name  # noqa: E402
 from evidence import (  # noqa: E402
     DEPENDENCY_PREDICATES,
@@ -150,6 +166,32 @@ ORDER BY d.id, c.index
 LIMIT $limit
 """
 
+# Uses the FULLTEXT index FalkorDB already maintains on Chunk.text
+# (verified with CALL db.indexes()). The query string is a bound
+# parameter; it is never concatenated into the statement.
+Q_FULLTEXT_CHUNKS = """
+CALL db.idx.fulltext.queryNodes('Chunk', $search) YIELD node, score
+MATCH (d:Document)-[:PART_OF]->(node)
+RETURN node.id AS chunk_id, node.index AS chunk_index, node.text AS text,
+       d.id AS document_id, d.path AS document_path, score
+ORDER BY score DESC, node.id ASC
+LIMIT $limit
+"""
+
+# Document frequency for each query term, in one pass. Used to weight
+# distinctive terms above common ones, so "fp32" counts for more than
+# "threshold". Scans the chunk set (223 nodes here) inside the
+# database; nothing is pulled into Python.
+Q_COUNT_CHUNKS = """
+MATCH (c:Chunk) RETURN count(c) AS total
+"""
+
+Q_TERM_DOCUMENT_FREQUENCY = """
+UNWIND $terms AS term
+OPTIONAL MATCH (c:Chunk) WHERE toLower(c.text) CONTAINS term
+RETURN term, count(c) AS df
+"""
+
 Q_CROSS_TYPE_AMBIGUITIES = """
 MATCH (e:__Entity__)
 WITH e.name AS name, collect(DISTINCT e.type) AS types,
@@ -187,6 +229,9 @@ NAMED_QUERIES = {
     "all_entity_names": Q_ALL_ENTITY_NAMES,
     "chunk_texts_for_entity": Q_CHUNK_TEXTS_FOR_ENTITY,
     "cross_type_ambiguities": Q_CROSS_TYPE_AMBIGUITIES,
+    "fulltext_chunks": Q_FULLTEXT_CHUNKS,
+    "term_document_frequency": Q_TERM_DOCUMENT_FREQUENCY,
+    "count_chunks": Q_COUNT_CHUNKS,
 }
 
 
@@ -713,6 +758,258 @@ class GraphRetriever:
             t for t in self.chunk_texts_for(claim.target_id) if t not in texts
         ]
         return verify_binding(claim.source_name, claim.target_name, texts)
+
+
+    # -- capability 8: chunk-level content retrieval -------------------
+
+    def search_content(
+        self, text: str, limit: int | None = None, allow_generic: bool = False
+    ) -> ContentResult:
+        """Retrieve source passages matching a question.
+
+        Abstains rather than guessing when the question carries no
+        specific term: a query of only generic words (runtime, service,
+        system...) would match almost any chunk, which is how the Day 3
+        evaluation recorded a false hit.
+        """
+        terms = parse_query(text)
+        cap = min(validate_limit(limit or DEFAULT_CONTENT_RESULTS),
+                  MAX_CONTENT_RESULTS)
+
+        if terms.is_empty:
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method="fulltext",
+                abstained=True,
+                abstain_reason="no searchable terms after removing stopwords",
+                limitations=["The question contained no indexable term."],
+            )
+        if terms.is_generic_only and not allow_generic:
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method="fulltext",
+                abstained=True,
+                abstain_reason=(
+                    "every term in the question is generic "
+                    f"({', '.join(terms.generic)}); these match most chunks "
+                    "and cannot establish relevance on their own"
+                ),
+                limitations=[
+                    "Add a distinguishing term, or set allow_generic to "
+                    "search anyway and treat the results as weak.",
+                ],
+            )
+
+        # Terms are joined with the index's OR operator. Measured on
+        # this index: space means AND, and a six-term AND matches
+        # nothing, while the same terms OR-ed rank the right chunk
+        # first. Relevance is then controlled by score order and by
+        # requiring a specific term in the returned passage.
+        #
+        # Characters with meaning in the index's query syntax are
+        # stripped from the search string only; the original term is
+        # kept for highlighting. The string is still a bound parameter.
+        search_terms = self._select_search_terms(terms)
+        if not search_terms:
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method="fulltext",
+                abstained=True,
+                abstain_reason="no term survived sanitisation for the index",
+                limitations=["Query terms were punctuation-only after cleaning."],
+            )
+        # Over-fetch a bounded candidate pool, then re-rank. The index
+        # ranks an OR query by raw term hits, which lets a chunk full of
+        # common words outrank the one chunk containing the rare term
+        # the question actually turns on.
+        pool = min(cap * 4, MAX_CONTENT_RESULTS * 4)
+        try:
+            rows = self._run(
+                "fulltext_chunks",
+                {"search": "|".join(search_terms), "limit": pool},
+            )
+        except Exception as exc:  # noqa: BLE001 - index may reject syntax
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method="fulltext",
+                abstained=True,
+                abstain_reason=f"full-text query failed: {type(exc).__name__}",
+                limitations=[str(exc)[:200]],
+            )
+
+        rows = self._rerank_by_idf(rows, terms)[:cap]
+
+        meta = self.document_metadata()
+        evidence: list[ContentEvidence] = []
+        for rank, (chunk_id, chunk_index, chunk_text, doc_id, doc_path, score) in enumerate(
+            rows, start=1
+        ):
+            chunk_text = chunk_text or ""
+            passage, start, end, specific_hits = select_passage(chunk_text, terms)
+
+            # A quote is never invented: the excerpt must be a literal
+            # substring of the stored chunk.
+            status = EvidenceStatus.EXACT_PASSAGE
+            limitations: list[str] = []
+            if not passage or passage not in chunk_text:
+                status = EvidenceStatus.INCOMPLETE
+                limitations.append(
+                    "the passage could not be recovered exactly from the "
+                    "stored chunk; no quote is given"
+                )
+                passage = ""
+            elif len(passage) >= MAX_EXCERPT_CHARS:
+                status = EvidenceStatus.BOUNDED_EXCERPT
+                limitations.append(
+                    f"excerpt truncated to {MAX_EXCERPT_CHARS} characters"
+                )
+
+            lowered = passage.casefold()
+            matched_specific = tuple(t for t in terms.specific if t in lowered)
+            matched_generic = tuple(t for t in terms.generic if t in lowered)
+            qualifiers = tuple(
+                sorted({m.group(0).strip().casefold()
+                        for m in QUALIFIER_PATTERN.finditer(passage)})
+            )
+            if qualifiers:
+                limitations.append(
+                    "the passage contains qualifying or negating language "
+                    f"({', '.join(qualifiers)}); read it in full"
+                )
+            if not matched_specific and status is not EvidenceStatus.INCOMPLETE:
+                limitations.append(
+                    "no specific query term appears in this passage; the "
+                    "match is weak"
+                )
+
+            entry = meta.get(doc_id) or {}
+            evidence.append(
+                ContentEvidence(
+                    evidence_id=evidence_id(chunk_id, start, end),
+                    document_id=doc_id,
+                    document_path=doc_path,
+                    document_title=entry.get("title"),
+                    source_type=entry.get("source_type"),
+                    chunk_id=chunk_id,
+                    chunk_index=chunk_index,
+                    passage=passage,
+                    passage_start=start,
+                    passage_end=end,
+                    match_method="falkordb_fulltext_index",
+                    score=float(score),
+                    rank=rank,
+                    specific_terms_matched=matched_specific,
+                    generic_terms_matched=matched_generic,
+                    qualifiers_present=qualifiers,
+                    source_locator=find_heading(chunk_text, start),
+                    status=status,
+                    limitations=limitations,
+                )
+            )
+
+        result_limitations = [
+            "Scores are lexical relevance within this result set only; "
+            "they are not probabilities and are not comparable across "
+            "queries.",
+            "Lexical matching finds wording, not meaning: a passage that "
+            "answers the question in different words will be missed.",
+        ]
+        if not evidence:
+            return ContentResult(
+                query=text, terms=terms, evidence=[], method="fulltext",
+                abstained=True,
+                abstain_reason="no chunk matched the specific terms",
+                limitations=result_limitations,
+            )
+        return ContentResult(
+            query=text, terms=terms, evidence=evidence, method="fulltext",
+            limitations=result_limitations,
+        )
+
+
+
+    # Searching with every term buries the answer. Measured on
+    # qst_0089 ("three runtime precision settings ... fp32"):
+    #
+    #   all 8 terms            expected document not in the top 12
+    #   top-4 by IDF           rank 10
+    #   top-2 by IDF           rank 1
+    #   rarest term alone      rank 1
+    #
+    # An OR of many terms lets chunks that match several common words
+    # outrank the one chunk containing the rare word the question turns
+    # on. So the search uses only the most distinctive terms; the rest
+    # still count when re-ranking and highlighting.
+    SEARCH_TERM_LIMIT = 3
+
+    def _select_search_terms(self, terms) -> list[str]:
+        """The most distinctive terms, cleaned for the index syntax."""
+
+        def clean(term: str) -> str:
+            return re.sub(r"[^A-Za-z0-9_]", " ", term).strip().replace(" ", "")
+
+        candidates = list(terms.specific) or list(terms.generic)
+        weights = self.term_weights(candidates)
+        frequencies = dict(
+            self._run(
+                "term_document_frequency",
+                {"terms": [t.casefold() for t in candidates]},
+            )
+        )
+        # A term in no chunk cannot match anything, so it must not take
+        # one of the few search slots -- despite having the top IDF.
+        present = [t for t in candidates if int(frequencies.get(t.casefold(), 0) or 0) > 0]
+        ordered = sorted(
+            present or candidates,
+            key=lambda t: (-weights.get(t.casefold(), 0.0), t),
+        )
+        selected = []
+        for term in ordered:
+            cleaned = clean(term)
+            if len(cleaned) >= 3 and cleaned not in selected:
+                selected.append(cleaned)
+            if len(selected) >= self.SEARCH_TERM_LIMIT:
+                break
+        return selected
+
+    def term_weights(self, terms) -> dict[str, float]:
+        """Inverse document frequency per term, over the chunk set.
+
+        A term in nearly every chunk carries almost no weight; one in a
+        single chunk carries a lot. This generalises the hardcoded
+        generic-token list: it catches corpus-specific common words the
+        list does not name.
+        """
+        wanted = [t.casefold() for t in terms if t]
+        if not wanted:
+            return {}
+        total = self._run("count_chunks", {})[0][0] or 1
+        weights: dict[str, float] = {}
+        for term, df in self._run("term_document_frequency", {"terms": wanted}):
+            frequency = int(df or 0)
+            # Unseen terms get the maximum weight: finding the one chunk
+            # that does contain them is exactly what we want.
+            weights[term] = math.log(1 + total / (1 + frequency))
+        return weights
+
+    def _rerank_by_idf(self, rows, terms):
+        """Order candidates by summed IDF of the terms they contain."""
+        if not rows:
+            return rows
+        weights = self.term_weights(terms.all_terms)
+        if not weights:
+            return rows
+
+        def key(row):
+            text = (row[2] or "").casefold()
+            specific = sum(
+                weights.get(t, 0.0) for t in terms.specific if t in text
+            )
+            # Generic terms contribute a token amount so they can break
+            # a tie, never create a match on their own.
+            generic = 0.05 * sum(
+                weights.get(t, 0.0) for t in terms.generic if t in text
+            )
+            # Index score and chunk id keep the order deterministic.
+            return (-(specific + generic), -float(row[5] or 0.0), row[0])
+
+        return sorted(rows, key=key)
 
     # -- capability 4: evidence ----------------------------------------
 

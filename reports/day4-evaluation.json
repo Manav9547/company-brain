@@ -1,0 +1,471 @@
+{
+  "benchmark_questions": [
+    {
+      "question_id": "qst_0025",
+      "question_type": "basic",
+      "question": "In the enterprise tenant cutover go-live runbook, what latency threshold triggers escalation based on the 95th percentile being too high, and how long does it need to be sustained?",
+      "expected_graph_ids": [
+        "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058"
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "erb:fireflies:dsid_a9d76bcb3bc1475abc9d6f8f83a6eba8"
+      ],
+      "document_recall_rank": null,
+      "answer_status": "partial",
+      "claims": 3,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_3191c1e26ad17afa",
+        "document_id": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "document_path": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "document_title": "variance-aware-autoscaler-and-intermittent-surge-fairness",
+        "source_type": "github",
+        "chunk_id": "dffd7c0b-c1b3-431a-8771-242290936aef",
+        "chunk_index": 1,
+        "passage": "Performance impact: controller runs O(N) over active tenants; optimized with shard workers and sampling for large clusters. Implementation notes and tradeoffs: - We intentionally use sqrt(variance) to keep units closer to rate while still reflecting variability. - To limit overhead, high-cardinality tenant metrics are aggregated into percentiles by default; full per-tenant metrics are optional via config. - There is a small potential for temporary unfairness during burst draining windows; the time-decayed ledger mitigates this.",
+        "passage_offsets": [
+          1304,
+          1837
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 1.25,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "tenant",
+          "percentile",
+          "high"
+        ],
+        "generic_terms_matched": [],
+        "qualifiers_present": [],
+        "source_locator": null,
+        "status": "exact_passage",
+        "limitations": []
+      }
+    },
+    {
+      "question_id": "qst_0033",
+      "question_type": "basic",
+      "question": "In the security review meeting about private cloud upgrades for a financial services customer, what was the stated minimum audit log retention period they wanted?",
+      "expected_graph_ids": [
+        "erb:fireflies:dsid_05faa1ab6427403888a06d7083c7f0a9"
+      ],
+      "retrieved_document_ids": [
+        "erb:confluence:dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91"
+      ],
+      "document_recall_rank": null,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_65d6e82e79840997",
+        "document_id": "erb:confluence:dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+        "document_path": "erb:confluence:dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+        "document_title": "Executive Escalation Protocol (Support/CS → Leadership)",
+        "source_type": "confluence",
+        "chunk_id": "bd2e32f9-9f39-4b3b-b282-76cef82269dc",
+        "chunk_index": 4,
+        "passage": "1) **P0/P1 for an Enterprise, Dedicated, or Private customer** with material business impact\n2) Broad impact across multiple customers/regions that may require **public comms** (status page or banner)\n3) Incident duration is likely to exceed customer expectations (see SLA policy) and requires leadership visibility\n4) Security/compliance risk is suspected (e.g., audit log integrity concerns, access/auth anomalies)\n\n### B) Contractual / SLA / financial triggers\nEscalate when:\n1) A customer claims an **SLA breach** (or one is likely) and requests remediation",
+        "passage_offsets": [
+          88,
+          649
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.909090909090909,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "security",
+          "private",
+          "financial",
+          "audit",
+          "log"
+        ],
+        "generic_terms_matched": [
+          "customer"
+        ],
+        "qualifiers_present": [
+          "may"
+        ],
+        "source_locator": "A) Severity / customer impact triggers",
+        "status": "exact_passage",
+        "limitations": [
+          "the passage contains qualifying or negating language (may); read it in full"
+        ]
+      }
+    },
+    {
+      "question_id": "qst_0041",
+      "question_type": "basic",
+      "question": "In the security review call about buying an LLM inference service through AWS Marketplace, what was said about whether cross-region failover is enabled by default for the hosted endpoint?",
+      "expected_graph_ids": [
+        "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c"
+      ],
+      "retrieved_document_ids": [
+        "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c",
+        "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+        "erb:fireflies:dsid_3c9fe2220c204f13b878bd7d3a168f91",
+        "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+      ],
+      "document_recall_rank": 1,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_47306562ee0ce86c",
+        "document_id": "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c",
+        "document_path": "erb:fireflies:dsid_862bb899faac43feab4f92a12d320e7c",
+        "document_title": "Marketplace security review - Redwood Inference x Helio Finance",
+        "source_type": "fireflies",
+        "chunk_id": "adc32727-bb79-4307-8a74-34834a779e49",
+        "chunk_index": 0,
+        "passage": "# Marketplace security review - Redwood Inference x Helio Finance\n\nSource type: fireflies\nDataset document ID: dsid_862bb899faac43feab4f92a12d320e7c\n\nFireflies.ai - Call Transcript\n\nTitle: Marketplace security review - Redwood Inference x Helio Finance\nDate: 2026-02-03\nStart time: 18:00 UTC\nDuration: 52 minutes\n\nAttendees\n- Stephanie Nguyen (Redwood, AE)\n- Markus Klein (Redwood, Solutions Engineering)\n- Naomi Feldman (Redwood, Security/Compliance PM)\n- Olga Petrov (Redwood, GRC)\n- Priya Desai (Helio Finance, Security Engineering)\n- Tom Gallagher (Helio Finance, GRC/Compliance)",
+        "passage_offsets": [
+          0,
+          583
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.6,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "security",
+          "review",
+          "call",
+          "inference",
+          "marketplace"
+        ],
+        "generic_terms_matched": [],
+        "qualifiers_present": [],
+        "source_locator": null,
+        "status": "exact_passage",
+        "limitations": []
+      }
+    },
+    {
+      "question_id": "qst_0074",
+      "question_type": "basic",
+      "question": "How does the new v1 chat compatibility layer handle invalid tool or function schemas, and what HTTP status does it return when validation fails?",
+      "expected_graph_ids": [
+        "erb:github:dsid_8779ac72d6504759b701178632772f6c"
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_8779ac72d6504759b701178632772f6c",
+        "erb:github:dsid_96912c22b0b04024b573606105bd5ea0",
+        "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+        "erb:fireflies:dsid_aa97b7293f9f4f3c8180f645e4fe5911",
+        "erb:fireflies:dsid_aa97b7293f9f4f3c8180f645e4fe5911"
+      ],
+      "document_recall_rank": 1,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_814469ab2ec5f8e8",
+        "document_id": "erb:github:dsid_8779ac72d6504759b701178632772f6c",
+        "document_path": "erb:github:dsid_8779ac72d6504759b701178632772f6c",
+        "document_title": "v1 OpenAI chat: response sculpting, stop coalescing, and streaming logprob envelope",
+        "source_type": "github",
+        "chunk_id": "fba8341a-40b5-4bc6-9f57-2c0cf908dab5",
+        "chunk_index": 1,
+        "passage": "Ling Chen: Streaming logprob envelope looks good but please document the size impact on the stream frame and add opt-out for clients concerned about bandwidth. Asha Kapoor: Introduced a `logprobs=none|summary|full` mapping; default remains none. Documented bandwidth considerations in docs/openai_compat.md. Noah Patel: Function schema validation makes sense; can we fail closed for invalid schemas or return a 4xx error to the caller? Asha Kapoor: We return a 422 with a structured error payload and a telemetry event. This is covered in schema_validator.go and e2e tests.",
+        "passage_offsets": [
+          937,
+          1510
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 2.2,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "invalid",
+          "function",
+          "schemas",
+          "return",
+          "validation"
+        ],
+        "generic_terms_matched": [],
+        "qualifiers_present": [],
+        "source_locator": null,
+        "status": "exact_passage",
+        "limitations": []
+      }
+    },
+    {
+      "question_id": "qst_0089",
+      "question_type": "basic",
+      "question": "What are the three runtime precision settings introduced for controlling fp32 vs lower precision execution, and what does each mode allow?",
+      "expected_graph_ids": [
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e"
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e"
+      ],
+      "document_recall_rank": 1,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_651d9dca869632a4",
+        "document_id": "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "document_path": "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "document_title": "Introduce \"safelock\" fast-path gating + precision toggle and KV-eviction safety for runtime",
+        "source_type": "github",
+        "chunk_id": "83b8f8e1-11b2-482f-ae0d-28e44c64b31f",
+        "chunk_index": 0,
+        "passage": "The safelock prevents switching to a fast path unless a set of runtime validators pass (numerical consistency, kv-cache integrity checks, and recent success window).\\n- Introduces a precision toggle API (per-model, per-deployment) with three modes: strict (fp32 only), balanced (fp16 with strict validators), aggressive (fp16/int8 allowed once warmed).\\n- Adds a lightweight runtime validator harness: stochastic correctness probes run as background requests against canary inputs to compute divergence metrics (token-level mismatch rate, logit-delta distribution).",
+        "passage_offsets": [
+          708,
+          1273
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.0897435897435897,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "three",
+          "precision",
+          "fp32",
+          "mode",
+          "allow"
+        ],
+        "generic_terms_matched": [
+          "runtime"
+        ],
+        "qualifiers_present": [
+          "only",
+          "unless"
+        ],
+        "source_locator": "Introduce \"safelock\" fast-path gating + precision toggle and KV-eviction safety for runtime",
+        "status": "exact_passage",
+        "limitations": [
+          "the passage contains qualifying or negating language (only, unless); read it in full"
+        ]
+      }
+    },
+    {
+      "question_id": "qst_0125",
+      "question_type": "basic",
+      "question": "What is the formula used by the new autoscaling approach that combines a high-percentile request rate with request variability to compute effective demand, including the default weights?",
+      "expected_graph_ids": [
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe"
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "erb:github:dsid_aa532b5a3c634229b9a068654b945c6c",
+        "erb:confluence:dsid_409618a3958944f9b78362ed7e01bb33",
+        "erb:github:dsid_aa532b5a3c634229b9a068654b945c6c"
+      ],
+      "document_recall_rank": 1,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_b3436763bdde98e4",
+        "document_id": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "document_path": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "document_title": "variance-aware-autoscaler-and-intermittent-surge-fairness",
+        "source_type": "github",
+        "chunk_id": "dffd7c0b-c1b3-431a-8771-242290936aef",
+        "chunk_index": 1,
+        "passage": "Backwards compatibility: default behavior unchanged when feature flag disabled. Migration: none. Observability and dashboards: new Grafana panels added (per-tenant variance heatmap, effective_demand distribution, burst_credit_consumption by tenant percentile). Performance impact: controller runs O(N) over active tenants; optimized with shard workers and sampling for large clusters. Implementation notes and tradeoffs: - We intentionally use sqrt(variance) to keep units closer to rate while still reflecting variability.",
+        "passage_offsets": [
+          1043,
+          1566
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.833333333333333,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "rate",
+          "variability",
+          "effective",
+          "demand",
+          "default"
+        ],
+        "generic_terms_matched": [
+          "new"
+        ],
+        "qualifiers_present": [],
+        "source_locator": null,
+        "status": "exact_passage",
+        "limitations": []
+      }
+    },
+    {
+      "question_id": "qst_0189",
+      "question_type": "semantic",
+      "question": "In our offline installer release process, how do we expose per-component supply chain provenance so an operator can see which build system and commit produced each piece and optionally enforce that missing or bad attestations fail the index step?",
+      "expected_graph_ids": [
+        "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3"
+      ],
+      "retrieved_document_ids": [
+        "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+        "erb:github:dsid_b253f5cc715f4d47bdd578edd6f2f19e",
+        "erb:github:dsid_426ca69578a84dd4af512e5a2782086e",
+        "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724"
+      ],
+      "document_recall_rank": 1,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_71fbd011343781cd",
+        "document_id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "document_path": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "document_title": "aggregate artifact origins into release index for private-installer",
+        "source_type": "github",
+        "chunk_id": "50ab0804-b2db-4248-bfa8-9a164b4836b2",
+        "chunk_index": 0,
+        "passage": "Existing release index entries pointed to single build blobs but lost origin metadata (repo/build-job/container image digest). This PR extends the release index generation to aggregate origin provenance across repos/pipelines so operators can inspect where each artifact came from and verify chain-of-custody at install time.\\n\\nWhat this PR does: - Adds an `origins` aggregate block to the release index JSON that lists source repository, pipeline job id, build commit, and optional SBOM/cosign references per artifact.",
+        "passage_offsets": [
+          573,
+          1093
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.888888888888889,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "release",
+          "chain",
+          "provenance",
+          "operator",
+          "build",
+          "commit",
+          "each",
+          "index"
+        ],
+        "generic_terms_matched": [],
+        "qualifiers_present": [],
+        "source_locator": "aggregate artifact origins into release index for private-installer",
+        "status": "exact_passage",
+        "limitations": []
+      }
+    },
+    {
+      "question_id": "qst_0232",
+      "question_type": "semantic",
+      "question": "In our agent runtime, parallel tool responses sometimes stomp each other and the final structured payload varies run to run; where is the proposal that adds a deterministic way to combine overlapping JSON outputs plus per-invocation jittered exponential retry limits to prevent retry storms?",
+      "expected_graph_ids": [
+        "erb:github:dsid_b253f5cc715f4d47bdd578edd6f2f19e"
+      ],
+      "retrieved_document_ids": [
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "erb:github:dsid_8779ac72d6504759b701178632772f6c",
+        "erb:github:dsid_aa532b5a3c634229b9a068654b945c6c",
+        "erb:fireflies:dsid_7d9551aa21124d70b0e247c390d88622",
+        "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+      ],
+      "document_recall_rank": null,
+      "answer_status": "partial",
+      "claims": 5,
+      "unsupported_claims": 0,
+      "top_evidence": {
+        "evidence_id": "ev_3cf992478882818f",
+        "document_id": "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "document_path": "erb:fireflies:dsid_6c4c1c875e704f09b4d791d64d7bc7e5",
+        "document_title": "GCP Marketplace onboarding + billing review (Redwood Inference)",
+        "source_type": "fireflies",
+        "chunk_id": "57895fda-71f2-4f20-a660-767fda810eff",
+        "chunk_index": 13,
+        "passage": "[25:12] Chris Osei: We’re finalizing vanity redirects for marketplace. Okay. [25:16] (minor audio glitch)\n\n[25:18] Nadia Rahman: Can we ask about time window for metering submissions? Like can we send usage events delayed by a day? [25:26] Miguel Alvarez: There is a window; don’t send extremely late. A few hours delay is okay. A day is sometimes okay but not ideal. Send as close to real time as possible. Again, I’ll send guidance. [25:43] Nadia Rahman: Got it. [25:45] Cole Summers: For retry logic, if API errors, we retry with exponential backoff. If it fails for a long time, we queue.",
+        "passage_offsets": [
+          1364,
+          1956
+        ],
+        "match_method": "falkordb_fulltext_index",
+        "score": 0.3,
+        "score_semantics": "Lexical relevance from the FalkorDB FULLTEXT index on Chunk.text. Higher is a better lexical match within this result set only. It is NOT a probability and NOT comparable across different queries.",
+        "rank": 1,
+        "specific_terms_matched": [
+          "sometimes",
+          "final",
+          "exponential",
+          "retry"
+        ],
+        "generic_terms_matched": [],
+        "qualifiers_present": [
+          "but not",
+          "if"
+        ],
+        "source_locator": null,
+        "status": "exact_passage",
+        "limitations": [
+          "the passage contains qualifying or negating language (but not, if); read it in full"
+        ]
+      }
+    }
+  ],
+  "required_cases": [
+    {
+      "id": "day4_content",
+      "kind": "technical_content",
+      "question": "What are the three runtime precision settings introduced for controlling fp32 vs lower precision execution?",
+      "expected": "a source-backed passage from the precision-toggle PR",
+      "passed": true,
+      "detail": "10 passage(s) with provenance",
+      "answer_status": "partial",
+      "mode_used": "content",
+      "unsupported_claims": 0
+    },
+    {
+      "id": "day4_impact",
+      "kind": "multi_hop_impact",
+      "question": "What depends on Redwood API?",
+      "expected": "a chain-shaped multi-hop path with evidence on every edge",
+      "passed": true,
+      "detail": "1 multi-hop chain(s); evidence on every edge=True",
+      "answer_status": "partial",
+      "mode_used": "impact",
+      "unsupported_claims": 0
+    },
+    {
+      "id": "day4_unanswerable",
+      "kind": "unanswerable",
+      "question": "What is the airspeed velocity of an unladen swallow?",
+      "expected": "abstain",
+      "passed": true,
+      "detail": "answer_status=abstained",
+      "answer_status": "abstained",
+      "mode_used": "content",
+      "unsupported_claims": 0
+    },
+    {
+      "id": "day4_ambiguous",
+      "kind": "ambiguous_entity",
+      "question": "Redwood Inference",
+      "expected": "report candidates, assess no impact",
+      "passed": true,
+      "detail": "3 candidates, no impact assessed",
+      "answer_status": "partial",
+      "mode_used": "auto",
+      "unsupported_claims": 0
+    }
+  ],
+  "metrics": {
+    "document_recall_hits": 5,
+    "document_recall_total": 8,
+    "top1_precision": 5,
+    "behaviour_passed": 4,
+    "behaviour_total": 4,
+    "unsupported_claims": 0,
+    "evidence_integrity_problems": 0,
+    "correct_abstentions": 1,
+    "abstention_cases": 1
+  }
+}
