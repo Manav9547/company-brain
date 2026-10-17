@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from content_retrieval import ContentResult  # noqa: E402
 from evidence import DEPENDENCY_PREDICATES, claim_to_dict  # noqa: E402
+from relationship_validator import validate_with_fallback  # noqa: E402
 from retrieval import (  # noqa: E402
     DEFAULT_HOPS,
     DEFAULT_RESULTS,
@@ -467,6 +468,7 @@ class InvestigationService:
         # Attach a source passage to every impact edge, so an impact
         # claim can cite evidence ids just as a content claim does.
         evidence_by_edge: dict[str, str] = {}
+        evidence_detail: dict[str, dict] = {}
         shows_relationship: dict[str, bool] = {}
         edge_evidence: list[dict] = []
         for path in paths:
@@ -479,10 +481,12 @@ class InvestigationService:
                     passage = self._edge_passage(rel)
                     if passage:
                         evidence_by_edge[key] = passage["evidence_id"]
+                        evidence_detail[key] = passage
                         shows_relationship[key] = passage["shows_relationship"]
                         edge_evidence.append(passage)
                 rel["evidence_id"] = evidence_by_edge.get(key)
                 rel["evidence_shows_relationship"] = shows_relationship.get(key, False)
+                self._attach_edge_diagnostics(rel, evidence_detail.get(key))
         claims.extend(
             self._impact_claims(paths, evidence_by_edge, shows_relationship)
         )
@@ -657,6 +661,82 @@ class InvestigationService:
         edge_key = (
             f"{rel['source']['id']}|{rel['rel_type']}|{rel['target']['id']}"
         )
+        return self._build_edge_passage(rel, edge_key, source_names,
+                                        target_names)
+
+    @staticmethod
+    def _attach_edge_diagnostics(rel: dict, detail: dict | None) -> None:
+        """Attach the source passage and a predicate check to one edge.
+
+        Purely additive and purely diagnostic. It does not touch
+        ``supports_impact_claim``, ``claim_status``, eligibility, the
+        predicate allowlist or traversal — a reader can see more, the
+        system decides nothing differently.
+
+        It exists because the only text on a relationship was ``fact``,
+        which is the model's own prose: Phase G measured 0 of 186 facts
+        as verbatim source. A UI rendering ``fact`` as a quotation would
+        be showing generated text as evidence. These fields give it the
+        real passage instead, joined by the edge's own ``evidence_id``.
+
+        ``predicate_verified`` answers a narrower question than the
+        path-level ``claim_status``: does the cited sentence actually
+        state this predicate, in this direction? A path can read
+        ``source_backed`` -- meaning every hop had both endpoints in one
+        sentence -- while an individual edge's predicate is unverified.
+        Separating the two is the point.
+        """
+        rel["evidence_passage"] = None
+        rel["evidence_document_title"] = None
+        rel["evidence_chunk_id"] = None
+
+        if not detail:
+            # Fail closed for the diagnostic. False here means "not
+            # verified from a cited passage", never "known to be false".
+            rel["predicate_verified"] = False
+            rel["predicate_reason"] = (
+                "no source passage is attached to this edge, so the "
+                "predicate could not be checked. This does not mean the "
+                "relationship is false."
+            )
+            return
+
+        rel["evidence_passage"] = detail.get("passage")
+        titles = detail.get("document_titles") or []
+        rel["evidence_document_title"] = titles[0] if titles else None
+        rel["evidence_chunk_id"] = detail.get("chunk_id")
+
+        # Prefer the single sentence naming both endpoints. Grading a
+        # whole chunk lets a name occurring anywhere in it bind, which
+        # is how a compound modifier can masquerade as a subject.
+        sentence = detail.get("relationship_sentence") or detail.get("passage")
+        if not sentence:
+            rel["predicate_verified"] = False
+            rel["predicate_reason"] = (
+                "the attached evidence has no usable sentence, so the "
+                "predicate could not be checked."
+            )
+            return
+
+        verdict = validate_with_fallback(
+            source_name=rel["source"]["name"],
+            target_name=rel["target"]["name"],
+            predicate=rel["rel_type"] or "",
+            sentence=sentence,
+            source_id=rel["source"]["id"],
+            target_id=rel["target"]["id"],
+        )
+        rel["predicate_verified"] = bool(verdict.eligible_for_strong_impact)
+        rel["predicate_status"] = verdict.verification_status
+        rel["predicate_reason"] = verdict.review_reason
+
+    def _build_edge_passage(self, rel: dict, edge_key: str,
+                            source_names, target_names) -> dict | None:
+        """The passage search itself. Split out of _edge_passage only so
+        the diagnostics helper can sit beside it without interrupting
+        this method's body."""
+        from content_retrieval import evidence_id, find_heading
+        from evidence import _sentences
 
         chunks = list(
             self.api._run(
