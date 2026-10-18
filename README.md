@@ -416,6 +416,7 @@ data/
   graph-exports/               redacted graph exports (the backup)
   fixtures/                    synthetic dependency fixture, labelled as synthetic
 docs/                          one report per phase, including what failed
+  specs/                       the implementation briefs each phase was built from
 reports/                       frozen evaluation artifacts and gold sets
 tests/
   unit/                        no database, no network, no API key

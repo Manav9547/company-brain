@@ -1,8 +1,14 @@
 # Company Brain — session handout
 
 **Written for:** the next session picking this project up cold.
-**Last verified:** 2026-10-17 · **Commit:** `54063f8` (95 uncommitted files)
-**Test baseline:** 559 unit · 220 integration (`--require-graph`) · all passing
+**Last verified:** 2026-10-18 · **Commit:** `e5a8178` · working tree clean
+**Test baseline:** 955 passing, 1 skipped (`tests/unit tests/integration --require-graph`)
+
+> **Sections 8 and 9 predate 2026-10-18.** Everything shipped that day —
+> the agent, `POST /ask` and `/ask/stream`, the React Ask view, graph
+> exports — is described in `README.md` and in the four reports listed
+> under §11. The architecture, constraints, policy constants and known
+> defects below are all still accurate.
 
 Read §1 and §2 before touching anything. §3 is the map. §9 is what to do next.
 
@@ -326,8 +332,8 @@ Run this first in any new session. If the protected counts differ, **stop
 and investigate** — do not rebuild or re-ingest.
 
 ```bash
-python -m pytest tests/unit -q                         # expect 559 passed
-python -m pytest tests/integration --require-graph -q  # expect 220 passed
+python -m pytest tests/unit -q                         # expect 660 passed
+python -m pytest tests/integration --require-graph -q  # expect 295 passed, 1 skipped
 python -m uvicorn scripts.api:app --port 8000 &
 curl -s localhost:8000/health
 # expect: graph_reachable true, CompanyBrainBenchmark, 319 entities,
