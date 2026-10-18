@@ -318,7 +318,8 @@ class InvestigationService:
 
     # -- impact -------------------------------------------------------
 
-    def _impact(self, question: str, entity: str | None, hops: int, max_results: int):
+    def _impact(self, question: str, entity: str | None, hops: int,
+                max_results: int, policy=None):
         """Resolve a target, then traverse.
 
         An explicit `entity` is resolved directly. A bare question is
@@ -352,7 +353,8 @@ class InvestigationService:
         if resolved is None:
             return None, candidates, [], []
 
-        paths = self.api.impact_paths(resolved.id, hops=hops, limit=max_results)
+        paths = self.api.impact_paths(
+            resolved.id, hops=hops, limit=max_results, policy=policy)
         context = [
             claim_to_dict(c) for c in self.api.one_hop(resolved.id, limit=max_results)
         ]
@@ -430,7 +432,14 @@ class InvestigationService:
         max_results: int | None = None,
         hops: int | None = None,
         retrieval_mode=None,
+        policy=None,
     ) -> dict:
+        """``policy`` defaults to the production traversal policy.
+
+        It is not reachable from the HTTP layer: no request model has a
+        field for it, which `test_the_api_cannot_select_a_policy` pins.
+        Offline evaluation code passes a registered policy by name.
+        """
         if not question or not question.strip():
             raise RetrievalError("question must be a non-empty string")
         limit = min(max_results or DEFAULT_RESULTS, MAX_RESULTS)
@@ -462,7 +471,7 @@ class InvestigationService:
 
         if run_impact:
             resolved, candidates, paths, context = self._impact(
-                question, entity, depth, limit
+                question, entity, depth, limit, policy=policy
             )
 
         # Attach a source passage to every impact edge, so an impact
@@ -519,12 +528,70 @@ class InvestigationService:
                 != VerificationStatus.HUMAN_REVIEWED.value
                 for rel in rels
             )
+            # source_backed is the strongest thing this system says
+            # about a path, so it now requires more than endpoint
+            # binding: every hop's predicate must also be verified
+            # against its own sentence.
+            #
+            # Before this, a path could read source_backed while an
+            # edge inside it read predicate_verified: false -- both
+            # accurate under their own definitions, and badly
+            # misleading together. Measured on the benchmark, 2 of 4
+            # source_backed paths contained such an edge.
+            #
+            # A path that loses source_backed here becomes
+            # inferred_hypothesis, not a denial: the relationship may
+            # well hold, it simply is not established by the cited
+            # sentence.
+            all_predicates_verified = bool(rels) and all(
+                r.get("predicate_verified") for r in rels)
+            path["all_predicates_verified"] = all_predicates_verified
             path["claim_status"] = (
                 "source_backed"
-                if evidence_status is PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND
+                if (evidence_status is PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND
+                    and all_predicates_verified)
                 else "inferred_hypothesis"
             )
             path["caveat"] = ENDPOINT_BINDING_CAVEAT
+
+            # -- a hop the source argues against cannot carry impact --
+            #
+            # supports_impact_claim is decided during traversal, from
+            # the predicate, the evidence level and endpoint
+            # grounding. None of those reads the sentence, so
+            # "Checkout API does not depend on Reporting Warehouse"
+            # produced a DEPENDS_ON edge the traversal happily marked
+            # supportive while the edge diagnostic said
+            # predicate_verified: false.
+            #
+            # Only two verdicts are treated as disqualifying, and the
+            # distinction is deliberate:
+            #
+            #   negated   - the sentence denies the relationship
+            #   uncertain - it is hypothetical, planned or requested
+            #
+            # Both are evidence *against* a present-tense dependency.
+            # A merely unestablished edge (no cue found, one endpoint
+            # missing) is absence of evidence and is left alone: it
+            # already shows as inferred_hypothesis, and downgrading it
+            # here would assert the relationship is false, which the
+            # evidence does not support.
+            contradicted = [
+                r for r in rels
+                if r.get("predicate_polarity") in ("negated", "uncertain")
+            ]
+            if contradicted and path.get("supports_impact_claim"):
+                path["supports_impact_claim"] = False
+                path["claim_status"] = "insufficient_evidence"
+                path["impact_blocked_by"] = [
+                    {
+                        "edge": f"{r['source']['name']} -{r['rel_type']}-> "
+                                f"{r['target']['name']}",
+                        "polarity": r.get("predicate_polarity"),
+                        "reason": r.get("predicate_reason"),
+                    }
+                    for r in contradicted
+                ]
 
         impact_claims = [c for c in claims if c.status is not ClaimStatus.WEAK_CONTEXTUAL]
 
@@ -690,9 +757,11 @@ class InvestigationService:
         rel["evidence_document_title"] = None
         rel["evidence_chunk_id"] = None
 
-        if not detail:
+        if not detail and not rel.get("source_quote"):
             # Fail closed for the diagnostic. False here means "not
             # verified from a cited passage", never "known to be false".
+            rel["evidence_source"] = None
+            rel["predicate_polarity"] = None
             rel["predicate_verified"] = False
             rel["predicate_reason"] = (
                 "no source passage is attached to this edge, so the "
@@ -701,17 +770,38 @@ class InvestigationService:
             )
             return
 
-        rel["evidence_passage"] = detail.get("passage")
+        # Past the early return an edge may still have no passage, if
+        # it carries a stored quote but no recomputed detail.
+        detail = detail or {}
         titles = detail.get("document_titles") or []
         rel["evidence_document_title"] = titles[0] if titles else None
-        rel["evidence_chunk_id"] = detail.get("chunk_id")
+
+        # An edge written by the quote-first extractor already carries
+        # the exact sentence the model quoted. Prefer it: the passage
+        # recomputed here searches for a window containing both
+        # endpoints, and on the fixture it landed on the wrong
+        # sentence twice out of two while the stored quote was right
+        # both times. Fall back to the recomputed passage for edges
+        # from the default extractor, which store no quote.
+        stored = rel.get("source_quote")
+        if stored:
+            rel["evidence_passage"] = stored
+            rel["evidence_chunk_id"] = (
+                rel.get("quote_chunk_id") or detail.get("chunk_id"))
+            rel["evidence_source"] = "extractor_quote"
+        else:
+            rel["evidence_passage"] = detail.get("passage")
+            rel["evidence_chunk_id"] = detail.get("chunk_id")
+            rel["evidence_source"] = "recomputed_passage"
 
         # Prefer the single sentence naming both endpoints. Grading a
         # whole chunk lets a name occurring anywhere in it bind, which
         # is how a compound modifier can masquerade as a subject.
-        sentence = detail.get("relationship_sentence") or detail.get("passage")
+        sentence = (stored or detail.get("relationship_sentence")
+                    or detail.get("passage"))
         if not sentence:
             rel["predicate_verified"] = False
+            rel["predicate_polarity"] = None
             rel["predicate_reason"] = (
                 "the attached evidence has no usable sentence, so the "
                 "predicate could not be checked."
@@ -728,6 +818,11 @@ class InvestigationService:
         )
         rel["predicate_verified"] = bool(verdict.eligible_for_strong_impact)
         rel["predicate_status"] = verdict.verification_status
+        # negated | uncertain | supported | not_supported.
+        # The path rule needs this finer value: verification_status
+        # reports "predicate_not_supported" for both a denial and a
+        # missing cue, which are not the same thing.
+        rel["predicate_polarity"] = verdict.predicate_support_status
         rel["predicate_reason"] = verdict.review_reason
 
     def _build_edge_passage(self, rel: dict, edge_key: str,

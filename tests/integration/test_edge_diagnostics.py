@@ -252,3 +252,142 @@ def test_the_experimental_gate_is_still_absent_from_production():
     for name in ("investigation.py", "api.py", "retrieval.py"):
         source = (PROJECT_ROOT / "scripts" / name).read_text(encoding="utf-8")
         assert "impact_type_gate" not in source
+
+
+# -- Stored extractor quote beats a recomputed passage -----------------
+
+
+def test_a_stored_extractor_quote_is_preferred_over_a_recomputed_one():
+    """An edge written by the quote-first extractor carries the exact
+    sentence the model quoted.
+
+    The passage recomputed at read time searches for a window naming
+    both endpoints, and on the synthetic chain fixture it landed on
+    the wrong sentence for both chain edges while the stored quote was
+    right for both. Prefer the stored one when it exists.
+    """
+    rel = {"source": {"id": "a", "name": "Ledger Service"},
+           "target": {"id": "b", "name": "Vault Keystore"},
+           "rel_type": "DEPENDS_ON",
+           "source_quote": "Ledger Service depends on Vault Keystore for "
+                           "signing material.",
+           "quote_chunk_id": "chunk-stored"}
+    detail = {"passage": "some other window naming Ledger Service and "
+                         "Vault Keystore but stating nothing",
+              "relationship_sentence": None,
+              "chunk_id": "chunk-recomputed", "document_titles": ["Doc"]}
+    InvestigationService._attach_edge_diagnostics(rel, detail)
+    assert rel["evidence_passage"] == rel["source_quote"]
+    assert rel["evidence_chunk_id"] == "chunk-stored"
+    assert rel["evidence_source"] == "extractor_quote"
+    assert rel["predicate_verified"] is True
+
+
+def test_without_a_stored_quote_the_recomputed_passage_is_used():
+    """Edges from the default extractor carry no quote; behaviour there
+    must be unchanged."""
+    rel = {"source": {"id": "a", "name": "A"},
+           "target": {"id": "b", "name": "B"}, "rel_type": "DEPENDS_ON"}
+    detail = {"passage": "A depends on B.", "relationship_sentence": "A depends on B.",
+              "chunk_id": "c1", "document_titles": ["Doc"]}
+    InvestigationService._attach_edge_diagnostics(rel, detail)
+    assert rel["evidence_passage"] == "A depends on B."
+    assert rel["evidence_chunk_id"] == "c1"
+    assert rel["evidence_source"] == "recomputed_passage"
+
+
+def test_a_stored_quote_that_negates_still_fails_the_predicate_check():
+    """The negative control from the synthetic fixture."""
+    rel = {"source": {"id": "a", "name": "Checkout API"},
+           "target": {"id": "b", "name": "Reporting Warehouse"},
+           "rel_type": "DEPENDS_ON",
+           "source_quote": "Checkout API does not depend on Reporting Warehouse.",
+           "quote_chunk_id": "c1"}
+    InvestigationService._attach_edge_diagnostics(rel, None)
+    assert rel["predicate_verified"] is False
+    assert "negates" in rel["predicate_reason"]
+
+
+# -- Path-level honesty (Phase 1 fix) ----------------------------------
+#
+# supports_impact_claim is decided during traversal from the predicate,
+# the evidence level and endpoint grounding -- none of which reads the
+# sentence. A negated DEPENDS_ON edge therefore used to produce a path
+# marked supportive while its own edge diagnostic said
+# predicate_verified: false.
+
+FIXTURE_GRAPH = "CompanyBrainChainFixture"
+
+
+def fixture_service(request):
+    from investigation import InvestigationService
+    api = GraphRetriever(graph_name=FIXTURE_GRAPH)
+    try:
+        api.connect()
+    except GraphUnavailable as exc:
+        if request.config.getoption("--require-graph"):
+            pytest.skip(f"{FIXTURE_GRAPH} not built: {exc}")
+        pytest.skip(str(exc))
+    return InvestigationService(api)
+
+
+def test_a_negated_edge_cannot_support_an_impact_claim(request):
+    """'Checkout API does not depend on Reporting Warehouse.'"""
+    svc = fixture_service(request)
+    body = svc.investigate("What could break if we change Checkout API?",
+                           hops=1, max_results=25)
+    negated = [p for p in body["impact_paths"]
+               if any(r["target"]["name"] == "Reporting Warehouse"
+                      or r["source"]["name"] == "Reporting Warehouse"
+                      for r in p["relationships"])]
+    if not negated:
+        pytest.skip("negation control absent from this fixture build")
+    for path in negated:
+        assert path["supports_impact_claim"] is False
+        assert path["claim_status"] == "insufficient_evidence"
+        assert path.get("impact_blocked_by"), "no reason recorded"
+        assert path["impact_blocked_by"][0]["polarity"] == "negated"
+
+
+def test_the_valid_two_hop_chain_is_still_supported(request):
+    """The fix must not cost the one good result."""
+    svc = fixture_service(request)
+    body = svc.investigate("What could break if we change Vault Keystore?",
+                           hops=2, max_results=25)
+    two_hop = [p for p in body["impact_paths"]
+               if p["supports_impact_claim"] and len(p["relationships"]) == 2]
+    assert two_hop, "the valid two-hop chain disappeared"
+    path = two_hop[0]
+    assert path["claim_status"] == "source_backed"
+    assert [e["name"] for e in path["entities"]] == [
+        "Vault Keystore", "Ledger Service", "Checkout API"]
+    for rel in path["relationships"]:
+        assert rel["predicate_verified"] is True
+        assert rel["evidence_passage"]
+        assert rel["evidence_source"] == "extractor_quote"
+
+
+def test_an_unverified_edge_downgrades_the_path_without_denying_it(request):
+    """A hypothetical hop loses source_backed but is not called false."""
+    svc = fixture_service(request)
+    body = svc.investigate("What could break if we change Ledger Service?",
+                           hops=1, max_results=25)
+    stream = [p for p in body["impact_paths"]
+              if any(r["target"]["name"] == "Stream Bus"
+                     for r in p["relationships"])]
+    if not stream:
+        pytest.skip("hypothetical control absent from this fixture build")
+    for path in stream:
+        assert path["claim_status"] != "source_backed"
+        assert not path.get("impact_blocked_by"), (
+            "absence of a cue was treated as evidence against")
+
+
+def test_procurement_and_unknown_entities_abstain(request):
+    svc = fixture_service(request)
+    for question in ("What could break if we change CloudSecure Marketplace?",
+                     "What could break if we change Nonexistent Service?"):
+        body = svc.investigate(question, hops=2, max_results=25)
+        assert body["answer_status"] == "abstained"
+        assert not [p for p in body["impact_paths"]
+                    if p["supports_impact_claim"]]

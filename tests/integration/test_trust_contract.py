@@ -112,12 +112,36 @@ def test_the_caveat_says_binding_is_not_verification(impact):
 # -- One-hop supported, multi-hop partially supported ------------------
 
 
-def test_a_fully_bound_path_is_source_backed(impact):
+def test_source_backed_requires_binding_AND_verified_predicates(impact):
+    """Endpoint binding alone is no longer enough to claim source_backed.
+
+    It used to be: a path could read source_backed while an edge inside
+    it read predicate_verified false. Both were accurate under their own
+    definitions and badly misleading together, so source_backed now also
+    requires every hop's predicate to be verified against its own
+    sentence. A path that only clears the binding bar is an
+    inferred_hypothesis, which is a weaker claim, not a denial.
+    """
     for path in supported(impact):
-        if path["path_evidence_status"] == (
-            PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND.value
-        ):
+        bound = path["path_evidence_status"] == (
+            PathEvidenceStatus.ALL_HOPS_ENDPOINT_BOUND.value)
+        verified = all(r.get("predicate_verified")
+                       for r in path["relationships"])
+        if bound and verified:
             assert path["claim_status"] == "source_backed"
+        elif bound:
+            assert path["claim_status"] == "inferred_hypothesis"
+
+
+def test_no_source_backed_path_contains_an_unverified_edge(impact):
+    """The guarantee the previous contract could not make."""
+    for path in impact["impact_paths"]:
+        if path.get("claim_status") != "source_backed":
+            continue
+        for rel in path["relationships"]:
+            assert rel["predicate_verified"] is True, (
+                f"source_backed path contains an unverified edge: "
+                f"{rel['source']['name']} -> {rel['target']['name']}")
 
 
 def test_a_path_with_one_unbound_hop_is_a_hypothesis(impact):

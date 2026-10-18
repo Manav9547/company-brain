@@ -46,6 +46,7 @@ from content_retrieval import (  # noqa: E402
     validate_top_k,
 )
 from entity_resolution import normalize_name  # noqa: E402
+from traversal_policy import get_policy  # noqa: E402
 from evidence import (  # noqa: E402
     DEPENDENCY_PREDICATES,
     Claim,
@@ -158,7 +159,8 @@ WHERE other.id <> $id
   AND all(r IN relationships(path) WHERE r.rel_type IN $rel_types)
 RETURN [n IN nodes(path) | [n.id, n.name, n.type]] AS node_chain,
        [r IN relationships(path) |
-           [r.rel_type, r.fact, startNode(r).id, endNode(r).id]] AS rel_chain,
+           [r.rel_type, r.fact, startNode(r).id, endNode(r).id,
+            r.source_quote, r.quote_chunk_id]] AS rel_chain,
        length(path) AS hops
 ORDER BY hops
 LIMIT $limit
@@ -325,14 +327,24 @@ def validate_entity_type(entity_type: str | None) -> str | None:
     return entity_type
 
 
-def validate_rel_types(rel_types) -> list[str]:
+def validate_rel_types(rel_types, universe=None) -> list[str]:
+    """Reject any relationship type outside the permitted universe.
+
+    ``universe`` defaults to ``ALL_REL_TYPES``, so a caller that passes
+    nothing gets today's check unchanged -- ``CALLS`` is absent from
+    that tuple and stays rejected. An explicitly selected traversal
+    policy may widen the universe to its own declared predicates; it
+    does not bypass this function, it supplies the set this function
+    enforces.
+    """
+    permitted = tuple(universe) if universe else ALL_REL_TYPES
     if not rel_types:
         return list(TRAVERSABLE_REL_TYPES)
-    unknown = [r for r in rel_types if r not in ALL_REL_TYPES]
+    unknown = [r for r in rel_types if r not in permitted]
     if unknown:
         raise RetrievalError(
             f"unknown relationship type(s): {unknown}; "
-            f"allowed: {', '.join(ALL_REL_TYPES)}"
+            f"allowed: {', '.join(permitted)}"
         )
     return list(rel_types)
 
@@ -354,7 +366,11 @@ def _path_shape(node_chain, rel_chain) -> str:
         return "chain"
     order = [n[0] for n in node_chain]
     directions = []
-    for position, (_, _, src_id, tgt_id) in enumerate(rel_chain):
+    # Indexed rather than unpacked: rel_chain carries extra trailing
+    # fields (source_quote, quote_chunk_id) that this function does
+    # not use, and unpacking would break every time one is added.
+    for position, entry in enumerate(rel_chain):
+        src_id, tgt_id = entry[2], entry[3]
         walked_from = order[position]
         directions.append("forward" if src_id == walked_from else "backward")
     if len(set(directions)) == 1:
@@ -683,6 +699,7 @@ class GraphRetriever:
         hops: int | None = None,
         rel_types=None,
         limit: int | None = None,
+        policy=None,
     ) -> list[dict]:
         """Paths whose every edge is a dependency-bearing predicate.
 
@@ -690,14 +707,23 @@ class GraphRetriever:
         path. Each path carries its claims and the weakest evidence
         level along it, because a chain is only as good as its worst
         link.
+
+        ``policy`` names which predicates may be walked and which may
+        carry an impact claim. It defaults to the production policy,
+        which is built from `DEPENDENCY_PREDICATES`, so omitting it
+        leaves this method's behaviour exactly as it was.
         """
+        policy = get_policy(policy)
         depth = validate_hops(hops)
-        allowed = validate_rel_types(rel_types or list(TRAVERSABLE_REL_TYPES))
-        disallowed = sorted(set(allowed) - DEPENDENCY_PREDICATES)
+        allowed = validate_rel_types(
+            rel_types or sorted(policy.traversable),
+            universe=sorted(set(ALL_REL_TYPES) | policy.traversable),
+        )
+        disallowed = sorted(set(allowed) - policy.traversable)
         if disallowed:
             raise RetrievalError(
                 f"{disallowed} cannot be traversed for impact; "
-                f"allowed: {sorted(DEPENDENCY_PREDICATES)}"
+                f"allowed: {sorted(policy.traversable)}"
             )
 
         rows = self._run(
@@ -721,7 +747,10 @@ class GraphRetriever:
             ]
             by_id = {n["id"]: n for n in nodes}
             claims = []
-            for rel_type, fact, src_id, tgt_id in rel_chain:
+            # source_quote/quote_chunk_id are present only on edges
+            # written by the quote-first extractor; older graphs
+            # return None and fall back to the recomputed passage.
+            for rel_type, fact, src_id, tgt_id, quote, quote_chunk in rel_chain:
                 src = by_id.get(src_id, {"id": src_id, "name": "", "type": ""})
                 tgt = by_id.get(tgt_id, {"id": tgt_id, "name": "", "type": ""})
                 doc_ids = docs_for(src_id)
@@ -733,6 +762,7 @@ class GraphRetriever:
                         target_id=tgt["id"], target_name=tgt["name"],
                         target_type=tgt["type"],
                         rel_type=rel_type, fact=fact,
+                        source_quote=quote, quote_chunk_id=quote_chunk,
                         document_ids=doc_ids,
                         source_types=source_types,
                         document_titles=titles,
@@ -741,7 +771,7 @@ class GraphRetriever:
             levels = [classify(c)[0] for c in claims]
             order = list(EvidenceLevel)
             weakest = min(levels, key=order.index) if levels else EvidenceLevel.UNVERIFIABLE
-            eligible = all(supports_impact(c)[0] for c in claims)
+            eligible = all(supports_impact(c, policy)[0] for c in claims)
 
             # Direction matters. The traversal is undirected, so a
             # two-hop result can be two edges pointing *into* the same

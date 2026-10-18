@@ -99,6 +99,13 @@ class Claim:
     rel_type: str | None
     physical_type: str = "RELATES"
     fact: str | None = None
+    source_quote: str | None = None
+    """The exact source sentence, when the quote-first extractor
+    wrote one onto the edge. Preferred over any passage recomputed
+    at read time, which searches for a window containing both
+    endpoints and can land on the wrong sentence."""
+
+    quote_chunk_id: str | None = None
     document_ids: tuple[str, ...] = ()
     source_types: tuple[str, ...] = ()
     document_titles: tuple[str, ...] = ()
@@ -203,22 +210,38 @@ def classify(claim: Claim) -> tuple[EvidenceLevel, list[str]]:
     return EvidenceLevel.EXTRACTED_NOT_VERIFIED, reasons
 
 
-def supports_impact(claim: Claim) -> tuple[bool, list[str]]:
+def supports_impact(claim: Claim, policy=None) -> tuple[bool, list[str]]:
     """Whether this claim may be reported as a potential impact.
 
     Two conditions, both required: the predicate must be one that can
     carry impact, and the evidence level must be at least
     "extracted, not verified".
+
+    ``policy`` defaults to the production policy, whose impact
+    predicates are ``DEPENDENCY_PREDICATES`` and which applies no type
+    gate -- so a caller that passes nothing gets exactly the behaviour
+    this function has always had. An offline policy may admit a further
+    predicate and gate it on entity types; the gate is composed with
+    every check below, never in place of one.
     """
+    from traversal_policy import get_policy
+
+    policy = get_policy(policy)
     level, reasons = classify(claim)
     rel = (claim.rel_type or "").strip()
 
     if level not in IMPACT_ELIGIBLE:
         return False, reasons + [f"evidence level {level.value!r} is too weak"]
-    if rel not in DEPENDENCY_PREDICATES:
+    if rel not in policy.impact_predicates:
         return False, reasons + [
             f"{rel!r} describes organisation or context, not dependency; "
-            f"impact requires one of {sorted(DEPENDENCY_PREDICATES)}"
+            f"impact requires one of {sorted(policy.impact_predicates)}"
+        ]
+    gate = policy.check_types(rel, claim.source_type, claim.target_type)
+    if not gate.passes:
+        return False, reasons + [
+            f"{rel!r} rejected by the {gate.variant!r} entity-type gate: "
+            f"{gate.reason}"
         ]
     # An ungrounded endpoint has no span locating it in any document.
     # Day 2 found one such entity ("Cascade FG"). It currently carries
@@ -259,6 +282,8 @@ def claim_to_dict(claim: Claim) -> dict:
         "rel_type": claim.rel_type,
         "physical_type": claim.physical_type,
         "fact": claim.fact,
+        "source_quote": claim.source_quote,
+        "quote_chunk_id": claim.quote_chunk_id,
         "evidence_level": level.value,
         "evidence_reasons": reasons,
         "supports_impact_claim": eligible,
