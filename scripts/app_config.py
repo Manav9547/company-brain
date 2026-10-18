@@ -70,6 +70,14 @@ class AppConfig:
     app_env: str = "development"
     log_level: str = "INFO"
 
+    # Which registered traversal policy the HTTP layer runs. Server
+    # controlled: no request field can change it. "production" is the
+    # only value that needs no further opt-in, and any other value also
+    # requires enable_eval_policies, so an evaluation policy takes two
+    # deliberate settings rather than one typo.
+    traversal_policy: str = "production"
+    enable_eval_policies: bool = False
+
     def redacted(self) -> dict[str, str]:
         """Configuration rendered for logs: secrets become SET / MISSING."""
         return {
@@ -87,6 +95,8 @@ class AppConfig:
             "EMBEDDING_DIMENSION": str(self.embedding_dimension),
             "APP_ENV": self.app_env,
             "LOG_LEVEL": self.log_level,
+            "TRAVERSAL_POLICY": self.traversal_policy,
+            "ENABLE_EVAL_POLICIES": str(self.enable_eval_policies),
         }
 
 
@@ -114,6 +124,63 @@ def missing_required(environ: dict[str, str] | None = None) -> list[str]:
     """Names of required variables that are absent, empty, or placeholders."""
     env = environ if environ is not None else dict(os.environ)
     return [name for name in REQUIRED_VARS if not _clean(env.get(name))]
+
+
+_TRUTHY = frozenset({"1", "true", "yes", "on"})
+_FALSEY = frozenset({"", "0", "false", "no", "off"})
+
+DEFAULT_TRAVERSAL_POLICY = "production"
+
+
+def _truthy(value: str | None) -> bool:
+    """Parse a boolean setting strictly.
+
+    A value that is neither clearly true nor clearly false is a
+    configuration error, not a false. "ENABLE_EVAL_POLICIES=maybe"
+    silently meaning "no" is the kind of thing that hides a
+    misconfigured evaluation run for a week.
+    """
+    cleaned = (_clean(value) or "").casefold()
+    if cleaned in _TRUTHY:
+        return True
+    if cleaned in _FALSEY:
+        return False
+    raise ConfigError(
+        f"ENABLE_EVAL_POLICIES must be one of "
+        f"{sorted(_TRUTHY | (_FALSEY - {''}))}, got {value!r}"
+    )
+
+
+def resolve_traversal_policy_name(requested: str, eval_enabled: bool) -> str:
+    """The policy name the HTTP layer will run, or a clear error.
+
+    Absent means production. Anything else must name a policy in the
+    closed registry, and a non-production one additionally requires
+    ``ENABLE_EVAL_POLICIES``.
+
+    Nothing here falls back silently. An unknown name, or an evaluation
+    policy without its opt-in, is a configuration mistake: resolving it
+    to production would leave an operator believing they were
+    evaluating variant C while reading production results.
+    """
+    # Imported lazily: the registry pulls in the evidence layer, and
+    # configuration should not drag that in at import time.
+    from traversal_policy import PolicyError, get_policy
+
+    if not requested:
+        return DEFAULT_TRAVERSAL_POLICY
+    try:
+        policy = get_policy(requested)
+    except PolicyError as exc:
+        raise ConfigError(f"TRAVERSAL_POLICY is invalid: {exc}") from exc
+    if not policy.production and not eval_enabled:
+        raise ConfigError(
+            f"TRAVERSAL_POLICY={requested!r} is an offline evaluation "
+            "policy and is not enabled. Set ENABLE_EVAL_POLICIES=true to "
+            "run it, and only against an isolated evaluation graph. It is "
+            "not authorized for production."
+        )
+    return policy.name
 
 
 def load_config(
@@ -148,6 +215,11 @@ def load_config(
     except ValueError as exc:
         raise ConfigError(f"FALKORDB_PORT must be an integer, got {raw_port!r}") from exc
 
+    eval_enabled = _truthy(env.get("ENABLE_EVAL_POLICIES"))
+    policy_name = resolve_traversal_policy_name(
+        _clean(env.get("TRAVERSAL_POLICY")), eval_enabled
+    )
+
     raw_dim = _clean(env.get("EMBEDDING_DIMENSION")) or "256"
     try:
         dimension = int(raw_dim)
@@ -175,4 +247,6 @@ def load_config(
         embedding_dimension=dimension,
         app_env=_clean(env.get("APP_ENV")) or "development",
         log_level=_clean(env.get("LOG_LEVEL")) or "INFO",
+        traversal_policy=policy_name,
+        enable_eval_policies=eval_enabled,
     )

@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fastapi import FastAPI, HTTPException, Query  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
+from app_config import ConfigError, load_config  # noqa: E402
 from evidence import DEPENDENCY_PREDICATES  # noqa: E402
 from investigation import InvestigationService  # noqa: E402
 from content_retrieval import (  # noqa: E402
@@ -74,6 +75,22 @@ def service() -> InvestigationService:
     if _service is None or _service.api is not retriever():
         _service = InvestigationService(retriever())
     return _service
+
+
+def traversal_policy() -> str:
+    """The server-chosen traversal policy name for this process.
+
+    Server controlled and server controlled only: resolved from
+    configuration, never from a request. `AppConfig` has already
+    checked the name against the closed policy registry and refused an
+    evaluation policy that was not explicitly enabled, so by the time
+    a value reaches here it is a registered policy this deployment is
+    allowed to run.
+
+    Defaults to "production". A configuration mistake surfaces as a
+    clear 500 from `_misconfigured` rather than a silent downgrade.
+    """
+    return load_config(require=False).traversal_policy
 
 
 STANDARD_LIMITATIONS = [
@@ -209,6 +226,20 @@ def _bad_request(exc: RetrievalError) -> HTTPException:
     )
 
 
+def _misconfigured(exc: ConfigError) -> HTTPException:
+    """A server configuration fault, reported as one.
+
+    Not 400: the client did nothing wrong, and nothing it can change
+    will fix it. Not a silent fall back to production either -- an
+    operator who asked for an evaluation policy must not be handed
+    production results believing they are evaluation results.
+    """
+    return HTTPException(
+        status_code=500,
+        detail={"error": "invalid_configuration", "message": str(exc)},
+    )
+
+
 # -- Endpoints ---------------------------------------------------------
 
 
@@ -287,6 +318,10 @@ def investigate_impact(request: ImpactRequest) -> ImpactResponse:
                 "message": "provide either 'entity_id' or 'question'",
             },
         )
+    try:
+        policy = traversal_policy()
+    except ConfigError as exc:
+        raise _misconfigured(exc) from exc
 
     api = retriever()
     query_text = request.question or request.entity_id or ""
@@ -347,7 +382,10 @@ def investigate_impact(request: ImpactRequest) -> ImpactResponse:
 
     # -- retrieve ------------------------------------------------------
     try:
-        paths = api.impact_paths(resolved.id, hops=request.hops, limit=request.limit)
+        paths = api.impact_paths(
+            resolved.id, hops=request.hops, limit=request.limit,
+            policy=policy,
+        )
         context = (
             api.one_hop(resolved.id, limit=request.limit)
             if request.include_context
@@ -428,6 +466,10 @@ def investigate(request: InvestigationRequest) -> InvestigationResponse:
     a claim with no evidence is labelled `inferred_hypothesis`.
     """
     try:
+        policy = traversal_policy()
+    except ConfigError as exc:
+        raise _misconfigured(exc) from exc
+    try:
         result = service().investigate(
             question=request.question,
             mode=request.mode,
@@ -435,6 +477,7 @@ def investigate(request: InvestigationRequest) -> InvestigationResponse:
             max_results=request.max_results,
             hops=request.hops,
             retrieval_mode=request.retrieval_mode,
+            policy=policy,
         )
     except GraphUnavailable as exc:
         raise _unavailable(exc) from exc
