@@ -109,6 +109,21 @@ than hidden behind a spinner.
 > '…/node_modules/.vite/deps'`** — OneDrive holds a lock on the dependency
 > cache. `rm -rf frontend/node_modules/.vite` and start it again.
 
+### The screens
+
+| Screen | What it does | Backed by |
+| --- | --- | --- |
+| **Command Center** | Landing composer, live status cards | `/health` |
+| **Impact Radar** | Graph workspace, tabbed inspector, path tray | `/investigations` |
+| **Report** | The run you just did, as a reviewable artifact with a real Markdown copy action | the in-memory response |
+| **Ask** | The agent, streaming its tool calls | `/ask/stream` |
+| **Knowledge Explorer** | Search, then an interactive neighbourhood graph you can pan, zoom, drag and expand | `/entities/search`, `/investigations/impact` |
+| **Observatory** | API health and graph health as separate facts | `/health` |
+| **Library** | Honest empty state — history is not persisted | nothing, and it says so |
+
+There is no Export PDF button and no history filters, because neither is
+implemented. A control whose action does not exist is worse than its absence.
+
 ### Without the UI
 
 ```powershell
@@ -410,7 +425,19 @@ scripts/
   export_graphs.py             graph -> JSON, redacted for commit
   import_graphs.py             JSON -> graph, with a round-trip self-test
   merge_entities.py            applies R1-R5 to a graph, idempotent
-frontend/                      Vite + React Change Impact Radar
+frontend/                      Vite + React, seven screens
+  src/components/
+    AppShell.tsx                 sidebar, topbar, policy and health badges
+    CommandCenterPage.tsx        landing composer and status cards
+    ImpactRadarPage.tsx          graph workspace, tabbed inspector, path tray
+    InvestigationReportPage.tsx  the live response as a reviewable artifact
+    KnowledgeExplorerPage.tsx    search, then an interactive neighbourhood graph
+    SystemObservatoryPage.tsx    API and graph health, kept separate
+    InvestigationLibraryPage.tsx honest "history is not persisted" state
+    AskPage.tsx                  the agent, with a live tool trace
+    EntityGraph.tsx              pan/zoom/drag neighbourhood canvas
+    ImpactGraph.tsx              impact-path canvas
+    *.test.tsx                   51 vitest tests
 data/
   benchmark/manifest.json      doc ids and hashes; the corpus itself is gitignored
   graph-exports/               redacted graph exports (the backup)
@@ -427,13 +454,14 @@ tests/
 
 ## Tests
 
-**955 passing, 1 skipped.** The skip is a conditional fixture, and the runner
-prints a loud banner when integration coverage was not verified rather than
-reporting a clean pass.
+**959 backend, 1 skipped · 51 frontend.** The skip is a conditional fixture,
+and the backend runner prints a loud banner when integration coverage was not
+verified rather than reporting a clean pass.
 
 ```powershell
 python -m pytest tests/unit -q                      # always meaningful
 python -m pytest tests/unit tests/integration -q --require-graph
+cd frontend; npm test                               # 51, no API needed
 ```
 
 Notable ones, if you want to check the claims above rather than take them:
@@ -445,4 +473,6 @@ Notable ones, if you want to check the claims above rather than take them:
 | `test_origin_mapper_resolution.py::test_citing_a_chunk_is_not_groundedness` | A hallucinated entity stays quarantined |
 | `test_api_traversal_policy.py` | A client cannot change the traversal policy |
 | `test_ask_endpoint.py::test_a_failure_arrives_as_an_error_event_not_a_dead_stream` | A streamed failure never hangs the client |
+| `render.test.tsx::never renders the generated fact as a quotation` | Model-written text is never shown as a source quote |
+| `render.test.tsx::verification is three-valued` | "Not reported" never renders as "not verified" |
 | `test_second_hop_binding.py` | Weak candidates were not promoted to make a demo work |
