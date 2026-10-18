@@ -46,13 +46,16 @@ body {
 }
 .brand-mark { color: var(--indigo); font-size: 1rem; }
 .brand-name { white-space: nowrap; }
-.workspace {
+/* The topbar's graph-name chip. Named distinctly from .workspace,
+   which is the Impact Radar's graph+inspector grid -- one class for
+   both meant the mobile rule below hid the entire Radar. */
+.graph-chip {
   font-family: var(--font-mono); font-size: 0.74rem;
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
   border-radius: 999px; padding: 2px var(--space-3);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 18rem;
+  max-width: 18rem; min-width: 0; flex-shrink: 1;
 }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--space-4); }
 
@@ -321,7 +324,36 @@ button.secondary:hover { border-color: var(--border-strong); }
   .workspace { grid-template-columns: minmax(0, 1fr) var(--inspector-width); align-items: start; }
 }
 .workspace-graph { padding: var(--space-4); min-width: 0; }
-.workspace-inspector { padding: var(--space-4); position: sticky; top: calc(var(--topbar-height) + var(--space-4)); }
+/* Sticky, and therefore height-bounded.
+   Pinned without a max-height, a panel taller than the viewport
+   hides its own lower content permanently: the page scrolls past it
+   and the limitations at the bottom of the Summary tab can never be
+   reached. The panel scrolls internally instead, and the tab strip
+   stays put inside it. */
+.workspace-inspector {
+  padding: var(--space-4);
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-4));
+  max-height: calc(100vh - var(--topbar-height) - var(--space-8));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.workspace-inspector .panel-head { flex: none; }
+.workspace-inspector .tabs { flex: none; }
+.workspace-inspector .tab-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the scrollbar so text never sits under it. */
+  padding-right: var(--space-2);
+  margin-right: calc(var(--space-2) * -1);
+}
+.tab-body::-webkit-scrollbar { width: 6px; }
+.tab-body::-webkit-scrollbar-thumb {
+  background: var(--border-strong); border-radius: 3px;
+}
 
 .tabs {
   display: flex; gap: 2px;
@@ -522,11 +554,19 @@ button.secondary:hover { border-color: var(--border-strong); }
   .sidebar { width: var(--sidebar-collapsed); padding: var(--space-4) var(--space-2); }
   .nav-label, .sidebar-footer p { display: none; }
   .nav-item { justify-content: center; padding: var(--space-3) 0; }
-  .workspace-inspector { position: static; }
+  /* Not pinned here, so it must not bound its own height either --
+     a statically positioned panel should simply flow. */
+  .workspace-inspector {
+    position: static;
+    max-height: none;
+    display: block;
+    overflow: visible;
+  }
+  .workspace-inspector .tab-body { overflow-y: visible; }
 }
 @media (max-width: 767px) {
   .drawer-toggle { display: block; }
-  .brand-name, .workspace { display: none; }
+  .brand-name, .graph-chip { display: none; }
   .sidebar {
     position: fixed; top: var(--topbar-height); left: 0; z-index: 30;
     width: var(--sidebar-width); height: calc(100vh - var(--topbar-height));
@@ -556,9 +596,6 @@ button.secondary:hover { border-color: var(--border-strong); }
   min-width: 0;
 }
 
-/* The topbar's graph chip is the one element that can grow without
-   bound; let it shrink instead of pushing the status pill off. */
-.workspace { min-width: 0; flex-shrink: 1; }
 .topbar { flex-wrap: nowrap; }
 
 /* A grid child defaults to min-width:auto, which is what lets a wide
@@ -568,9 +605,14 @@ button.secondary:hover { border-color: var(--border-strong); }
   min-width: 0;
 }
 
-/* Last line of defence: a stray wide child must not scroll the
-   document sideways on a phone. */
-html, body { max-width: 100%; overflow-x: clip; }
+/* No overflow-x: clip here.
+   It was added as a safety net and did the opposite: instead of
+   preventing overflow it silently cut off whatever overflowed, with
+   no scrollbar to reach it -- which is what made the Investigation
+   panel look truncated. Overflow is contained at its source
+   (min-width: 0 on grid children, wrapping on text) so there is
+   nothing left to hide. */
+html, body { max-width: 100%; }
 
 /* === Knowledge Explorer: interactive graph ========================
    Node colour encodes entity type, and every node also carries its

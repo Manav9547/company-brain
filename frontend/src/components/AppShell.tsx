@@ -150,7 +150,7 @@ export function AppShell({
           </span>
           <span className="brand-name">Company Brain</span>
         </button>
-        <span className="workspace" title="The graph this deployment reads">
+        <span className="graph-chip" title="The graph this deployment reads">
           {health?.graph ?? "graph unknown"}
         </span>
         <div className="topbar-right">

@@ -26,7 +26,7 @@ const EXAMPLES = [
   "What could break if we change Authentication?",
 ];
 
-type Tab = "summary" | "path" | "evidence" | "diagnostics";
+type Tab = "summary" | "path" | "evidence" | "limitations" | "diagnostics";
 
 /**
  * The signature screen: graph workspace, right inspector, bottom path
@@ -200,7 +200,13 @@ export function ImpactRadarPage({
                   </div>
                   <div className="tabs" role="tablist">
                     {(
-                      ["summary", "path", "evidence", "diagnostics"] as Tab[]
+                      [
+                        "summary",
+                        "path",
+                        "evidence",
+                        "limitations",
+                        "diagnostics",
+                      ] as Tab[]
                     ).map((id) => (
                       <button
                         key={id}
@@ -220,7 +226,14 @@ export function ImpactRadarPage({
                       <SummaryTab
                         pathCount={paths.length}
                         active={active}
+                        limitationCount={response.limitations.length}
+                        onSeeLimitations={() => setTab("limitations")}
+                      />
+                    ) : null}
+                    {tab === "limitations" ? (
+                      <LimitationsTab
                         limitations={response.limitations}
+                        caveat={active?.caveat ?? null}
                       />
                     ) : null}
                     {tab === "path" ? (
@@ -310,11 +323,17 @@ export function ImpactRadarPage({
 function SummaryTab({
   pathCount,
   active,
-  limitations,
+  limitationCount,
+  onSeeLimitations,
 }: {
   pathCount: number;
-  active?: { relationships: Relationship[]; claim_status?: string | null; caveat?: string | null };
-  limitations: string[];
+  active?: {
+    relationships: Relationship[];
+    claim_status?: string | null;
+    caveat?: string | null;
+  };
+  limitationCount: number;
+  onSeeLimitations: () => void;
 }) {
   return (
     <>
@@ -355,9 +374,49 @@ function SummaryTab({
 
       {active?.caveat ? <p className="caveat-line">{active.caveat}</p> : null}
 
+      {limitationCount > 0 ? (
+        <button type="button" className="disclosure" onClick={onSeeLimitations}>
+          {limitationCount} limitation{limitationCount === 1 ? "" : "s"} apply
+          to this result
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * Limitations in full.
+ *
+ * Their own tab because they are long sentences and were the tallest
+ * thing in Summary -- which is what pushed the panel past the
+ * viewport and left them unreadable. Nothing here is truncated.
+ */
+function LimitationsTab({
+  limitations,
+  caveat,
+}: {
+  limitations: string[];
+  caveat: string | null;
+}) {
+  if (limitations.length === 0 && !caveat) {
+    return (
+      <p className="muted small">
+        No limitations were reported for this result. That is the API
+        saying nothing, not a guarantee.
+      </p>
+    );
+  }
+  return (
+    <>
+      {caveat ? (
+        <>
+          <h3 className="sub">Caveat on the selected path</h3>
+          <p className="caveat-line">{caveat}</p>
+        </>
+      ) : null}
       {limitations.length > 0 ? (
         <>
-          <h3 className="sub">Limitations</h3>
+          <h3 className="sub">Applies to this investigation</h3>
           <ul className="limitation-list">
             {limitations.map((line) => (
               <li key={line}>{line}</li>
