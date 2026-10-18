@@ -27,15 +27,22 @@ distance gets both wrong; evidence gets both right.
 
 The rules
 ---------
-R1  Groundedness. An entity needs at least one span locating it in a
-    chunk. Ungrounded entities are quarantined for review -- never
-    merged into a grounded one, in either direction, because a merge
-    would launder an unsupported claim into a supported entity.
+R1  Groundedness. An entity needs to be located in a chunk, by a
+    character span or by a verified mention -- its name found as whole
+    words in the text of a chunk it cites. Merely citing a chunk is not
+    enough: "Checkout Service" cites the same chunk as every real
+    entity below and still does not appear in it. Ungrounded entities
+    are quarantined for review -- never merged into a grounded one, in
+    either direction, because a merge would launder an unsupported
+    claim into a supported entity.
 
 R2  Type-suffix canonicalization. A trailing word that merely repeats
     the entity's own type carries no information: a Service named
     "Authentication service" is the Service "Authentication". The
     suffix is stripped only when it matches that entity's own type.
+    "microservice" is listed for Service on the same reasoning, after a
+    release note introduced one component as both "the new origin-mapper
+    service" and "origin-mapper microservice" 31 characters apart.
 
 R3  Same type required. Entities of different types never merge,
     whatever their names. A Checkout *project* and a Checkout *service*
@@ -76,7 +83,7 @@ from app_config import ConfigError, load_config  # noqa: E402
 # label so a suffix is only ever stripped from its own type: "service"
 # comes off a Service, never off a Project.
 TYPE_SUFFIX_WORDS: dict[str, tuple[str, ...]] = {
-    "Service": ("service", "services", "svc"),
+    "Service": ("service", "services", "svc", "microservice", "microservices"),
     "Project": ("project", "projects"),
     "Team": ("team", "teams"),
     "Person": (),
@@ -116,6 +123,41 @@ GENERIC_REFERENCES = frozenset(
 
 _WS = re.compile(r"\s+")
 _EDGE_PUNCT = re.compile(r"^[\W_]+|[\W_]+$", re.UNICODE)
+# Chunk text has carried literal backslash-n as well as real newlines.
+_LITERAL_NEWLINE = re.compile(r"\\n")
+
+
+def name_occurs_in(name: str, text: str) -> bool:
+    """True when ``name`` appears in ``text`` as whole words on one line.
+
+    Two false positives this has to refuse, both found against real
+    corpus text rather than imagined:
+
+    *Word boundaries.* A bare substring test grounds an entity called
+    "API" on the word "rapid". Hence the boundary assertions -- the
+    same fix the predicate cues needed.
+
+    *Line breaks.* Collapsing newlines into spaces grounds the
+    hallucinated "Checkout Service" on the smoke document's metadata
+    header, where the line "Project: Checkout" is followed by
+    "Service: Authentication". Joining those lines manufactures a
+    phrase the document never says. So a name must match within one
+    line: runs of spaces and tabs inside it stay flexible, a newline
+    is a hard boundary.
+
+    The conservative direction is deliberate. Failing to match a name
+    wrapped across a line break only quarantines an entity for review,
+    which is R1's documented safe state; matching across one would
+    launder an unsupported entity into a supported one.
+    """
+    if not name or not text:
+        return False
+    needle = _WS.sub(" ", name).strip().casefold()
+    if not needle:
+        return False
+    haystack = _LITERAL_NEWLINE.sub("\n", text).casefold()
+    pattern = r"[ \t]+".join(re.escape(part) for part in needle.split(" "))
+    return re.search(rf"(?<!\w){pattern}(?!\w)", haystack) is not None
 
 
 def normalize_name(name: str) -> str:
@@ -176,11 +218,25 @@ class EntityRecord:
     spans: object = None
     description: str = ""
     source_chunk_ids: tuple[str, ...] = ()
+    verified_mentions: tuple[str, ...] = ()
 
     @property
     def grounded(self) -> bool:
-        """True when at least one span locates this entity in a chunk."""
-        return bool(_span_count(self.spans))
+        """True when the entity is located in a chunk, by either signal.
+
+        Character spans are the stronger signal and stay authoritative.
+        A verified mention -- the name found as whole words in the text
+        of a chunk the entity itself cites -- is the weaker one, and it
+        exists because the evidence extractor records occurrence-level
+        evidence instead of spans, leaving every entity it writes
+        span-less.
+
+        Citing a chunk is NOT sufficient on its own. The hallucinated
+        "Checkout Service" cites the same chunk as every real entity in
+        the smoke graph; what separates it is that its name does not
+        occur in that chunk's text. R1 quarantines it either way.
+        """
+        return bool(_span_count(self.spans)) or bool(self.verified_mentions)
 
     @property
     def specific(self) -> bool:
@@ -313,20 +369,30 @@ def load_entities_from_graph(graph) -> list[EntityRecord]:
     """Read every entity out of a FalkorDB graph. Read-only."""
     rows = graph.query(
         "MATCH (e:__Entity__) "
+        "OPTIONAL MATCH (e)-[:MENTIONED_IN]->(c:Chunk) "
         "RETURN e.name, e.type, e.id, e.spans, e.description, "
-        "e.source_chunk_ids ORDER BY e.name"
+        "e.source_chunk_ids, collect([c.id, c.text]) ORDER BY e.name"
     ).result_set
-    return [
-        EntityRecord(
-            name=row[0] or "",
-            type=row[1] or "",
-            entity_id=row[2] or "",
-            spans=row[3],
-            description=row[4] or "",
-            source_chunk_ids=tuple(row[5] or ()),
+    records = []
+    for row in rows:
+        name = row[0] or ""
+        # A mention counts only where the name is actually in the text.
+        verified = tuple(
+            cid for cid, text in (row[6] or ())
+            if cid and name_occurs_in(name, text or "")
         )
-        for row in rows
-    ]
+        records.append(
+            EntityRecord(
+                name=name,
+                type=row[1] or "",
+                entity_id=row[2] or "",
+                spans=row[3],
+                description=row[4] or "",
+                source_chunk_ids=tuple(row[5] or ()),
+                verified_mentions=verified,
+            )
+        )
+    return records
 
 
 def main() -> int:

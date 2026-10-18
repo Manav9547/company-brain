@@ -196,7 +196,13 @@ def main() -> int:
         "--graph",
         choices=("benchmark", "smoke"),
         default="benchmark",
-        help="which graph to operate on (default: benchmark)",
+        help="which configured graph to operate on (default: benchmark)",
+    )
+    parser.add_argument(
+        "--graph-name",
+        default=None,
+        help="operate on this graph by name instead, e.g. an isolated "
+             "demo graph. Overrides --graph.",
     )
     args = parser.parse_args()
 
@@ -211,7 +217,7 @@ def main() -> int:
         print(f"FAIL - falkordb client not installed: {exc}")
         return 1
 
-    graph_name = (
+    graph_name = args.graph_name or (
         config.falkordb_benchmark_graph_name
         if args.graph == "benchmark"
         else config.falkordb_graph_name
