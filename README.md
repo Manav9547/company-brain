@@ -85,7 +85,31 @@ Honest mapping, including where it falls short.
 
 ---
 
-## Try it
+## Run the demo
+
+Two processes. The API on `:8000`, the UI on `:5173`, which proxies `/api` to
+it so no host is ever baked into client code.
+
+```powershell
+# terminal 1
+python -m uvicorn api:app --app-dir scripts --port 8000
+
+# terminal 2
+cd frontend; npm install; npm run dev     # http://localhost:5173
+```
+
+Ask the three seeded examples in order. The third has no answer in the corpus,
+and watching the refusal is the point of the demo.
+
+While an answer is in flight the UI streams the agent's actual tool calls, so
+the seven or eight seconds it spends checking citations are visible rather
+than hidden behind a spinner.
+
+> **If `npm run dev` fails with `EPERM: operation not permitted, rmdir
+> '…/node_modules/.vite/deps'`** — OneDrive holds a lock on the dependency
+> cache. `rm -rf frontend/node_modules/.vite` and start it again.
+
+### Without the UI
 
 ```powershell
 python scripts/agent.py "Who owns the Redwood API?"
@@ -374,7 +398,7 @@ in a field excluded from `repr()` and renders it as `SET` or `MISSING`.
 ```text
 scripts/
   agent.py                     the agent: tools, citation verification, abstention
-  api.py                       FastAPI; /investigations, /content/search, /entities/search
+  api.py                       FastAPI; /ask, /ask/stream, /investigations, /content/search
   investigation.py             composes content retrieval and traversal; trust contract
   retrieval.py                 named, parameterised Cypher only. No text-to-Cypher.
   evidence.py                  evidence levels and impact eligibility
@@ -402,7 +426,7 @@ tests/
 
 ## Tests
 
-**935 passing, 1 skipped.** The skip is a conditional fixture, and the runner
+**955 passing, 1 skipped.** The skip is a conditional fixture, and the runner
 prints a loud banner when integration coverage was not verified rather than
 reporting a clean pass.
 
@@ -419,4 +443,5 @@ Notable ones, if you want to check the claims above rather than take them:
 | `test_agent.py::test_a_graph_failure_is_never_reported_as_nothing_found` | A connection error is not an empty corpus |
 | `test_origin_mapper_resolution.py::test_citing_a_chunk_is_not_groundedness` | A hallucinated entity stays quarantined |
 | `test_api_traversal_policy.py` | A client cannot change the traversal policy |
+| `test_ask_endpoint.py::test_a_failure_arrives_as_an_error_event_not_a_dead_stream` | A streamed failure never hangs the client |
 | `test_second_hop_binding.py` | Weak candidates were not promoted to make a demo work |
