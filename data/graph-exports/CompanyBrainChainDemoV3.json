@@ -1,0 +1,1367 @@
+{
+  "graph": "CompanyBrainChainDemoV3",
+  "exported_at": "2026-10-18T09:37:27.122107+00:00",
+  "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
+  "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
+  "counts": {
+    "nodes": 33,
+    "edges": 65
+  },
+  "redacted": {
+    "text": 6,
+    "embedding": 6
+  },
+  "nodes_by_label": {
+    "Chunk": 6,
+    "Component": 2,
+    "Data": 7,
+    "Document": 1,
+    "Person": 3,
+    "Pipeline": 1,
+    "Platform": 2,
+    "Process": 3,
+    "Record": 1,
+    "Role": 1,
+    "Service": 3,
+    "System": 1,
+    "Unknown": 1,
+    "__Entity__": 25,
+    "__GraphRAGConfig__": 1
+  },
+  "relates_by_rel_type": {
+    "AFFECTS": 2,
+    "CALLS": 3,
+    "RELATED_TO": 15
+  },
+  "nodes": [
+    {
+      "internal_id": 0,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "path": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "content_hash": "6d28b532c26424ba4f48908134b63797e97909da0aac1c1b31db26fe2efdc495"
+      }
+    },
+    {
+      "internal_id": 1,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+        "index": 5,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 133,
+        "sentence_count": 3,
+        "char_count": 616
+      }
+    },
+    {
+      "internal_id": 2,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "index": 4,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 501,
+        "sentence_count": 10,
+        "char_count": 2406
+      }
+    },
+    {
+      "internal_id": 3,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "12d164ab-bfde-4843-900c-b0cf459b33df",
+        "index": 3,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 436,
+        "sentence_count": 1,
+        "char_count": 2024
+      }
+    },
+    {
+      "internal_id": 4,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "42e0a69f-e851-433e-abaf-0835123bdd03",
+        "index": 2,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 463,
+        "sentence_count": 2,
+        "char_count": 2170
+      }
+    },
+    {
+      "internal_id": 5,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 494,
+        "sentence_count": 3,
+        "char_count": 2309
+      }
+    },
+    {
+      "internal_id": 6,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 354,
+        "sentence_count": 8,
+        "char_count": 1760
+      }
+    },
+    {
+      "internal_id": 7,
+      "labels": [
+        "System",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "private-installer__system",
+        "name": "private-installer",
+        "type": "System",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ]
+      }
+    },
+    {
+      "internal_id": 8,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "release_index__record",
+        "name": "release index",
+        "type": "Record",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ]
+      }
+    },
+    {
+      "internal_id": 9,
+      "labels": [
+        "__Entity__",
+        "Pipeline"
+      ],
+      "properties": {
+        "id": "release_pipeline__pipeline",
+        "name": "release pipeline",
+        "type": "Pipeline",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ]
+      }
+    },
+    {
+      "internal_id": 10,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "job_metadata_apis__service",
+        "name": "job metadata APIs",
+        "type": "Service",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 11,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "indexer__service",
+        "name": "indexer",
+        "type": "Service",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 12,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "origin-mapper__service",
+        "name": "origin-mapper",
+        "type": "Service",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ]
+      }
+    },
+    {
+      "internal_id": 13,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "origin-mapper_tokens__data",
+        "name": "origin-mapper tokens",
+        "type": "Data",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 14,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "mirrored_artifacts__data",
+        "name": "mirrored artifacts",
+        "type": "Data",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 15,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "job_metadata__data",
+        "name": "job metadata",
+        "type": "Data",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 16,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "artifact_origins__data",
+        "name": "artifact origins",
+        "type": "Data",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 17,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "signature_verification_result__data",
+        "name": "signature verification result",
+        "type": "Data",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 18,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "origin_blobs__data",
+        "name": "origin blobs",
+        "type": "Data",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 19,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "cosign_signatures__data",
+        "name": "cosign signatures",
+        "type": "Data",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 20,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "auditors__role",
+        "name": "auditors",
+        "type": "Role",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ]
+      }
+    },
+    {
+      "internal_id": 21,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "jenkins__platform",
+        "name": "jenkins",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "12d164ab-bfde-4843-900c-b0cf459b33df"
+        ]
+      }
+    },
+    {
+      "internal_id": 22,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "buildkite__platform",
+        "name": "buildkite",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "12d164ab-bfde-4843-900c-b0cf459b33df"
+        ]
+      }
+    },
+    {
+      "internal_id": 23,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "lina__person",
+        "name": "Lina",
+        "type": "Person",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 24,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "zoe__person",
+        "name": "Zoe",
+        "type": "Person",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 25,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "ethan__person",
+        "name": "Ethan",
+        "type": "Person",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 26,
+      "labels": [
+        "__Entity__",
+        "Process"
+      ],
+      "properties": {
+        "id": "review_and_tests__process",
+        "name": "review and tests",
+        "type": "Process",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 27,
+      "labels": [
+        "__Entity__",
+        "Process"
+      ],
+      "properties": {
+        "id": "index_generation__process",
+        "name": "index generation",
+        "type": "Process",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 28,
+      "labels": [
+        "__Entity__",
+        "Process"
+      ],
+      "properties": {
+        "id": "signature_verification__process",
+        "name": "Signature verification",
+        "type": "Process",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 29,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "staging_bucket__component",
+        "name": "staging bucket",
+        "type": "Component",
+        "source_chunk_ids": [
+          "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789"
+        ]
+      }
+    },
+    {
+      "internal_id": 30,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "origin-mapper__component",
+        "name": "origin-mapper",
+        "type": "Component",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ]
+      }
+    },
+    {
+      "internal_id": 31,
+      "labels": [
+        "__Entity__",
+        "Unknown"
+      ],
+      "properties": {
+        "id": "approved__unknown",
+        "name": "Approved",
+        "type": "Unknown",
+        "source_chunk_ids": [
+          "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789"
+        ]
+      }
+    },
+    {
+      "internal_id": 32,
+      "labels": [
+        "__GraphRAGConfig__"
+      ],
+      "properties": {
+        "id": "default",
+        "embedding_model": "gemini/gemini-embedding-001",
+        "embedding_dimension": 256,
+        "sdk_version": "1.4.0",
+        "updated_at": "2026-10-17T11:39:10.542879+00:00"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 0,
+      "target_internal_id": 1,
+      "label": "PART_OF",
+      "properties": {
+        "index": 5
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 0,
+      "target_internal_id": 2,
+      "label": "PART_OF",
+      "properties": {
+        "index": 4
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 0,
+      "target_internal_id": 3,
+      "label": "PART_OF",
+      "properties": {
+        "index": 3
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "42e0a69f-e851-433e-abaf-0835123bdd03",
+      "source_internal_id": 0,
+      "target_internal_id": 4,
+      "label": "PART_OF",
+      "properties": {
+        "index": 2
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 0,
+      "target_internal_id": 5,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "source_internal_id": 0,
+      "target_internal_id": 6,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 2,
+      "target_internal_id": 1,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 3,
+      "target_internal_id": 2,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "42e0a69f-e851-433e-abaf-0835123bdd03",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 4,
+      "target_internal_id": 3,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "target": "42e0a69f-e851-433e-abaf-0835123bdd03",
+      "source_internal_id": 5,
+      "target_internal_id": 4,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 6,
+      "target_internal_id": 5,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "private-installer__system",
+      "target": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "source_internal_id": 7,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "private-installer__system",
+      "target": "release_index__record",
+      "source_internal_id": 7,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "private-installer",
+        "tgt_name": "release index",
+        "description": "",
+        "fact": "(private-installer, RELATED_TO, release index)",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ],
+        "source_quote": "release index used by private-installer",
+        "quote_chunk_id": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+        "quote_start": 212,
+        "quote_end": 251,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "release_index__record",
+      "target": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "source_internal_id": 8,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 9,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 9,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "source_internal_id": 9,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "origin-mapper__service",
+      "source_internal_id": 9,
+      "target_internal_id": 12,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "CALLS",
+        "src_name": "release pipeline",
+        "tgt_name": "origin-mapper",
+        "description": "",
+        "fact": "(release pipeline, CALLS, origin-mapper)",
+        "source_chunk_ids": [
+          "3a665b9d-d51b-4c7d-9981-65e4cc620d01"
+        ],
+        "source_quote": "new step in release pipeline to call origin-mapper",
+        "quote_chunk_id": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+        "quote_start": 1503,
+        "quote_end": 1553,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "staging_bucket__component",
+      "source_internal_id": 9,
+      "target_internal_id": 29,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "AFFECTS",
+        "src_name": "release pipeline",
+        "tgt_name": "staging bucket",
+        "description": "",
+        "fact": "(release pipeline, AFFECTS, staging bucket)",
+        "source_chunk_ids": [
+          "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789"
+        ],
+        "source_quote": "release pipeline will emit v2 indexes to a staging bucket",
+        "quote_chunk_id": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+        "quote_start": 11,
+        "quote_end": 68,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "job_metadata_apis__service",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 10,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 11,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "42e0a69f-e851-433e-abaf-0835123bdd03",
+      "source_internal_id": 11,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 11,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "origin-mapper__service",
+      "source_internal_id": 11,
+      "target_internal_id": 12,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "CALLS",
+        "src_name": "indexer",
+        "tgt_name": "origin-mapper",
+        "description": "",
+        "fact": "(indexer, CALLS, origin-mapper)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "indexer changed to call origin-mapper and persist origins into index JSON",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 1511,
+        "quote_end": 1584,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "indexer__service",
+      "target": "signature_verification_result__data",
+      "source_internal_id": 11,
+      "target_internal_id": 17,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "indexer",
+        "tgt_name": "signature verification result",
+        "description": "",
+        "fact": "(indexer, RELATED_TO, signature verification result)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "records signature verification result in the index",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 233,
+        "quote_end": 283,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "indexer__service",
+      "target": "origin_blobs__data",
+      "source_internal_id": 11,
+      "target_internal_id": 18,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "indexer",
+        "tgt_name": "origin blobs",
+        "description": "",
+        "fact": "(indexer, RELATED_TO, origin blobs)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "indexer validates cosign signatures on origin blobs",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 164,
+        "quote_end": 215,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "indexer__service",
+      "target": "cosign_signatures__data",
+      "source_internal_id": 11,
+      "target_internal_id": 19,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "indexer",
+        "tgt_name": "cosign signatures",
+        "description": "",
+        "fact": "(indexer, RELATED_TO, cosign signatures)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "indexer validates cosign signatures on origin blobs",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 164,
+        "quote_end": 215,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 12,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "42e0a69f-e851-433e-abaf-0835123bdd03",
+      "source_internal_id": 12,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 12,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "3a665b9d-d51b-4c7d-9981-65e4cc620d01",
+      "source_internal_id": 12,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "job_metadata_apis__service",
+      "source_internal_id": 12,
+      "target_internal_id": 10,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "job metadata APIs",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, job metadata APIs)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "minimal privileges for origin-mapper to query job metadata APIs",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 931,
+        "quote_end": 994,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "job_metadata__data",
+      "source_internal_id": 12,
+      "target_internal_id": 15,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "job metadata",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, job metadata)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "Origin-mapper queues queries and caches job metadata for 24h",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 2205,
+        "quote_end": 2265,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "jenkins__platform",
+      "source_internal_id": 12,
+      "target_internal_id": 21,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "jenkins",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, jenkins)",
+        "source_chunk_ids": [
+          "12d164ab-bfde-4843-900c-b0cf459b33df"
+        ],
+        "source_quote": "initial service with buildkite and jenkins adapters",
+        "quote_chunk_id": "12d164ab-bfde-4843-900c-b0cf459b33df",
+        "quote_start": 823,
+        "quote_end": 874,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "buildkite__platform",
+      "source_internal_id": 12,
+      "target_internal_id": 22,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "buildkite",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, buildkite)",
+        "source_chunk_ids": [
+          "12d164ab-bfde-4843-900c-b0cf459b33df"
+        ],
+        "source_quote": "initial service with buildkite and jenkins adapters",
+        "quote_chunk_id": "12d164ab-bfde-4843-900c-b0cf459b33df",
+        "quote_start": 823,
+        "quote_end": 874,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper_tokens__data",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 13,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "mirrored_artifacts__data",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 14,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "job_metadata__data",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 15,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "artifact_origins__data",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 16,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "signature_verification_result__data",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 17,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin_blobs__data",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 18,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "cosign_signatures__data",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 19,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "auditors__role",
+      "target": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+      "source_internal_id": 20,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "auditors__role",
+      "target": "artifact_origins__data",
+      "source_internal_id": 20,
+      "target_internal_id": 16,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "CALLS",
+        "src_name": "auditors",
+        "tgt_name": "artifact origins",
+        "description": "",
+        "fact": "(auditors, CALLS, artifact origins)",
+        "source_chunk_ids": [
+          "21b2cfb0-1d72-43a9-96d9-333535ad35d8"
+        ],
+        "source_quote": "auditors to query artifact origins during upgrades/rollbacks",
+        "quote_chunk_id": "21b2cfb0-1d72-43a9-96d9-333535ad35d8",
+        "quote_start": 361,
+        "quote_end": 421,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "jenkins__platform",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 21,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "buildkite__platform",
+      "target": "12d164ab-bfde-4843-900c-b0cf459b33df",
+      "source_internal_id": 22,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "lina__person",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 23,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "lina__person",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 23,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "lina__person",
+      "target": "review_and_tests__process",
+      "source_internal_id": 23,
+      "target_internal_id": 26,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Lina",
+        "tgt_name": "review and tests",
+        "description": "",
+        "fact": "(Lina, RELATED_TO, review and tests)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "Approved by Lina and Zoe after two rounds of review and tests",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 2202,
+        "quote_end": 2263,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "lina__person",
+      "target": "approved__unknown",
+      "source_internal_id": 23,
+      "target_internal_id": 31,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Lina",
+        "tgt_name": "Approved",
+        "description": "",
+        "fact": "(Lina, RELATED_TO, Approved)",
+        "source_chunk_ids": [
+          "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789"
+        ],
+        "source_quote": "Approved by Lina and Zoe",
+        "quote_chunk_id": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+        "quote_start": 305,
+        "quote_end": 329,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "zoe__person",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 24,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "zoe__person",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 24,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "zoe__person",
+      "target": "review_and_tests__process",
+      "source_internal_id": 24,
+      "target_internal_id": 26,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Zoe",
+        "tgt_name": "review and tests",
+        "description": "",
+        "fact": "(Zoe, RELATED_TO, review and tests)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "Approved by Lina and Zoe after two rounds of review and tests",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 2202,
+        "quote_end": 2263,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "zoe__person",
+      "target": "signature_verification__process",
+      "source_internal_id": 24,
+      "target_internal_id": 28,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Zoe",
+        "tgt_name": "Signature verification",
+        "description": "",
+        "fact": "(Zoe, RELATED_TO, Signature verification)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "Signature verification path looks good, but require operator flag to enforce failed verification as hard-fail for critical releases.",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 284,
+        "quote_end": 416,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "zoe__person",
+      "target": "approved__unknown",
+      "source_internal_id": 24,
+      "target_internal_id": 31,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Zoe",
+        "tgt_name": "Approved",
+        "description": "",
+        "fact": "(Zoe, RELATED_TO, Approved)",
+        "source_chunk_ids": [
+          "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789"
+        ],
+        "source_quote": "Approved by Lina and Zoe",
+        "quote_chunk_id": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+        "quote_start": 305,
+        "quote_end": 329,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "ethan__person",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 25,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ethan__person",
+      "target": "mirrored_artifacts__data",
+      "source_internal_id": 25,
+      "target_internal_id": 14,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Ethan",
+        "tgt_name": "mirrored artifacts",
+        "description": "",
+        "fact": "(Ethan, RELATED_TO, mirrored artifacts)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "Add tests for mirrored artifacts where upstream job metadata is absent.",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 56,
+        "quote_end": 127,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "review_and_tests__process",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 26,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "index_generation__process",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 27,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "signature_verification__process",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 28,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "staging_bucket__component",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 29,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__component",
+      "target": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+      "source_internal_id": 30,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__component",
+      "target": "origin-mapper_tokens__data",
+      "source_internal_id": 30,
+      "target_internal_id": 13,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "origin-mapper tokens",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, origin-mapper tokens)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "Ensure origin-mapper tokens scoped read-only and short lived.",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 559,
+        "quote_end": 620,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__component",
+      "target": "index_generation__process",
+      "source_internal_id": 30,
+      "target_internal_id": 27,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "AFFECTS",
+        "src_name": "origin-mapper",
+        "tgt_name": "index generation",
+        "description": "",
+        "fact": "(origin-mapper, AFFECTS, index generation)",
+        "source_chunk_ids": [
+          "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6"
+        ],
+        "source_quote": "origin-mapper adds an extra ~200-400ms per artifact during index generation in current staging",
+        "quote_chunk_id": "3ed0983d-e8c0-4a4e-8220-e3006dbddbf6",
+        "quote_start": 1560,
+        "quote_end": 1654,
+        "extraction_prompt_version": "g2.3-quote-first-3",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "approved__unknown",
+      "target": "4a0caf4f-fc1f-4d80-9dad-8e5110aa3789",
+      "source_internal_id": 31,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    }
+  ]
+}

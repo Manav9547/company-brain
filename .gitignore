@@ -37,3 +37,12 @@ data/benchmark/cache/
 # re-fetched. Short evidential quotations inside reports/ are kept --
 # they are what the evidence work is about.
 data/benchmark/cache/
+
+# Unredacted graph exports. scripts/export_graphs.py writes a redacted
+# export to data/graph-exports/ -- structure, entities, relationships
+# and edge quotations, all of which ARE committed, because the graphs
+# live in a container with no mounted volume and git is the only thing
+# protecting them. The --full variant additionally embeds chunk bodies
+# (the same corpus text excluded above) and 256-dim embeddings, so it
+# stays local.
+data/graph-exports/full/

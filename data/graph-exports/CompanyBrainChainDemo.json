@@ -1,0 +1,778 @@
+{
+  "graph": "CompanyBrainChainDemo",
+  "exported_at": "2026-10-18T09:37:27.096203+00:00",
+  "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
+  "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
+  "counts": {
+    "nodes": 21,
+    "edges": 37
+  },
+  "redacted": {
+    "text": 6,
+    "embedding": 6
+  },
+  "nodes_by_label": {
+    "Chunk": 6,
+    "Component": 1,
+    "Data": 3,
+    "Document": 1,
+    "Person": 2,
+    "Pipeline": 1,
+    "Platform": 1,
+    "Record": 2,
+    "Service": 3,
+    "__Entity__": 13,
+    "__GraphRAGConfig__": 1
+  },
+  "relates_by_rel_type": {
+    "CALLS": 1,
+    "RELATED_TO": 7
+  },
+  "nodes": [
+    {
+      "internal_id": 0,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "path": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+        "content_hash": "6d28b532c26424ba4f48908134b63797e97909da0aac1c1b31db26fe2efdc495"
+      }
+    },
+    {
+      "internal_id": 1,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "index": 5,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 133,
+        "sentence_count": 3,
+        "char_count": 616
+      }
+    },
+    {
+      "internal_id": 2,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "b8258c23-4d2b-4b83-84e3-c8e2bac21341",
+        "index": 4,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 501,
+        "sentence_count": 10,
+        "char_count": 2406
+      }
+    },
+    {
+      "internal_id": 3,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "608a50e2-2215-4c07-8782-ab126277c50b",
+        "index": 3,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 436,
+        "sentence_count": 1,
+        "char_count": 2024
+      }
+    },
+    {
+      "internal_id": 4,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+        "index": 2,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 463,
+        "sentence_count": 2,
+        "char_count": 2170
+      }
+    },
+    {
+      "internal_id": 5,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 494,
+        "sentence_count": 3,
+        "char_count": 2309
+      }
+    },
+    {
+      "internal_id": 6,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 354,
+        "sentence_count": 8,
+        "char_count": 1760
+      }
+    },
+    {
+      "internal_id": 7,
+      "labels": [
+        "Service",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "indexer__service",
+        "name": "indexer",
+        "type": "Service",
+        "source_chunk_ids": [
+          "da3e3b44-accf-49e4-a20e-ce4ece790e72"
+        ]
+      }
+    },
+    {
+      "internal_id": 8,
+      "labels": [
+        "Service",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "origin-mapper__service",
+        "name": "origin-mapper",
+        "type": "Service",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ]
+      }
+    },
+    {
+      "internal_id": 9,
+      "labels": [
+        "Service",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "private-installer__service",
+        "name": "private-installer",
+        "type": "Service",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ]
+      }
+    },
+    {
+      "internal_id": 10,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "merge_outcome__record",
+        "name": "Merge outcome",
+        "type": "Record",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 11,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "release_index__record",
+        "name": "release index",
+        "type": "Record",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ]
+      }
+    },
+    {
+      "internal_id": 12,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "v2__data",
+        "name": "v2",
+        "type": "Data",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 13,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "v1__data",
+        "name": "v1",
+        "type": "Data",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 14,
+      "labels": [
+        "__Entity__",
+        "Data"
+      ],
+      "properties": {
+        "id": "artifact_digest__data",
+        "name": "artifact digest",
+        "type": "Data",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ]
+      }
+    },
+    {
+      "internal_id": 15,
+      "labels": [
+        "__Entity__",
+        "Pipeline"
+      ],
+      "properties": {
+        "id": "release_pipeline__pipeline",
+        "name": "release pipeline",
+        "type": "Pipeline",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 16,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "staging_bucket__component",
+        "name": "staging bucket",
+        "type": "Component",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 17,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "operator_tooling__platform",
+        "name": "operator tooling",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 18,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "zoe__person",
+        "name": "Zoe",
+        "type": "Person",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 19,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "lina__person",
+        "name": "Lina",
+        "type": "Person",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ]
+      }
+    },
+    {
+      "internal_id": 20,
+      "labels": [
+        "__GraphRAGConfig__"
+      ],
+      "properties": {
+        "id": "default",
+        "embedding_model": "gemini/gemini-embedding-001",
+        "embedding_dimension": 256,
+        "sdk_version": "1.4.0",
+        "updated_at": "2026-10-17T09:54:36.940916+00:00"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 0,
+      "target_internal_id": 1,
+      "label": "PART_OF",
+      "properties": {
+        "index": 5
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "b8258c23-4d2b-4b83-84e3-c8e2bac21341",
+      "source_internal_id": 0,
+      "target_internal_id": 2,
+      "label": "PART_OF",
+      "properties": {
+        "index": 4
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "608a50e2-2215-4c07-8782-ab126277c50b",
+      "source_internal_id": 0,
+      "target_internal_id": 3,
+      "label": "PART_OF",
+      "properties": {
+        "index": 3
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+      "source_internal_id": 0,
+      "target_internal_id": 4,
+      "label": "PART_OF",
+      "properties": {
+        "index": 2
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+      "source_internal_id": 0,
+      "target_internal_id": 5,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+      "target": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "source_internal_id": 0,
+      "target_internal_id": 6,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "b8258c23-4d2b-4b83-84e3-c8e2bac21341",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 2,
+      "target_internal_id": 1,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "608a50e2-2215-4c07-8782-ab126277c50b",
+      "target": "b8258c23-4d2b-4b83-84e3-c8e2bac21341",
+      "source_internal_id": 3,
+      "target_internal_id": 2,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+      "target": "608a50e2-2215-4c07-8782-ab126277c50b",
+      "source_internal_id": 4,
+      "target_internal_id": 3,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+      "target": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+      "source_internal_id": 5,
+      "target_internal_id": 4,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "target": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+      "source_internal_id": 6,
+      "target_internal_id": 5,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "608a50e2-2215-4c07-8782-ab126277c50b",
+      "source_internal_id": 7,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+      "source_internal_id": 7,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+      "source_internal_id": 7,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "indexer__service",
+      "target": "origin-mapper__service",
+      "source_internal_id": 7,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "CALLS",
+        "src_name": "indexer",
+        "tgt_name": "origin-mapper",
+        "description": "",
+        "fact": "(indexer, CALLS, origin-mapper)",
+        "source_chunk_ids": [
+          "da3e3b44-accf-49e4-a20e-ce4ece790e72"
+        ],
+        "source_quote": "indexer changed to call origin-mapper and persist origins into index JSON",
+        "quote_chunk_id": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+        "quote_start": 1511,
+        "quote_end": 1584,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "608a50e2-2215-4c07-8782-ab126277c50b",
+      "source_internal_id": 8,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "6c887a3b-0c1c-4be2-b2b4-65f158526e83",
+      "source_internal_id": 8,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "da3e3b44-accf-49e4-a20e-ce4ece790e72",
+      "source_internal_id": 8,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "source_internal_id": 8,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "origin-mapper__service",
+      "target": "artifact_digest__data",
+      "source_internal_id": 8,
+      "target_internal_id": 14,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "origin-mapper",
+        "tgt_name": "artifact digest",
+        "description": "",
+        "fact": "(origin-mapper, RELATED_TO, artifact digest)",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ],
+        "source_quote": "origin-mapper service",
+        "quote_chunk_id": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+        "quote_start": 1254,
+        "quote_end": 1275,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "private-installer__service",
+      "target": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "source_internal_id": 9,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "private-installer__service",
+      "target": "release_index__record",
+      "source_internal_id": 9,
+      "target_internal_id": 11,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "private-installer",
+        "tgt_name": "release index",
+        "description": "",
+        "fact": "(private-installer, RELATED_TO, release index)",
+        "source_chunk_ids": [
+          "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f"
+        ],
+        "source_quote": "release index used by private-installer",
+        "quote_chunk_id": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+        "quote_start": 212,
+        "quote_end": 251,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "merge_outcome__record",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 10,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_index__record",
+      "target": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "source_internal_id": 11,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "v2__data",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 12,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "v1__data",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 13,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "artifact_digest__data",
+      "target": "13a86a4c-beb8-492b-a6ab-d5734b6d6c0f",
+      "source_internal_id": 14,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 15,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "release_pipeline__pipeline",
+      "target": "staging_bucket__component",
+      "source_internal_id": 15,
+      "target_internal_id": 16,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "release pipeline",
+        "tgt_name": "staging bucket",
+        "description": "",
+        "fact": "(release pipeline, RELATED_TO, staging bucket)",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ],
+        "source_quote": "release pipeline will emit v2 indexes to a staging bucket",
+        "quote_chunk_id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "quote_start": 11,
+        "quote_end": 68,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "staging_bucket__component",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 16,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "operator_tooling__platform",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 17,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "operator_tooling__platform",
+      "target": "v2__data",
+      "source_internal_id": 17,
+      "target_internal_id": 12,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "operator tooling",
+        "tgt_name": "v2",
+        "description": "",
+        "fact": "(operator tooling, RELATED_TO, v2)",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ],
+        "source_quote": "operator tooling supports reading v1 and v2",
+        "quote_chunk_id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "quote_start": 93,
+        "quote_end": 136,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "operator_tooling__platform",
+      "target": "v1__data",
+      "source_internal_id": 17,
+      "target_internal_id": 13,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "operator tooling",
+        "tgt_name": "v1",
+        "description": "",
+        "fact": "(operator tooling, RELATED_TO, v1)",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ],
+        "source_quote": "operator tooling supports reading v1 and v2",
+        "quote_chunk_id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "quote_start": 93,
+        "quote_end": 136,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "zoe__person",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 18,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "zoe__person",
+      "target": "merge_outcome__record",
+      "source_internal_id": 18,
+      "target_internal_id": 10,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Zoe",
+        "tgt_name": "Merge outcome",
+        "description": "",
+        "fact": "(Zoe, RELATED_TO, Merge outcome)",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ],
+        "source_quote": "Merge outcome: Approved by Lina and Zoe",
+        "quote_chunk_id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "quote_start": 290,
+        "quote_end": 329,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "lina__person",
+      "target": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+      "source_internal_id": 19,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "lina__person",
+      "target": "merge_outcome__record",
+      "source_internal_id": 19,
+      "target_internal_id": 10,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "src_name": "Lina",
+        "tgt_name": "Merge outcome",
+        "description": "",
+        "fact": "(Lina, RELATED_TO, Merge outcome)",
+        "source_chunk_ids": [
+          "6bdd2f2f-836d-4f25-b255-437936bac6c1"
+        ],
+        "source_quote": "Merge outcome: Approved by Lina and Zoe",
+        "quote_chunk_id": "6bdd2f2f-836d-4f25-b255-437936bac6c1",
+        "quote_start": 290,
+        "quote_end": 329,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    }
+  ]
+}

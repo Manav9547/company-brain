@@ -1,0 +1,642 @@
+{
+  "graph": "CompanyBrainChainFixture",
+  "exported_at": "2026-10-18T09:37:27.174750+00:00",
+  "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
+  "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
+  "counts": {
+    "nodes": 17,
+    "edges": 27
+  },
+  "redacted": {
+    "text": 2,
+    "embedding": 2
+  },
+  "nodes_by_label": {
+    "Chunk": 2,
+    "Component": 2,
+    "Document": 1,
+    "Person": 1,
+    "Platform": 3,
+    "Record": 1,
+    "Service": 5,
+    "Team": 1,
+    "__Entity__": 13,
+    "__GraphRAGConfig__": 1
+  },
+  "relates_by_rel_type": {
+    "AFFECTS": 1,
+    "DEPENDS_ON": 5,
+    "OWNS": 2,
+    "PROCURED_VIA": 1
+  },
+  "nodes": [
+    {
+      "internal_id": 0,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "synthetic:fixture:payments-platform-topology",
+        "path": "synthetic:fixture:payments-platform-topology",
+        "content_hash": "236adf85b29e125433194c5b6a831c6f52d447ce0a7c9637fcbb710bc104b233"
+      }
+    },
+    {
+      "internal_id": 1,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 171,
+        "sentence_count": 8,
+        "char_count": 806
+      }
+    },
+    {
+      "internal_id": 2,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 511,
+        "sentence_count": 20,
+        "char_count": 2480
+      }
+    },
+    {
+      "internal_id": 3,
+      "labels": [
+        "Team",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "payments_platform_team__team",
+        "name": "Payments Platform team",
+        "type": "Team",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 4,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "cloudsecure_marketplace__platform",
+        "name": "CloudSecure Marketplace",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 5,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "stream_bus__platform",
+        "name": "Stream Bus",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 6,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "payments_platform__platform",
+        "name": "Payments platform",
+        "type": "Platform",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 7,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "stream_bus__service",
+        "name": "Stream Bus",
+        "type": "Service",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 8,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "reporting_warehouse__service",
+        "name": "Reporting Warehouse",
+        "type": "Service",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 9,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "vault_keystore__service",
+        "name": "Vault Keystore",
+        "type": "Service",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 10,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "ledger_service__service",
+        "name": "Ledger Service",
+        "type": "Service",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 11,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "checkout_api__service",
+        "name": "Checkout API",
+        "type": "Service",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ]
+      }
+    },
+    {
+      "internal_id": 12,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "checkout_path__component",
+        "name": "checkout path",
+        "type": "Component",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 13,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "reporting_warehouse__component",
+        "name": "Reporting Warehouse",
+        "type": "Component",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 14,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "priya_raman__person",
+        "name": "Priya Raman",
+        "type": "Person",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 15,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "payments_platform_runbook__record",
+        "name": "Payments Platform runbook",
+        "type": "Record",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ]
+      }
+    },
+    {
+      "internal_id": 16,
+      "labels": [
+        "__GraphRAGConfig__"
+      ],
+      "properties": {
+        "id": "default",
+        "embedding_model": "gemini/gemini-embedding-001",
+        "embedding_dimension": 256,
+        "sdk_version": "1.4.0",
+        "updated_at": "2026-10-17T09:56:24.467141+00:00"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "synthetic:fixture:payments-platform-topology",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 0,
+      "target_internal_id": 1,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "synthetic:fixture:payments-platform-topology",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 0,
+      "target_internal_id": 2,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 2,
+      "target_internal_id": 1,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "payments_platform_team__team",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 3,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "payments_platform_team__team",
+      "target": "payments_platform__platform",
+      "source_internal_id": 3,
+      "target_internal_id": 6,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "OWNS",
+        "src_name": "Payments Platform team",
+        "tgt_name": "Payments platform",
+        "description": "",
+        "fact": "(Payments Platform team, OWNS, Payments platform)",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ],
+        "source_quote": "Owner: Payments Platform team (fictional)",
+        "quote_chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "quote_start": 726,
+        "quote_end": 767,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "cloudsecure_marketplace__platform",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 4,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "stream_bus__platform",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 5,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "payments_platform__platform",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 6,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "stream_bus__service",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 7,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "reporting_warehouse__service",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 8,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "vault_keystore__service",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 9,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "vault_keystore__service",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 9,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "vault_keystore__service",
+      "target": "cloudsecure_marketplace__platform",
+      "source_internal_id": 9,
+      "target_internal_id": 4,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "PROCURED_VIA",
+        "src_name": "Vault Keystore",
+        "tgt_name": "CloudSecure Marketplace",
+        "description": "",
+        "fact": "(Vault Keystore, PROCURED_VIA, CloudSecure Marketplace)",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ],
+        "source_quote": "Vault Keystore was procured through the CloudSecure Marketplace",
+        "quote_chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+        "quote_start": 390,
+        "quote_end": 453,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "ledger_service__service",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 10,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ledger_service__service",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 10,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ledger_service__service",
+      "target": "stream_bus__platform",
+      "source_internal_id": 10,
+      "target_internal_id": 5,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "DEPENDS_ON",
+        "src_name": "Ledger Service",
+        "tgt_name": "Stream Bus",
+        "description": "",
+        "fact": "(Ledger Service, DEPENDS_ON, Stream Bus)",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ],
+        "source_quote": "We may move Ledger Service onto Stream Bus next quarter",
+        "quote_chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+        "quote_start": 196,
+        "quote_end": 251,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "ledger_service__service",
+      "target": "stream_bus__service",
+      "source_internal_id": 10,
+      "target_internal_id": 7,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "DEPENDS_ON",
+        "src_name": "Ledger Service",
+        "tgt_name": "Stream Bus",
+        "description": "",
+        "fact": "(Ledger Service, DEPENDS_ON, Stream Bus)",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ],
+        "source_quote": "We may move Ledger Service onto Stream Bus next quarter if the write\nvolume keeps growing.",
+        "quote_chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "quote_start": 2390,
+        "quote_end": 2480,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "ledger_service__service",
+      "target": "vault_keystore__service",
+      "source_internal_id": 10,
+      "target_internal_id": 9,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "DEPENDS_ON",
+        "src_name": "Ledger Service",
+        "tgt_name": "Vault Keystore",
+        "description": "",
+        "fact": "(Ledger Service, DEPENDS_ON, Vault Keystore)",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ],
+        "source_quote": "Ledger Service depends on Vault Keystore for signing material.",
+        "quote_chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "quote_start": 1248,
+        "quote_end": 1310,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "checkout_api__service",
+      "target": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "source_internal_id": 11,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "checkout_api__service",
+      "target": "reporting_warehouse__service",
+      "source_internal_id": 11,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "DEPENDS_ON",
+        "src_name": "Checkout API",
+        "tgt_name": "Reporting Warehouse",
+        "description": "",
+        "fact": "(Checkout API, DEPENDS_ON, Reporting Warehouse)",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ],
+        "source_quote": "Checkout API does not depend on Reporting Warehouse.",
+        "quote_chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "quote_start": 2141,
+        "quote_end": 2193,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "checkout_api__service",
+      "target": "ledger_service__service",
+      "source_internal_id": 11,
+      "target_internal_id": 10,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "DEPENDS_ON",
+        "src_name": "Checkout API",
+        "tgt_name": "Ledger Service",
+        "description": "",
+        "fact": "(Checkout API, DEPENDS_ON, Ledger Service)",
+        "source_chunk_ids": [
+          "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f"
+        ],
+        "source_quote": "Checkout API depends on Ledger Service for every settled transaction.",
+        "quote_chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+        "quote_start": 1067,
+        "quote_end": 1136,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "checkout_path__component",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 12,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "reporting_warehouse__component",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 13,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "reporting_warehouse__component",
+      "target": "checkout_path__component",
+      "source_internal_id": 13,
+      "target_internal_id": 12,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "AFFECTS",
+        "src_name": "Reporting Warehouse",
+        "tgt_name": "checkout path",
+        "description": "",
+        "fact": "(Reporting Warehouse, AFFECTS, checkout path)",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ],
+        "source_quote": "Reporting\nWarehouse outage has no effect on the checkout path",
+        "quote_chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+        "quote_start": 83,
+        "quote_end": 144,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 14,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "payments_platform_runbook__record",
+      "source_internal_id": 14,
+      "target_internal_id": 15,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "OWNS",
+        "src_name": "Priya Raman",
+        "tgt_name": "Payments Platform runbook",
+        "description": "",
+        "fact": "(Priya Raman, OWNS, Payments Platform runbook)",
+        "source_chunk_ids": [
+          "b1a69cc3-bcf4-4eae-b51b-45344a542047"
+        ],
+        "source_quote": "Priya Raman owns the Payments Platform runbook",
+        "quote_chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+        "quote_start": 714,
+        "quote_end": 760,
+        "extraction_prompt_version": "g2.2-quote-first-2",
+        "evidence_is_occurrence_scoped": true
+      }
+    },
+    {
+      "source": "payments_platform_runbook__record",
+      "target": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "source_internal_id": 15,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    }
+  ]
+}

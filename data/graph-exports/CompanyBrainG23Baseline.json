@@ -1,0 +1,5450 @@
+{
+  "graph": "CompanyBrainG23Baseline",
+  "exported_at": "2026-10-18T09:37:27.225382+00:00",
+  "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
+  "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
+  "counts": {
+    "nodes": 134,
+    "edges": 337
+  },
+  "redacted": {
+    "text": 32,
+    "embedding": 32
+  },
+  "nodes_by_label": {
+    "Chunk": 32,
+    "Component": 14,
+    "Customer": 2,
+    "Document": 5,
+    "Feature": 1,
+    "Incident": 5,
+    "Organization": 2,
+    "Person": 21,
+    "Pipeline": 1,
+    "Platform": 8,
+    "Process": 2,
+    "Product": 3,
+    "Record": 2,
+    "Role": 14,
+    "Service": 4,
+    "System": 1,
+    "Team": 16,
+    "__Entity__": 96,
+    "__GraphRAGConfig__": 1
+  },
+  "relates_by_rel_type": {
+    "AFFECTS": 1,
+    "CALLS": 1,
+    "MEMBER_OF": 7,
+    "OWNS": 2,
+    "RELATED_TO": 17
+  },
+  "nodes": [
+    {
+      "internal_id": 0,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+        "path": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+        "content_hash": "10db5343d1b722fb64ea861cbc6760c7cd5be9c4b02636b215f40f3b42c685a2"
+      }
+    },
+    {
+      "internal_id": 1,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "ec7a070d-0455-46a7-8d15-34dcd2ea9e10",
+        "index": 5,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 423,
+        "sentence_count": 6,
+        "char_count": 1760
+      }
+    },
+    {
+      "internal_id": 2,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+        "index": 4,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 347,
+        "sentence_count": 10,
+        "char_count": 1420
+      }
+    },
+    {
+      "internal_id": 3,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+        "index": 3,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 402,
+        "sentence_count": 11,
+        "char_count": 1796
+      }
+    },
+    {
+      "internal_id": 4,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+        "index": 2,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 465,
+        "sentence_count": 6,
+        "char_count": 2138
+      }
+    },
+    {
+      "internal_id": 5,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 359,
+        "sentence_count": 13,
+        "char_count": 1533
+      }
+    },
+    {
+      "internal_id": 6,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 511,
+        "sentence_count": 19,
+        "char_count": 2081
+      }
+    },
+    {
+      "internal_id": 7,
+      "labels": [
+        "Customer",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "customer__customer",
+        "name": "Customer",
+        "type": "Customer",
+        "description": "An external user or organization requesting audit log export, PII configuration, or managing their own SIEM ingestion and destination storage.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1661, \"end\": 1669}], \"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 110, \"end\": 118}]}"
+      }
+    },
+    {
+      "internal_id": 8,
+      "labels": [
+        "__Entity__",
+        "Organization"
+      ],
+      "properties": {
+        "id": "redwood_inference__organization",
+        "name": "Redwood Inference",
+        "type": "Organization",
+        "description": "The organization defining the cross-organizational go-live protocol for enterprise tenant cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 232, \"end\": 249}]}"
+      }
+    },
+    {
+      "internal_id": 9,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "network_team__team",
+        "name": "Network team",
+        "type": "Team",
+        "description": "",
+        "source_chunk_ids": [
+          "ec7a070d-0455-46a7-8d15-34dcd2ea9e10"
+        ],
+        "spans": "{\"ec7a070d-0455-46a7-8d15-34dcd2ea9e10\": [{\"start\": 437, \"end\": 449}]}"
+      }
+    },
+    {
+      "internal_id": 10,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "product/applied_ml__team",
+        "name": "Product/Applied ML",
+        "type": "Team",
+        "description": "Team responsible for model quality regressions and rollbacks.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 1294, \"end\": 1312}]}"
+      }
+    },
+    {
+      "internal_id": 11,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "finance_ops__team",
+        "name": "Finance Ops",
+        "type": "Team",
+        "description": "Finance Operations team responsible for post-cutover cost anomalies, quota adjustments, and token consumption review.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 835, \"end\": 846}]}"
+      }
+    },
+    {
+      "internal_id": 12,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "applied_ml__team",
+        "name": "Applied ML",
+        "type": "Team",
+        "description": "Team notified when a model quality regression is detected during the cutover.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 1463, \"end\": 1473}], \"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 151, \"end\": 161}]}"
+      }
+    },
+    {
+      "internal_id": 13,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "sales__team",
+        "name": "Sales",
+        "type": "Team",
+        "description": "Team involved in stakeholder coordination during enterprise tenant cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 603, \"end\": 608}]}"
+      }
+    },
+    {
+      "internal_id": 14,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "product__team",
+        "name": "Product",
+        "type": "Team",
+        "description": "Team participating in cross-organizational coordination for enterprise tenant cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 590, \"end\": 597}]}"
+      }
+    },
+    {
+      "internal_id": 15,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "solutions_engineering__team",
+        "name": "Solutions Engineering",
+        "type": "Team",
+        "description": "Team responsible for ingress and API contract verification during cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 567, \"end\": 588}]}"
+      }
+    },
+    {
+      "internal_id": 16,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "sre__team",
+        "name": "SRE",
+        "type": "Team",
+        "description": "Site Reliability Engineering team responsible for oncall schedules, platform ownership, and operational stability.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 562, \"end\": 565}]}"
+      }
+    },
+    {
+      "internal_id": 17,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "customer_success__team",
+        "name": "Customer Success",
+        "type": "Team",
+        "description": "A team responsible for intake, scoping, and coordinating customer-managed audit log export requests.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 196, \"end\": 212}]}"
+      }
+    },
+    {
+      "internal_id": 18,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "sre__role",
+        "name": "SRE",
+        "type": "Role",
+        "description": "Site Reliability Engineering role responsible for keeping watch over the stability window and monitoring.",
+        "source_chunk_ids": [
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 1701, \"end\": 1704}], \"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 60, \"end\": 63}]}"
+      }
+    },
+    {
+      "internal_id": 19,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "ops_role__role",
+        "name": "ops role",
+        "type": "Role",
+        "description": "An operational role required for confirming routing tables and executing specific management commands.",
+        "source_chunk_ids": [
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb"
+        ],
+        "spans": "{\"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 853, \"end\": 861}]}"
+      }
+    },
+    {
+      "internal_id": 20,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "head_of_engineering__role",
+        "name": "Head of Engineering",
+        "type": "Role",
+        "description": "Secondary L4 executive contact engaging legal or finance if SLA credits are likely.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 974, \"end\": 993}]}"
+      }
+    },
+    {
+      "internal_id": 21,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "head_of_customer_success__role",
+        "name": "Head of Customer Success",
+        "type": "Role",
+        "description": "Primary L4 executive contact responsible for declaring major incidents.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 947, \"end\": 971}]}"
+      }
+    },
+    {
+      "internal_id": 22,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "product_manager__role",
+        "name": "Product Manager",
+        "type": "Role",
+        "description": "Secondary L3 contact handling persistent degradation and customer executive communication.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 804, \"end\": 819}]}"
+      }
+    },
+    {
+      "internal_id": 23,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "solutions_engineer__role",
+        "name": "Solutions Engineer",
+        "type": "Role",
+        "description": "Primary L3 contact coordinating config changes and model fallback.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 783, \"end\": 801}]}"
+      }
+    },
+    {
+      "internal_id": 24,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "sre_lead__role",
+        "name": "SRE Lead",
+        "type": "Role",
+        "description": "The lead site reliability engineer role that gets paged during P0 production route incidents.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 659, \"end\": 667}], \"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 1780, \"end\": 1788}], \"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 60, \"end\": 68}]}"
+      }
+    },
+    {
+      "internal_id": 25,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "csm__role",
+        "name": "CSM",
+        "type": "Role",
+        "description": "Customer Success Manager role handling customer communications, executive escalation, and reviewing token consumption.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 504, \"end\": 507}], \"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 851, \"end\": 854}]}"
+      }
+    },
+    {
+      "internal_id": 26,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "pm__role",
+        "name": "PM",
+        "type": "Role",
+        "description": "Product Manager responsible for paging during P1 events and coordinating escalation actions.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 1377, \"end\": 1379}], \"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 65, \"end\": 67}]}"
+      }
+    },
+    {
+      "internal_id": 27,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "se__role",
+        "name": "SE",
+        "type": "Role",
+        "description": "System Engineer or support engineer role responsible for executing safe rollbacks to previous routing configurations.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 94, \"end\": 96}], \"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 29, \"end\": 31}], \"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 128, \"end\": 130}], \"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 73, \"end\": 75}]}"
+      }
+    },
+    {
+      "internal_id": 28,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "engineering_director__role",
+        "name": "Engineering Director",
+        "type": "Role",
+        "description": "Notified immediately in case of a P0 service unavailability incident.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6"
+        ],
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 1290, \"end\": 1310}]}"
+      }
+    },
+    {
+      "internal_id": 29,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "oncall_sre__role",
+        "name": "Oncall SRE",
+        "type": "Role",
+        "description": "Oncall Site Reliability Engineer responsible for monitoring, mitigation, and emergency platform config changes.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 985, \"end\": 995}], \"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 646, \"end\": 656}], \"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 1212, \"end\": 1222}]}"
+      }
+    },
+    {
+      "internal_id": 30,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "solution_engineer__role",
+        "name": "Solution Engineer",
+        "type": "Role",
+        "description": "Role responsible for ingress and API contract verification.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1614, \"end\": 1631}]}"
+      }
+    },
+    {
+      "internal_id": 31,
+      "labels": [
+        "__Entity__",
+        "Role"
+      ],
+      "properties": {
+        "id": "customer_success_manager__role",
+        "name": "Customer Success Manager",
+        "type": "Role",
+        "description": "Primary CSM responsible for contact and mobile communication during go-lives.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1512, \"end\": 1536}]}"
+      }
+    },
+    {
+      "internal_id": 32,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "redwood_api__service",
+        "name": "Redwood API",
+        "type": "Service",
+        "description": "API service used by customers during synthetic journeys and production routing.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6"
+        ],
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1970, \"end\": 1981}], \"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 124, \"end\": 135}]}"
+      }
+    },
+    {
+      "internal_id": 33,
+      "labels": [
+        "__Entity__",
+        "Incident"
+      ],
+      "properties": {
+        "id": "slo_breach__incident",
+        "name": "SLO breach",
+        "type": "Incident",
+        "description": "An incident involving a service level objective violation that triggers escalations and monitoring watch.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 790, \"end\": 800}]}"
+      }
+    },
+    {
+      "internal_id": 34,
+      "labels": [
+        "__Entity__",
+        "Incident"
+      ],
+      "properties": {
+        "id": "major_incident__incident",
+        "name": "major incident",
+        "type": "Incident",
+        "description": "A high-severity event triggering L4 executive escalation alongside SLA breaches.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 930, \"end\": 944}]}"
+      }
+    },
+    {
+      "internal_id": 35,
+      "labels": [
+        "__Entity__",
+        "Incident"
+      ],
+      "properties": {
+        "id": "sla_breach__incident",
+        "name": "SLA breach",
+        "type": "Incident",
+        "description": "An escalation trigger representing a service level agreement breach requiring executive involvement.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 916, \"end\": 926}]}"
+      }
+    },
+    {
+      "internal_id": 36,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "ingress-<tenant>__component",
+        "name": "ingress-<tenant>",
+        "type": "Component",
+        "description": "Kubernetes service component handling tenant ingress routing.",
+        "source_chunk_ids": [
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb"
+        ],
+        "spans": "{\"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 818, \"end\": 834}]}"
+      }
+    },
+    {
+      "internal_id": 37,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "priya_patel__person",
+        "name": "Priya Patel",
+        "type": "Person",
+        "description": "",
+        "source_chunk_ids": [
+          "ec7a070d-0455-46a7-8d15-34dcd2ea9e10"
+        ],
+        "spans": "{\"ec7a070d-0455-46a7-8d15-34dcd2ea9e10\": [{\"start\": 1256, \"end\": 1267}, {\"start\": 1367, \"end\": 1378}]}"
+      }
+    },
+    {
+      "internal_id": 38,
+      "labels": [
+        "__GraphRAGConfig__"
+      ],
+      "properties": {
+        "id": "default",
+        "embedding_model": "gemini/gemini-embedding-001",
+        "embedding_dimension": 256,
+        "sdk_version": "1.4.0",
+        "updated_at": "2026-10-16T11:06:39.956123+00:00"
+      }
+    },
+    {
+      "internal_id": 39,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+        "path": "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+        "content_hash": "76e9ff0689848d020a62db5c4afea4b336dbd07a7689e94441a0e4544e0dddd4"
+      }
+    },
+    {
+      "internal_id": 40,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "3123f141-5503-4710-be16-32d4f120374d",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 334,
+        "sentence_count": 11,
+        "char_count": 1626
+      }
+    },
+    {
+      "internal_id": 41,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 497,
+        "sentence_count": 7,
+        "char_count": 2210
+      }
+    },
+    {
+      "internal_id": 42,
+      "labels": [
+        "__Entity__",
+        "Pipeline"
+      ],
+      "properties": {
+        "id": "siem_pipeline__pipeline",
+        "name": "SIEM pipeline",
+        "type": "Pipeline",
+        "description": "A pipeline used by customers to receive exported audit logs.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 445, \"end\": 458}]}"
+      }
+    },
+    {
+      "internal_id": 43,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "s3__platform",
+        "name": "S3",
+        "type": "Platform",
+        "description": "Amazon S3 platform referenced as a possible export destination for audit logs.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 633, \"end\": 635}]}"
+      }
+    },
+    {
+      "internal_id": 44,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "gcs__platform",
+        "name": "GCS",
+        "type": "Platform",
+        "description": "Google Cloud Storage platform referenced as a possible export destination for audit logs.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 636, \"end\": 639}]}"
+      }
+    },
+    {
+      "internal_id": 45,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "azure__platform",
+        "name": "Azure",
+        "type": "Platform",
+        "description": "A cloud platform providing storage and identity capabilities such as Azure Blob and Azure workload identity.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 770, \"end\": 775}], \"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 640, \"end\": 645}]}"
+      }
+    },
+    {
+      "internal_id": 46,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "eng_platform__team",
+        "name": "Eng Platform",
+        "type": "Team",
+        "description": "Engineering platform team responsible for handling hosted routing after approvals.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 287, \"end\": 299}]}"
+      }
+    },
+    {
+      "internal_id": 47,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "private_deployments_engineering__team",
+        "name": "Private Deployments engineering",
+        "type": "Team",
+        "description": "Engineering team responsible for private deployments routing after approvals.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1925, \"end\": 1956}], \"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 374, \"end\": 405}]}"
+      }
+    },
+    {
+      "internal_id": 48,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "eng_infra__team",
+        "name": "Eng Infra",
+        "type": "Team",
+        "description": "Engineering infrastructure team responsible for handling dedicated routing after approvals.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1895, \"end\": 1904}], \"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 344, \"end\": 353}]}"
+      }
+    },
+    {
+      "internal_id": 49,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "platform_ops__team",
+        "name": "platform ops",
+        "type": "Team",
+        "description": "An operations team handling Hosted deployment routing.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1860, \"end\": 1872}]}"
+      }
+    },
+    {
+      "internal_id": 50,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "eng_platform_oncall__team",
+        "name": "Eng Platform oncall",
+        "type": "Team",
+        "description": "An engineering platform oncall team handling Hosted deployment routing.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1838, \"end\": 1857}]}"
+      }
+    },
+    {
+      "internal_id": 51,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "support__team",
+        "name": "Support",
+        "type": "Team",
+        "description": "A support team involved in the intake and coordination of audit log export requests.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 222, \"end\": 229}]}"
+      }
+    },
+    {
+      "internal_id": 52,
+      "labels": [
+        "__Entity__",
+        "Product"
+      ],
+      "properties": {
+        "id": "redwood__product",
+        "name": "Redwood",
+        "type": "Product",
+        "description": "The platform whose audit logs are being exported and whose connector health metrics are verified.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 400, \"end\": 407}], \"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 596, \"end\": 603}]}"
+      }
+    },
+    {
+      "internal_id": 53,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "azure_blob__service",
+        "name": "Azure Blob",
+        "type": "Service",
+        "description": "An Azure storage service used as a desired sink for log exports.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 770, \"end\": 780}]}"
+      }
+    },
+    {
+      "internal_id": 54,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "gcs__service",
+        "name": "GCS",
+        "type": "Service",
+        "description": "Google Cloud Storage used as a desired sink for log exports.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 764, \"end\": 767}]}"
+      }
+    },
+    {
+      "internal_id": 55,
+      "labels": [
+        "__Entity__",
+        "Service"
+      ],
+      "properties": {
+        "id": "s3__service",
+        "name": "S3",
+        "type": "Service",
+        "description": "An Amazon Web Services object storage option used as a desired sink for log exports.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 759, \"end\": 761}]}"
+      }
+    },
+    {
+      "internal_id": 56,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+        "path": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+        "content_hash": "39706eb0d106fc7d849ea8ebc25704a5deb7e9c9d75ff59a3f1f419711dd4ec1"
+      }
+    },
+    {
+      "internal_id": 57,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+        "index": 18,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 337,
+        "sentence_count": 15,
+        "char_count": 1409
+      }
+    },
+    {
+      "internal_id": 58,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+        "index": 17,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 508,
+        "sentence_count": 36,
+        "char_count": 1789
+      }
+    },
+    {
+      "internal_id": 59,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+        "index": 16,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 508,
+        "sentence_count": 33,
+        "char_count": 1750
+      }
+    },
+    {
+      "internal_id": 60,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+        "index": 15,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 506,
+        "sentence_count": 27,
+        "char_count": 1809
+      }
+    },
+    {
+      "internal_id": 61,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "04580b76-1901-4a36-b760-4385abd0b431",
+        "index": 14,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 449,
+        "sentence_count": 28,
+        "char_count": 1533
+      }
+    },
+    {
+      "internal_id": 62,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+        "index": 13,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 496,
+        "sentence_count": 29,
+        "char_count": 1730
+      }
+    },
+    {
+      "internal_id": 63,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+        "index": 12,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 491,
+        "sentence_count": 30,
+        "char_count": 1752
+      }
+    },
+    {
+      "internal_id": 64,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+        "index": 11,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 505,
+        "sentence_count": 34,
+        "char_count": 1716
+      }
+    },
+    {
+      "internal_id": 65,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+        "index": 10,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 498,
+        "sentence_count": 28,
+        "char_count": 1958
+      }
+    },
+    {
+      "internal_id": 66,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+        "index": 9,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 504,
+        "sentence_count": 32,
+        "char_count": 1797
+      }
+    },
+    {
+      "internal_id": 67,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+        "index": 8,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 498,
+        "sentence_count": 32,
+        "char_count": 1769
+      }
+    },
+    {
+      "internal_id": 68,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "95352475-1117-4194-957c-862852149e6a",
+        "index": 7,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 509,
+        "sentence_count": 28,
+        "char_count": 1830
+      }
+    },
+    {
+      "internal_id": 69,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "49f3695f-3787-4051-9298-3740e69b0f60",
+        "index": 6,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 496,
+        "sentence_count": 28,
+        "char_count": 1928
+      }
+    },
+    {
+      "internal_id": 70,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "cc859d45-e98b-4ac6-a824-de8667942b15",
+        "index": 5,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 502,
+        "sentence_count": 31,
+        "char_count": 1984
+      }
+    },
+    {
+      "internal_id": 71,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+        "index": 4,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 501,
+        "sentence_count": 28,
+        "char_count": 1927
+      }
+    },
+    {
+      "internal_id": 72,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "0ff21d8b-3758-4727-9936-9664f4190946",
+        "index": 3,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 510,
+        "sentence_count": 29,
+        "char_count": 1933
+      }
+    },
+    {
+      "internal_id": 73,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+        "index": 2,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 502,
+        "sentence_count": 30,
+        "char_count": 1905
+      }
+    },
+    {
+      "internal_id": 74,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 486,
+        "sentence_count": 26,
+        "char_count": 1925
+      }
+    },
+    {
+      "internal_id": 75,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 502,
+        "sentence_count": 11,
+        "char_count": 2248
+      }
+    },
+    {
+      "internal_id": 76,
+      "labels": [
+        "__Entity__",
+        "Organization"
+      ],
+      "properties": {
+        "id": "redwood__organization",
+        "name": "Redwood",
+        "type": "Organization",
+        "description": "",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 252, \"end\": 259}, {\"start\": 1806, \"end\": 1813}]}"
+      }
+    },
+    {
+      "internal_id": 77,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "sean__person",
+        "name": "Sean",
+        "type": "Person",
+        "description": "Participant in the meeting discussing issues related to partial upgrades.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 32, \"end\": 36}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 1240, \"end\": 1244}]}"
+      }
+    },
+    {
+      "internal_id": 78,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "irene__person",
+        "name": "Irene",
+        "type": "Person",
+        "description": "Participant present in the meeting.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 25, \"end\": 30}]}"
+      }
+    },
+    {
+      "internal_id": 79,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "bruno__person",
+        "name": "Bruno",
+        "type": "Person",
+        "description": "Participant present in the meeting.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 18, \"end\": 23}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 1125, \"end\": 1130}]}"
+      }
+    },
+    {
+      "internal_id": 80,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "fatima__person",
+        "name": "Fatima",
+        "type": "Person",
+        "description": "Participant in the meeting who provides an overview of the new upgrade approach.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 10, \"end\": 16}]}"
+      }
+    },
+    {
+      "internal_id": 81,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "jake_miller__person",
+        "name": "Jake Miller",
+        "type": "Person",
+        "description": "Participates in the technical discussion, raising concerns about migration jobs holding locks and break-glass procedures.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1954, \"end\": 1965}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 591, \"end\": 602}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 350, \"end\": 361}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 1066, \"end\": 1077}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 360, \"end\": 371}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 946, \"end\": 957}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 244, \"end\": 255}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 256, \"end\": 267}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 222, \"end\": 233}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 532, \"end\": 543}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 254, \"end\": 265}, {\"start\": 1007, \"end\": 1018}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 92, \"end\": 103}, {\"start\": 617, \"end\": 628}, {\"start\": 1365, \"end\": 1376}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 290, \"end\": 301}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 998, \"end\": 1009}, {\"start\": 1173, \"end\": 1184}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 277, \"end\": 288}, {\"start\": 622, \"end\": 633}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 343, \"end\": 354}, {\"start\": 1549, \"end\": 1560}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 36, \"end\": 47}]}"
+      }
+    },
+    {
+      "internal_id": 82,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "marisol_chen__person",
+        "name": "Marisol Chen",
+        "type": "Person",
+        "description": "Participant in the discussion highlighting the bundle verification policy requiring signed binaries.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1940, \"end\": 1952}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 174, \"end\": 186}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 1120, \"end\": 1132}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 260, \"end\": 272}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 1898, \"end\": 1910}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 94, \"end\": 106}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 377, \"end\": 389}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 1335, \"end\": 1347}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 652, \"end\": 664}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 601, \"end\": 613}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 744, \"end\": 756}, {\"start\": 1472, \"end\": 1484}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 705, \"end\": 717}, {\"start\": 1148, \"end\": 1160}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 761, \"end\": 773}, {\"start\": 970, \"end\": 982}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 41, \"end\": 53}, {\"start\": 249, \"end\": 261}, {\"start\": 1416, \"end\": 1428}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 552, \"end\": 564}, {\"start\": 1454, \"end\": 1466}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 8, \"end\": 20}]}"
+      }
+    },
+    {
+      "internal_id": 83,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "evan_wu__person",
+        "name": "Evan Wu",
+        "type": "Person",
+        "description": "Participant in the discussion emphasizing the need for a rollback plan, Kubernetes version compatibility, and mentioning SageMaker.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1931, \"end\": 1938}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 805, \"end\": 812}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 644, \"end\": 651}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 301, \"end\": 308}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 514, \"end\": 521}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 291, \"end\": 298}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 777, \"end\": 784}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 554, \"end\": 561}], \"fa7a6211-f5ed-41f5-80e5-1607b16fe65b\": [{\"start\": 545, \"end\": 552}, {\"start\": 1604, \"end\": 1611}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 390, \"end\": 397}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 149, \"end\": 156}, {\"start\": 826, \"end\": 833}, {\"start\": 1515, \"end\": 1522}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 68, \"end\": 75}, {\"start\": 359, \"end\": 366}, {\"start\": 902, \"end\": 909}, {\"start\": 1045, \"end\": 1052}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 109, \"end\": 116}, {\"start\": 609, \"end\": 616}, {\"start\": 1176, \"end\": 1183}, {\"start\": 1378, \"end\": 1385}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 536, \"end\": 543}, {\"start\": 1294, \"end\": 1301}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 649, \"end\": 656}, {\"start\": 1031, \"end\": 1038}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 71, \"end\": 78}, {\"start\": 657, \"end\": 664}, {\"start\": 922, \"end\": 929}]}"
+      }
+    },
+    {
+      "internal_id": 84,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "priya_raman__person",
+        "name": "Priya Raman",
+        "type": "Person",
+        "description": "Participant discussing current version status and expressing approval for planning generation capabilities during blocks.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1918, \"end\": 1929}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 51, \"end\": 62}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 1208, \"end\": 1219}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 661, \"end\": 672}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 1289, \"end\": 1300}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 867, \"end\": 878}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 617, \"end\": 628}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 675, \"end\": 686}, {\"start\": 1392, \"end\": 1403}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 527, \"end\": 538}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 83, \"end\": 94}], \"fa7a6211-f5ed-41f5-80e5-1607b16fe65b\": [{\"start\": 641, \"end\": 652}, {\"start\": 1466, \"end\": 1477}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 124, \"end\": 135}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 472, \"end\": 483}, {\"start\": 1259, \"end\": 1270}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 484, \"end\": 495}, {\"start\": 1176, \"end\": 1187}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 396, \"end\": 407}, {\"start\": 958, \"end\": 969}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 471, \"end\": 482}, {\"start\": 1453, \"end\": 1464}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 786, \"end\": 797}, {\"start\": 1199, \"end\": 1210}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 220, \"end\": 231}, {\"start\": 410, \"end\": 421}, {\"start\": 1426, \"end\": 1437}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 1249, \"end\": 1260}]}"
+      }
+    },
+    {
+      "internal_id": 85,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "sean_gallagher__person",
+        "name": "Sean Gallagher",
+        "type": "Person",
+        "description": "A participant in the discussion who provides information about upgrade dashboards, observability packs, alert thresholds, and rollback entry points.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1877, \"end\": 1891}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 992, \"end\": 1006}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 1883, \"end\": 1897}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 31, \"end\": 45}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 60, \"end\": 74}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 623, \"end\": 637}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 1069, \"end\": 1083}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 495, \"end\": 509}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 176, \"end\": 190}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 8, \"end\": 22}], \"fa7a6211-f5ed-41f5-80e5-1607b16fe65b\": [{\"start\": 72, \"end\": 86}, {\"start\": 608, \"end\": 622}, {\"start\": 761, \"end\": 775}, {\"start\": 1033, \"end\": 1047}, {\"start\": 1234, \"end\": 1248}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 60, \"end\": 74}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 361, \"end\": 375}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 185, \"end\": 199}, {\"start\": 721, \"end\": 735}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 132, \"end\": 146}, {\"start\": 317, \"end\": 331}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 1200, \"end\": 1214}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 400, \"end\": 414}, {\"start\": 707, \"end\": 721}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 1126, \"end\": 1140}]}"
+      }
+    },
+    {
+      "internal_id": 86,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "irene_choi__person",
+        "name": "Irene Choi",
+        "type": "Person",
+        "description": "Participant in the discussion who addresses Kubernetes version compatibility matrix confirmation and asks about database configuration.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1865, \"end\": 1875}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 395, \"end\": 405}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 1223, \"end\": 1233}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 424, \"end\": 434}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 1569, \"end\": 1579}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 1023, \"end\": 1033}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 1422, \"end\": 1432}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 1084, \"end\": 1094}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 38, \"end\": 48}, {\"start\": 189, \"end\": 199}, {\"start\": 329, \"end\": 339}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 214, \"end\": 224}, {\"start\": 817, \"end\": 827}, {\"start\": 939, \"end\": 949}, {\"start\": 1103, \"end\": 1113}, {\"start\": 1254, \"end\": 1264}, {\"start\": 1439, \"end\": 1449}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 813, \"end\": 823}, {\"start\": 1060, \"end\": 1070}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 136, \"end\": 146}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 989, \"end\": 999}]}"
+      }
+    },
+    {
+      "internal_id": 87,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "bruno_silva__person",
+        "name": "Bruno Silva",
+        "type": "Person",
+        "description": "Participant discussing Terraform configurations for VPCs and documenting offline registry endpoint variables for on-prem installations.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1852, \"end\": 1863}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 1475, \"end\": 1486}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 152, \"end\": 163}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 816, \"end\": 827}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 858, \"end\": 869}]}"
+      }
+    },
+    {
+      "internal_id": 88,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "fatima_noor__person",
+        "name": "Fatima Noor",
+        "type": "Person",
+        "description": "Participant in the discussion, addressing precheck failures, bundle verification, and checksum/signature support.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1839, \"end\": 1850}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 1250, \"end\": 1261}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 25, \"end\": 36}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 810, \"end\": 821}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 1759, \"end\": 1770}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 928, \"end\": 939}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 438, \"end\": 449}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 745, \"end\": 756}, {\"start\": 903, \"end\": 914}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 869, \"end\": 880}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 1204, \"end\": 1215}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 8, \"end\": 19}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 928, \"end\": 939}, {\"start\": 1099, \"end\": 1110}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 8, \"end\": 19}, {\"start\": 1294, \"end\": 1305}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 618, \"end\": 629}, {\"start\": 865, \"end\": 876}, {\"start\": 1064, \"end\": 1075}, {\"start\": 1371, \"end\": 1382}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 465, \"end\": 476}, {\"start\": 767, \"end\": 778}, {\"start\": 1523, \"end\": 1534}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 727, \"end\": 738}]}"
+      }
+    },
+    {
+      "internal_id": 89,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "markus_klein__person",
+        "name": "Markus Klein",
+        "type": "Person",
+        "description": "Participant in the discussion who inquires about maintenance constraints, proposes a rollback drill planning session, and asks about competitor solutions.",
+        "source_chunk_ids": [
+          "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "0ff21d8b-3758-4727-9936-9664f4190946",
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+          "cc859d45-e98b-4ac6-a824-de8667942b15",
+          "49f3695f-3787-4051-9298-3740e69b0f60",
+          "95352475-1117-4194-957c-862852149e6a",
+          "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+          "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+          "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+          "af664af4-bed8-4653-8b30-84ebe6c82b66",
+          "04580b76-1901-4a36-b760-4385abd0b431",
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+          "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+          "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+          "1ca318c7-016a-494b-afb9-0c367b612e8f"
+        ],
+        "spans": "{\"9cc4654d-c69d-485c-a0cd-c30a57fa8bdb\": [{\"start\": 1825, \"end\": 1837}, {\"start\": 1980, \"end\": 1992}], \"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 85, \"end\": 97}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 537, \"end\": 549}], \"0ff21d8b-3758-4727-9936-9664f4190946\": [{\"start\": 1652, \"end\": 1664}], \"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 30, \"end\": 42}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 387, \"end\": 399}], \"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 189, \"end\": 201}], \"95352475-1117-4194-957c-862852149e6a\": [{\"start\": 8, \"end\": 20}, {\"start\": 328, \"end\": 340}, {\"start\": 790, \"end\": 802}], \"62ae9ef5-8e33-4547-a4ea-83efa3591f19\": [{\"start\": 8, \"end\": 20}], \"ae3de436-e7dd-4338-b2e0-f4e61a767c6f\": [{\"start\": 111, \"end\": 123}], \"47f8c19a-6962-4ca7-be6f-5fa986fa4917\": [{\"start\": 152, \"end\": 164}], \"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 8, \"end\": 20}, {\"start\": 596, \"end\": 608}, {\"start\": 799, \"end\": 811}, {\"start\": 1127, \"end\": 1139}], \"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 385, \"end\": 397}, {\"start\": 1468, \"end\": 1480}], \"04580b76-1901-4a36-b760-4385abd0b431\": [{\"start\": 446, \"end\": 458}, {\"start\": 639, \"end\": 651}, {\"start\": 876, \"end\": 888}, {\"start\": 1045, \"end\": 1057}, {\"start\": 1404, \"end\": 1416}], \"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 8, \"end\": 20}, {\"start\": 146, \"end\": 158}, {\"start\": 497, \"end\": 509}], \"73b8ecc1-fe26-4a99-90a5-06f5be0e578e\": [{\"start\": 121, \"end\": 133}, {\"start\": 1124, \"end\": 1136}, {\"start\": 1286, \"end\": 1298}], \"42c94eec-d5c8-49b8-bee1-0ef0d0db7416\": [{\"start\": 247, \"end\": 259}, {\"start\": 630, \"end\": 642}, {\"start\": 946, \"end\": 958}, {\"start\": 1054, \"end\": 1066}], \"1ca318c7-016a-494b-afb9-0c367b612e8f\": [{\"start\": 66, \"end\": 78}]}"
+      }
+    },
+    {
+      "internal_id": 90,
+      "labels": [
+        "__Entity__",
+        "Product"
+      ],
+      "properties": {
+        "id": "redwood-private-installer__product",
+        "name": "redwood-private-installer",
+        "type": "Product",
+        "description": "CLI installer used to generate upgrade plans instead of relying solely on Helm.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 1841, \"end\": 1866}]}"
+      }
+    },
+    {
+      "internal_id": 91,
+      "labels": [
+        "__Entity__",
+        "Product"
+      ],
+      "properties": {
+        "id": "helm__product",
+        "name": "Helm",
+        "type": "Product",
+        "description": "A tool used to apply charts and manage deployments, wrapped by an orchestrator for consistency and auditability.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "cc859d45-e98b-4ac6-a824-de8667942b15"
+        ],
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 362, \"end\": 366}], \"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 4, \"end\": 8}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 894, \"end\": 898}]}"
+      }
+    },
+    {
+      "internal_id": 92,
+      "labels": [
+        "__Entity__",
+        "Team"
+      ],
+      "properties": {
+        "id": "security_team__team",
+        "name": "security team",
+        "type": "Team",
+        "description": "Internal security team that enforces restrictions against pulling random things via curl during upgrades.",
+        "source_chunk_ids": [
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee"
+        ],
+        "spans": "{\"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 840, \"end\": 853}]}"
+      }
+    },
+    {
+      "internal_id": 93,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "kubernetes__platform",
+        "name": "Kubernetes",
+        "type": "Platform",
+        "description": "",
+        "source_chunk_ids": [
+          "357f24b6-aa8c-45ce-b2cd-d5a56c2504db"
+        ],
+        "spans": "{\"357f24b6-aa8c-45ce-b2cd-d5a56c2504db\": [{\"start\": 675, \"end\": 685}]}"
+      }
+    },
+    {
+      "internal_id": 94,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "ceph__platform",
+        "name": "Ceph",
+        "type": "Platform",
+        "description": "Storage platform utilized in one of the clusters supporting snapshots.",
+        "source_chunk_ids": [
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8"
+        ],
+        "spans": "{\"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 796, \"end\": 800}]}"
+      }
+    },
+    {
+      "internal_id": 95,
+      "labels": [
+        "Customer",
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "vpc_customers__customer",
+        "name": "VPC customers",
+        "type": "Customer",
+        "description": "Customers using VPC for whom Terraform can pin versions.",
+        "source_chunk_ids": [
+          "49f3695f-3787-4051-9298-3740e69b0f60"
+        ],
+        "spans": "{\"49f3695f-3787-4051-9298-3740e69b0f60\": [{\"start\": 837, \"end\": 850}]}"
+      }
+    },
+    {
+      "internal_id": 96,
+      "labels": [
+        "__Entity__",
+        "Process"
+      ],
+      "properties": {
+        "id": "control-plane_upgrade__process",
+        "name": "control-plane upgrade",
+        "type": "Process",
+        "description": "",
+        "source_chunk_ids": [
+          "fa7a6211-f5ed-41f5-80e5-1607b16fe65b"
+        ],
+        "spans": "{\"fa7a6211-f5ed-41f5-80e5-1607b16fe65b\": [{\"start\": 142, \"end\": 163}, {\"start\": 217, \"end\": 238}]}"
+      }
+    },
+    {
+      "internal_id": 97,
+      "labels": [
+        "__Entity__",
+        "Process"
+      ],
+      "properties": {
+        "id": "rollback__process",
+        "name": "rollback",
+        "type": "Process",
+        "description": "",
+        "source_chunk_ids": [
+          "fa7a6211-f5ed-41f5-80e5-1607b16fe65b"
+        ],
+        "spans": "{\"fa7a6211-f5ed-41f5-80e5-1607b16fe65b\": [{\"start\": 24, \"end\": 32}, {\"start\": 271, \"end\": 279}, {\"start\": 345, \"end\": 353}, {\"start\": 399, \"end\": 407}, {\"start\": 504, \"end\": 512}, {\"start\": 695, \"end\": 703}, {\"start\": 1360, \"end\": 1368}, {\"start\": 1404, \"end\": 1412}, {\"start\": 1544, \"end\": 1552}]}"
+      }
+    },
+    {
+      "internal_id": 98,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "db_components__component",
+        "name": "DB components",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "4befb7d9-e386-4849-9f72-d8147f4ac3cf"
+        ],
+        "spans": "{\"4befb7d9-e386-4849-9f72-d8147f4ac3cf\": [{\"start\": 431, \"end\": 444}]}"
+      }
+    },
+    {
+      "internal_id": 99,
+      "labels": [
+        "__Entity__",
+        "Feature"
+      ],
+      "properties": {
+        "id": "pv_snapshot_capability__feature",
+        "name": "PV snapshot capability",
+        "type": "Feature",
+        "description": "",
+        "source_chunk_ids": [
+          "af664af4-bed8-4653-8b30-84ebe6c82b66"
+        ],
+        "spans": "{\"af664af4-bed8-4653-8b30-84ebe6c82b66\": [{\"start\": 242, \"end\": 264}]}"
+      }
+    },
+    {
+      "internal_id": 100,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:github:dsid_707ad933d7fd447197439ed606abfb26",
+        "path": "erb:github:dsid_707ad933d7fd447197439ed606abfb26",
+        "content_hash": "7db0b409c8b7eb1bdf309f04a1b8015dae3affb429eea972af27edb38f295a8b"
+      }
+    },
+    {
+      "internal_id": 101,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "781600f0-bb13-4d14-930c-948435195e9b",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 378,
+        "sentence_count": 12,
+        "char_count": 1613
+      }
+    },
+    {
+      "internal_id": 102,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "2614f57c-0ebf-49f6-a177-02e118836847",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 424,
+        "sentence_count": 14,
+        "char_count": 2038
+      }
+    },
+    {
+      "internal_id": 103,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "go__platform",
+        "name": "Go",
+        "type": "Platform",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 19, \"end\": 21}]}"
+      }
+    },
+    {
+      "internal_id": 104,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "typescript__platform",
+        "name": "TypeScript",
+        "type": "Platform",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 455, \"end\": 465}]}"
+      }
+    },
+    {
+      "internal_id": 105,
+      "labels": [
+        "__Entity__",
+        "Platform"
+      ],
+      "properties": {
+        "id": "python__platform",
+        "name": "Python",
+        "type": "Platform",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 448, \"end\": 454}]}"
+      }
+    },
+    {
+      "internal_id": 106,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "internal/sdk-common__component",
+        "name": "internal/sdk-common",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 1289, \"end\": 1308}]}"
+      }
+    },
+    {
+      "internal_id": 107,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "streamiterator__component",
+        "name": "StreamIterator",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 777, \"end\": 791}]}"
+      }
+    },
+    {
+      "internal_id": 108,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "createstreamiterable__component",
+        "name": "createStreamIterable",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 751, \"end\": 771}]}"
+      }
+    },
+    {
+      "internal_id": 109,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "streamiterable__component",
+        "name": "StreamIterable",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 703, \"end\": 717}]}"
+      }
+    },
+    {
+      "internal_id": 110,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "streamerror__component",
+        "name": "StreamError",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 587, \"end\": 598}]}"
+      }
+    },
+    {
+      "internal_id": 111,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "typederror__component",
+        "name": "TypedError",
+        "type": "Component",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 576, \"end\": 586}]}"
+      }
+    },
+    {
+      "internal_id": 112,
+      "labels": [
+        "__Entity__",
+        "System"
+      ],
+      "properties": {
+        "id": "dedicated_region_us-west-2__system",
+        "name": "Dedicated region us-west-2",
+        "type": "System",
+        "description": "",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 1980, \"end\": 2006}]}"
+      }
+    },
+    {
+      "internal_id": 113,
+      "labels": [
+        "__Entity__",
+        "Incident"
+      ],
+      "properties": {
+        "id": "customer-facing_incident__incident",
+        "name": "customer-facing incident",
+        "type": "Incident",
+        "description": "An incident referenced as SUP-402 associated with the integration and streaming features.",
+        "source_chunk_ids": [
+          "781600f0-bb13-4d14-930c-948435195e9b"
+        ],
+        "spans": "{\"781600f0-bb13-4d14-930c-948435195e9b\": [{\"start\": 432, \"end\": 456}]}"
+      }
+    },
+    {
+      "internal_id": 114,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "priya_varma__person",
+        "name": "Priya Varma",
+        "type": "Person",
+        "description": "Reviewer who verified Python unit tests and manual smoke against canary dedicated cluster, approving the changes.",
+        "source_chunk_ids": [
+          "781600f0-bb13-4d14-930c-948435195e9b"
+        ],
+        "spans": "{\"781600f0-bb13-4d14-930c-948435195e9b\": [{\"start\": 1303, \"end\": 1314}]}"
+      }
+    },
+    {
+      "internal_id": 115,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "lina_gomez__person",
+        "name": "Lina Gomez",
+        "type": "Person",
+        "description": "Reviewer who provided a nit regarding enum names for TypeScript and migration mapping.",
+        "source_chunk_ids": [
+          "781600f0-bb13-4d14-930c-948435195e9b"
+        ],
+        "spans": "{\"781600f0-bb13-4d14-930c-948435195e9b\": [{\"start\": 1045, \"end\": 1055}]}"
+      }
+    },
+    {
+      "internal_id": 116,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "anya_patel__person",
+        "name": "Anya Patel",
+        "type": "Person",
+        "description": "Developer who addressed review comments by adding a resumable flag and updating the changelog.",
+        "source_chunk_ids": [
+          "781600f0-bb13-4d14-930c-948435195e9b"
+        ],
+        "spans": "{\"781600f0-bb13-4d14-930c-948435195e9b\": [{\"start\": 837, \"end\": 847}]}"
+      }
+    },
+    {
+      "internal_id": 117,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "ethan_park__person",
+        "name": "Ethan Park",
+        "type": "Person",
+        "description": "Reviewer who requested changes regarding the StreamIterable reconnect loop retry behavior.",
+        "source_chunk_ids": [
+          "781600f0-bb13-4d14-930c-948435195e9b"
+        ],
+        "spans": "{\"781600f0-bb13-4d14-930c-948435195e9b\": [{\"start\": 586, \"end\": 596}]}"
+      }
+    },
+    {
+      "internal_id": 118,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "path": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+        "content_hash": "85a621ba87cdd504c8697648672226eabae61bce325cd6e423ca92d6c92930db"
+      }
+    },
+    {
+      "internal_id": 119,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "c2f3451b-959d-47a5-8574-b6ad0c7a98ad",
+        "index": 2,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 119,
+        "sentence_count": 5,
+        "char_count": 566
+      }
+    },
+    {
+      "internal_id": 120,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "4da434ba-ba73-4ddf-8578-a9058f051852",
+        "index": 1,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 501,
+        "sentence_count": 21,
+        "char_count": 2383
+      }
+    },
+    {
+      "internal_id": 121,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+        "index": 0,
+        "strategy": "sentence_token_cap",
+        "max_tokens": 512,
+        "overlap_sentences": 2,
+        "token_count": 492,
+        "sentence_count": 10,
+        "char_count": 2379
+      }
+    },
+    {
+      "internal_id": 122,
+      "labels": [
+        "__Entity__",
+        "Incident"
+      ],
+      "properties": {
+        "id": "support_incidents__incident",
+        "name": "support incidents",
+        "type": "Incident",
+        "description": "Incidents where tenants with highly variable arrival patterns caused oscillation in node counts and unfair consumption of burst tokens.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 719, \"end\": 736}]}"
+      }
+    },
+    {
+      "internal_id": 123,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "helm/charts/autoscaler/templates/__component",
+        "name": "helm/charts/autoscaler/templates/",
+        "type": "Component",
+        "description": "Adds configuration options for sliding window length, variance weight, and maximum soft burst per-tenant.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 1871, \"end\": 1904}]}"
+      }
+    },
+    {
+      "internal_id": 124,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "cmd/controller-manager/main.go__component",
+        "name": "cmd/controller-manager/main.go",
+        "type": "Component",
+        "description": "Wires the new variance autoscaler controller behind a feature flag.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 1757, \"end\": 1787}]}"
+      }
+    },
+    {
+      "internal_id": 125,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "pkg/telemetry/metrics_exporter.go__component",
+        "name": "pkg/telemetry/metrics_exporter.go",
+        "type": "Component",
+        "description": "Provides new Prometheus metrics and Grafana dashboard templates for per-tenant request variance and burst credit usage.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 1567, \"end\": 1600}]}"
+      }
+    },
+    {
+      "internal_id": 126,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "pkg/scheduler/fair_burst_allocator.go__component",
+        "name": "pkg/scheduler/fair_burst_allocator.go",
+        "type": "Component",
+        "description": "Integrates variance metric into the burst token allocation algorithm to enforce tenant-level fairness caps.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 1319, \"end\": 1356}]}"
+      }
+    },
+    {
+      "internal_id": 127,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "controller/autoscaler/variance_controller.go__component",
+        "name": "controller/autoscaler/variance_controller.go",
+        "type": "Component",
+        "description": "New controller component that computes per-tenant mean and variance over a sliding window.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 1055, \"end\": 1099}]}"
+      }
+    },
+    {
+      "internal_id": 128,
+      "labels": [
+        "__Entity__",
+        "Component"
+      ],
+      "properties": {
+        "id": "variance-aware_autoscaler__component",
+        "name": "variance-aware autoscaler",
+        "type": "Component",
+        "description": "A new controller that factors request-rate variance and burstiness into scale decisions and burst token allocation.",
+        "source_chunk_ids": [
+          "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab"
+        ],
+        "spans": "{\"e24c1a7e-3033-4923-bfc8-7898a8b9f2ab\": [{\"start\": 160, \"end\": 185}]}"
+      }
+    },
+    {
+      "internal_id": 129,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "ethan_liu__person",
+        "name": "Ethan Liu",
+        "type": "Person",
+        "description": "Ethan Liu is a reviewer who reviewed integration tests and performance numbers, approving the PR after CI turns green.",
+        "source_chunk_ids": [
+          "c2f3451b-959d-47a5-8574-b6ad0c7a98ad"
+        ],
+        "spans": "{\"c2f3451b-959d-47a5-8574-b6ad0c7a98ad\": [{\"start\": 472, \"end\": 481}]}"
+      }
+    },
+    {
+      "internal_id": 130,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "diego_morales__person",
+        "name": "Diego Morales",
+        "type": "Person",
+        "description": "Diego Morales is a reviewer who requested changes regarding a potential O(M*N) path in the allocator loop.",
+        "source_chunk_ids": [
+          "4da434ba-ba73-4ddf-8578-a9058f051852",
+          "c2f3451b-959d-47a5-8574-b6ad0c7a98ad"
+        ],
+        "spans": "{\"4da434ba-ba73-4ddf-8578-a9058f051852\": [{\"start\": 2240, \"end\": 2253}], \"c2f3451b-959d-47a5-8574-b6ad0c7a98ad\": [{\"start\": 192, \"end\": 205}]}"
+      }
+    },
+    {
+      "internal_id": 131,
+      "labels": [
+        "__Entity__",
+        "Person"
+      ],
+      "properties": {
+        "id": "aisha_rahman__person",
+        "name": "Aisha Rahman",
+        "type": "Person",
+        "description": "Aisha Rahman is a reviewer who left a comment asking for clarification on tuning beta for different fleet sizes.",
+        "source_chunk_ids": [
+          "4da434ba-ba73-4ddf-8578-a9058f051852"
+        ],
+        "spans": "{\"4da434ba-ba73-4ddf-8578-a9058f051852\": [{\"start\": 1964, \"end\": 1976}]}"
+      }
+    },
+    {
+      "internal_id": 132,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "eng-3620__record",
+        "name": "ENG-3620",
+        "type": "Record",
+        "description": "ENG-3620 is a Linear task related to fair allocator integration.",
+        "source_chunk_ids": [
+          "4da434ba-ba73-4ddf-8578-a9058f051852"
+        ],
+        "spans": "{\"4da434ba-ba73-4ddf-8578-a9058f051852\": [{\"start\": 1897, \"end\": 1905}]}"
+      }
+    },
+    {
+      "internal_id": 133,
+      "labels": [
+        "__Entity__",
+        "Record"
+      ],
+      "properties": {
+        "id": "eng-3492__record",
+        "name": "ENG-3492",
+        "type": "Record",
+        "description": "ENG-3492 is a Linear task related to the variance estimator.",
+        "source_chunk_ids": [
+          "4da434ba-ba73-4ddf-8578-a9058f051852"
+        ],
+        "spans": "{\"4da434ba-ba73-4ddf-8578-a9058f051852\": [{\"start\": 1866, \"end\": 1874}]}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "ec7a070d-0455-46a7-8d15-34dcd2ea9e10",
+      "source_internal_id": 0,
+      "target_internal_id": 1,
+      "label": "PART_OF",
+      "properties": {
+        "index": 5
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 0,
+      "target_internal_id": 2,
+      "label": "PART_OF",
+      "properties": {
+        "index": 4
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 0,
+      "target_internal_id": 3,
+      "label": "PART_OF",
+      "properties": {
+        "index": 3
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 0,
+      "target_internal_id": 4,
+      "label": "PART_OF",
+      "properties": {
+        "index": 2
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 0,
+      "target_internal_id": 5,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_9c8cb10d65324c03a8ededbd98c1b058",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 0,
+      "target_internal_id": 6,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "target": "ec7a070d-0455-46a7-8d15-34dcd2ea9e10",
+      "source_internal_id": 2,
+      "target_internal_id": 1,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 3,
+      "target_internal_id": 2,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 4,
+      "target_internal_id": 3,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 5,
+      "target_internal_id": 4,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 6,
+      "target_internal_id": 5,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "customer__customer",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 7,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer__customer",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 7,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer__customer",
+      "target": "redwood_api__service",
+      "source_internal_id": 7,
+      "target_internal_id": 32,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "CALLS",
+        "fact": "(Customer, CALLS, Redwood API): During synthetic journeys, the customer routes requests to the Redwood API.",
+        "description": "During synthetic journeys, the customer routes requests to the Redwood API.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Customer",
+        "tgt_name": "Redwood API",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1789, \"end\": 1856}]}"
+      }
+    },
+    {
+      "source": "customer__customer",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 7,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer__customer",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 7,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood_inference__organization",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 8,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "network_team__team",
+      "target": "ec7a070d-0455-46a7-8d15-34dcd2ea9e10",
+      "source_internal_id": 9,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "product/applied_ml__team",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 10,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "finance_ops__team",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 11,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "finance_ops__team",
+      "target": "csm__role",
+      "source_internal_id": 11,
+      "target_internal_id": 25,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Finance Ops, RELATED_TO, CSM): Finance Ops and CSM work together to review token consumption, forecast delta, and apply quota protections.",
+        "description": "Finance Ops and CSM work together to review token consumption, forecast delta, and apply quota protections.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "src_name": "Finance Ops",
+        "tgt_name": "CSM",
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 474, \"end\": 583}]}"
+      }
+    },
+    {
+      "source": "applied_ml__team",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 12,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "applied_ml__team",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 12,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sales__team",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 13,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sales__team",
+      "target": "redwood_inference__organization",
+      "source_internal_id": 13,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Sales, MEMBER_OF, Redwood Inference): Sales is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "description": "Sales is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Sales",
+        "tgt_name": "Redwood Inference",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 412, \"end\": 519}]}"
+      }
+    },
+    {
+      "source": "product__team",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 14,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "product__team",
+      "target": "redwood_inference__organization",
+      "source_internal_id": 14,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Product, MEMBER_OF, Redwood Inference): Product is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "description": "Product is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Product",
+        "tgt_name": "Redwood Inference",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 412, \"end\": 519}]}"
+      }
+    },
+    {
+      "source": "solutions_engineering__team",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 15,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "solutions_engineering__team",
+      "target": "redwood_inference__organization",
+      "source_internal_id": 15,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Solutions Engineering, MEMBER_OF, Redwood Inference): Solutions Engineering is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "description": "Solutions Engineering is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Solutions Engineering",
+        "tgt_name": "Redwood Inference",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 412, \"end\": 519}]}"
+      }
+    },
+    {
+      "source": "sre__team",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 16,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer_success__team",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 17,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer_success__team",
+      "target": "redwood_inference__organization",
+      "source_internal_id": 17,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Customer Success, MEMBER_OF, Redwood Inference): Customer Success is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "description": "Customer Success is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Customer Success",
+        "tgt_name": "Redwood Inference",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 412, \"end\": 519}]}"
+      }
+    },
+    {
+      "source": "customer_success__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 17,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer_success__team",
+      "target": "support__team",
+      "source_internal_id": 17,
+      "target_internal_id": 51,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Customer Success, RELATED_TO, Support): Customer Success and Support work together to intake, scope, and coordinate customer-managed audit log export requests.",
+        "description": "Customer Success and Support work together to intake, scope, and coordinate customer-managed audit log export requests.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "src_name": "Customer Success",
+        "tgt_name": "Support",
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 218, \"end\": 353}]}"
+      }
+    },
+    {
+      "source": "sre__role",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 18,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sre__role",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 18,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sre__role",
+      "target": "redwood_inference__organization",
+      "source_internal_id": 18,
+      "target_internal_id": 8,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(SRE, MEMBER_OF, Redwood Inference): SRE is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "description": "SRE is one of the teams coordinated by Redwood Inference during enterprise cutovers.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "SRE",
+        "tgt_name": "Redwood Inference",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 412, \"end\": 519}]}"
+      }
+    },
+    {
+      "source": "sre__role",
+      "target": "slo_breach__incident",
+      "source_internal_id": 18,
+      "target_internal_id": 33,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "AFFECTS",
+        "fact": "(SRE, AFFECTS, SLO breach): SRE is tasked with escalating on any SLO breach during the stability window monitoring.",
+        "description": "SRE is tasked with escalating on any SLO breach during the stability window monitoring.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "src_name": "SRE",
+        "tgt_name": "SLO breach",
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 387, \"end\": 472}]}"
+      }
+    },
+    {
+      "source": "ops_role__role",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 19,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "head_of_engineering__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 20,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "head_of_customer_success__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 21,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "product_manager__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 22,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "solutions_engineer__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 23,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sre_lead__role",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 24,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sre_lead__role",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 24,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sre_lead__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 24,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "csm__role",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 25,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "csm__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 25,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "csm__role",
+      "target": "finance_ops__team",
+      "source_internal_id": 25,
+      "target_internal_id": 11,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(CSM, RELATED_TO, Finance Ops): CSM and Finance Ops collaborate to review token consumption, forecast delta, and apply quota protections.",
+        "description": "CSM and Finance Ops collaborate to review token consumption, forecast delta, and apply quota protections.",
+        "source_chunk_ids": [
+          "a1f0c561-4982-42ea-a391-95fdb7f04ce5"
+        ],
+        "src_name": "CSM",
+        "tgt_name": "Finance Ops",
+        "spans": "{\"a1f0c561-4982-42ea-a391-95fdb7f04ce5\": [{\"start\": 474, \"end\": 583}]}"
+      }
+    },
+    {
+      "source": "pm__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 26,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "pm__role",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 26,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "se__role",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 27,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "se__role",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 27,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "se__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 27,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "se__role",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 27,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "se__role",
+      "target": "ops_role__role",
+      "source_internal_id": 27,
+      "target_internal_id": 19,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(SE, RELATED_TO, ops role): The SE executes safe rollbacks to previous routing config which requires the ops role.",
+        "description": "The SE executes safe rollbacks to previous routing config which requires the ops role.",
+        "source_chunk_ids": [
+          "7dd080c7-2c09-4955-9b95-5a0e4a5907eb"
+        ],
+        "src_name": "SE",
+        "tgt_name": "ops role",
+        "spans": "{\"7dd080c7-2c09-4955-9b95-5a0e4a5907eb\": [{\"start\": 418, \"end\": 625}]}"
+      }
+    },
+    {
+      "source": "engineering_director__role",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 28,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "oncall_sre__role",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 29,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "oncall_sre__role",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 29,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "oncall_sre__role",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 29,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "oncall_sre__role",
+      "target": "redwood_api__service",
+      "source_internal_id": 29,
+      "target_internal_id": 32,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "OWNS",
+        "fact": "(Oncall SRE, OWNS, Redwood API): The Oncall SRE is the owner of the live monitoring dashboard displaying tenant-specific metrics.",
+        "description": "The Oncall SRE is the owner of the live monitoring dashboard displaying tenant-specific metrics.",
+        "source_chunk_ids": [
+          "3e16750d-0fd3-4f4d-a422-a25d31451de6"
+        ],
+        "src_name": "Oncall SRE",
+        "tgt_name": "Redwood API",
+        "spans": "{\"3e16750d-0fd3-4f4d-a422-a25d31451de6\": [{\"start\": 444, \"end\": 497}]}"
+      }
+    },
+    {
+      "source": "solution_engineer__role",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 30,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "solution_engineer__role",
+      "target": "solutions_engineering__team",
+      "source_internal_id": 30,
+      "target_internal_id": 15,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Solution Engineer, MEMBER_OF, Solutions Engineering): The Solution Engineer role belongs to the Solutions Engineering team and is responsible for ingress and API contract verification.",
+        "description": "The Solution Engineer role belongs to the Solutions Engineering team and is responsible for ingress and API contract verification.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Solution Engineer",
+        "tgt_name": "Solutions Engineering",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1391, \"end\": 1475}]}"
+      }
+    },
+    {
+      "source": "customer_success_manager__role",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 31,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer_success_manager__role",
+      "target": "customer_success__team",
+      "source_internal_id": 31,
+      "target_internal_id": 17,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "MEMBER_OF",
+        "fact": "(Customer Success Manager, MEMBER_OF, Customer Success): The Primary CSM acts as the primary contact for customer success during go-lives.",
+        "description": "The Primary CSM acts as the primary contact for customer success during go-lives.",
+        "source_chunk_ids": [
+          "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd"
+        ],
+        "src_name": "Customer Success Manager",
+        "tgt_name": "Customer Success",
+        "spans": "{\"0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd\": [{\"start\": 1269, \"end\": 1327}]}"
+      }
+    },
+    {
+      "source": "redwood_api__service",
+      "target": "3e16750d-0fd3-4f4d-a422-a25d31451de6",
+      "source_internal_id": 32,
+      "target_internal_id": 5,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood_api__service",
+      "target": "0b8a7df7-fd6c-40c9-a0b1-f9f19aba0cfd",
+      "source_internal_id": 32,
+      "target_internal_id": 6,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "slo_breach__incident",
+      "target": "a1f0c561-4982-42ea-a391-95fdb7f04ce5",
+      "source_internal_id": 33,
+      "target_internal_id": 2,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "major_incident__incident",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 34,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "major_incident__incident",
+      "target": "head_of_engineering__role",
+      "source_internal_id": 34,
+      "target_internal_id": 20,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(major incident, RELATED_TO, Head of Engineering): A major incident requires engagement from the Head of Engineering at L4.",
+        "description": "A major incident requires engagement from the Head of Engineering at L4.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "src_name": "major incident",
+        "tgt_name": "Head of Engineering",
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 371, \"end\": 484}]}"
+      }
+    },
+    {
+      "source": "sla_breach__incident",
+      "target": "6a5ba824-b5c9-4add-89a8-7a31c6554ab1",
+      "source_internal_id": 35,
+      "target_internal_id": 4,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sla_breach__incident",
+      "target": "head_of_customer_success__role",
+      "source_internal_id": 35,
+      "target_internal_id": 21,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(SLA breach, RELATED_TO, Head of Customer Success): An SLA breach triggers action from the Head of Customer Success at L4.",
+        "description": "An SLA breach triggers action from the Head of Customer Success at L4.",
+        "source_chunk_ids": [
+          "6a5ba824-b5c9-4add-89a8-7a31c6554ab1"
+        ],
+        "src_name": "SLA breach",
+        "tgt_name": "Head of Customer Success",
+        "spans": "{\"6a5ba824-b5c9-4add-89a8-7a31c6554ab1\": [{\"start\": 371, \"end\": 484}]}"
+      }
+    },
+    {
+      "source": "ingress-<tenant>__component",
+      "target": "7dd080c7-2c09-4955-9b95-5a0e4a5907eb",
+      "source_internal_id": 36,
+      "target_internal_id": 3,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_patel__person",
+      "target": "ec7a070d-0455-46a7-8d15-34dcd2ea9e10",
+      "source_internal_id": 37,
+      "target_internal_id": 1,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 39,
+      "target_internal_id": 40,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:confluence:dsid_dd0fe40a2c71489793d566e46e95bb93",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 39,
+      "target_internal_id": 41,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 41,
+      "target_internal_id": 40,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "siem_pipeline__pipeline",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 42,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "s3__platform",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 43,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "gcs__platform",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 44,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "azure__platform",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 45,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "azure__platform",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 45,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng_platform__team",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 46,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "private_deployments_engineering__team",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 47,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "private_deployments_engineering__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 47,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng_infra__team",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 48,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng_infra__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 48,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "platform_ops__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 49,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng_platform_oncall__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 50,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng_platform_oncall__team",
+      "target": "platform_ops__team",
+      "source_internal_id": 50,
+      "target_internal_id": 49,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Eng Platform oncall, RELATED_TO, platform ops): Hosted deployment requests are routed to the Eng Platform oncall and platform ops teams.",
+        "description": "Hosted deployment requests are routed to the Eng Platform oncall and platform ops teams.",
+        "source_chunk_ids": [
+          "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31"
+        ],
+        "src_name": "Eng Platform oncall",
+        "tgt_name": "platform ops",
+        "spans": "{\"2a0c7dee-d68b-47f9-9eaa-483f2cec8a31\": [{\"start\": 1251, \"end\": 1311}]}"
+      }
+    },
+    {
+      "source": "support__team",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 51,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood__product",
+      "target": "3123f141-5503-4710-be16-32d4f120374d",
+      "source_internal_id": 52,
+      "target_internal_id": 40,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood__product",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 52,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood__product",
+      "target": "s3__platform",
+      "source_internal_id": 52,
+      "target_internal_id": 43,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Redwood, RELATED_TO, S3): Redwood platform audit logs can be exported to an S3 destination.",
+        "description": "Redwood platform audit logs can be exported to an S3 destination.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "src_name": "Redwood",
+        "tgt_name": "S3",
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 361, \"end\": 481}]}"
+      }
+    },
+    {
+      "source": "redwood__product",
+      "target": "gcs__platform",
+      "source_internal_id": 52,
+      "target_internal_id": 44,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Redwood, RELATED_TO, GCS): Redwood platform audit logs can be exported to a GCS destination.",
+        "description": "Redwood platform audit logs can be exported to a GCS destination.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "src_name": "Redwood",
+        "tgt_name": "GCS",
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 361, \"end\": 481}]}"
+      }
+    },
+    {
+      "source": "redwood__product",
+      "target": "azure__platform",
+      "source_internal_id": 52,
+      "target_internal_id": 45,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Redwood, RELATED_TO, Azure): Redwood platform audit logs can be exported to an Azure destination.",
+        "description": "Redwood platform audit logs can be exported to an Azure destination.",
+        "source_chunk_ids": [
+          "3123f141-5503-4710-be16-32d4f120374d"
+        ],
+        "src_name": "Redwood",
+        "tgt_name": "Azure",
+        "spans": "{\"3123f141-5503-4710-be16-32d4f120374d\": [{\"start\": 361, \"end\": 481}]}"
+      }
+    },
+    {
+      "source": "azure_blob__service",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 53,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "gcs__service",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 54,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "s3__service",
+      "target": "2a0c7dee-d68b-47f9-9eaa-483f2cec8a31",
+      "source_internal_id": 55,
+      "target_internal_id": 41,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 56,
+      "target_internal_id": 57,
+      "label": "PART_OF",
+      "properties": {
+        "index": 18
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 56,
+      "target_internal_id": 58,
+      "label": "PART_OF",
+      "properties": {
+        "index": 17
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 56,
+      "target_internal_id": 59,
+      "label": "PART_OF",
+      "properties": {
+        "index": 16
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 56,
+      "target_internal_id": 60,
+      "label": "PART_OF",
+      "properties": {
+        "index": 15
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 56,
+      "target_internal_id": 61,
+      "label": "PART_OF",
+      "properties": {
+        "index": 14
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 56,
+      "target_internal_id": 62,
+      "label": "PART_OF",
+      "properties": {
+        "index": 13
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 56,
+      "target_internal_id": 63,
+      "label": "PART_OF",
+      "properties": {
+        "index": 12
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 56,
+      "target_internal_id": 64,
+      "label": "PART_OF",
+      "properties": {
+        "index": 11
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 56,
+      "target_internal_id": 65,
+      "label": "PART_OF",
+      "properties": {
+        "index": 10
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 56,
+      "target_internal_id": 66,
+      "label": "PART_OF",
+      "properties": {
+        "index": 9
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 56,
+      "target_internal_id": 67,
+      "label": "PART_OF",
+      "properties": {
+        "index": 8
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 56,
+      "target_internal_id": 68,
+      "label": "PART_OF",
+      "properties": {
+        "index": 7
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 56,
+      "target_internal_id": 69,
+      "label": "PART_OF",
+      "properties": {
+        "index": 6
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 56,
+      "target_internal_id": 70,
+      "label": "PART_OF",
+      "properties": {
+        "index": 5
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 56,
+      "target_internal_id": 71,
+      "label": "PART_OF",
+      "properties": {
+        "index": 4
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 56,
+      "target_internal_id": 72,
+      "label": "PART_OF",
+      "properties": {
+        "index": 3
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 56,
+      "target_internal_id": 73,
+      "label": "PART_OF",
+      "properties": {
+        "index": 2
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 56,
+      "target_internal_id": 74,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:fireflies:dsid_9ed01291d81947f49500df5fb28ab724",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 56,
+      "target_internal_id": 75,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 58,
+      "target_internal_id": 57,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 59,
+      "target_internal_id": 58,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 60,
+      "target_internal_id": 59,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "04580b76-1901-4a36-b760-4385abd0b431",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 61,
+      "target_internal_id": 60,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 62,
+      "target_internal_id": 61,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 63,
+      "target_internal_id": 62,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 64,
+      "target_internal_id": 63,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 65,
+      "target_internal_id": 64,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 66,
+      "target_internal_id": 65,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 67,
+      "target_internal_id": 66,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "95352475-1117-4194-957c-862852149e6a",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 68,
+      "target_internal_id": 67,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 69,
+      "target_internal_id": 68,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 70,
+      "target_internal_id": 69,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 71,
+      "target_internal_id": 70,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 72,
+      "target_internal_id": 71,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 73,
+      "target_internal_id": 72,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 74,
+      "target_internal_id": 73,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 75,
+      "target_internal_id": 74,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "redwood__organization",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 76,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 77,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 77,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 78,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 79,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 79,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 80,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 81,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 81,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 81,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 81,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 81,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 81,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 81,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 81,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 81,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 81,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 81,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 81,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 81,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 81,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 81,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 81,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "jake_miller__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 81,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 82,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 82,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 82,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 82,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 82,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 82,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 82,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 82,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 82,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 82,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 82,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 82,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 82,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 82,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 82,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "marisol_chen__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 82,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 83,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 83,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 83,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 83,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 83,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 83,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 83,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 83,
+      "target_internal_id": 65,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 83,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 83,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 83,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 83,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 83,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 83,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 83,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 83,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "evan_wu__person",
+      "target": "ceph__platform",
+      "source_internal_id": 83,
+      "target_internal_id": 94,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Evan Wu, RELATED_TO, Ceph): Evan Wu mentions having Ceph in one cluster and local PV in another.",
+        "description": "Evan Wu mentions having Ceph in one cluster and local PV in another.",
+        "source_chunk_ids": [
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8"
+        ],
+        "src_name": "Evan Wu",
+        "tgt_name": "Ceph",
+        "spans": "{\"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 444, \"end\": 501}]}"
+      }
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 84,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 84,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 84,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 84,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 84,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 84,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 84,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 84,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 84,
+      "target_internal_id": 65,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 84,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 84,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 84,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 84,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 84,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 84,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 84,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 84,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 84,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_raman__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 84,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 85,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 85,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 85,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 85,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 85,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 85,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 85,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 85,
+      "target_internal_id": 65,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 85,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 85,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 85,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 85,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 85,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 85,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 85,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 85,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 85,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "sean_gallagher__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 85,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 86,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 86,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 86,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 86,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 86,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 86,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 86,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 86,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 86,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 86,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 86,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 86,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 86,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "irene_choi__person",
+      "target": "ceph__platform",
+      "source_internal_id": 86,
+      "target_internal_id": 94,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Irene Choi, RELATED_TO, Ceph): Irene Choi discusses using CSI snapshots for the Ceph cluster as part of the backup strategy.",
+        "description": "Irene Choi discusses using CSI snapshots for the Ceph cluster as part of the backup strategy.",
+        "source_chunk_ids": [
+          "7ad29fe3-ed32-40b5-aab0-587d3aff26d8"
+        ],
+        "src_name": "Irene Choi",
+        "tgt_name": "Ceph",
+        "spans": "{\"7ad29fe3-ed32-40b5-aab0-587d3aff26d8\": [{\"start\": 574, \"end\": 692}]}"
+      }
+    },
+    {
+      "source": "bruno_silva__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 87,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno_silva__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 87,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno_silva__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 87,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno_silva__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 87,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "bruno_silva__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 87,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 88,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 88,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 88,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 88,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 88,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 88,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 88,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 88,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 88,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 88,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 88,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 88,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 88,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 88,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 88,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 88,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "redwood-private-installer__product",
+      "source_internal_id": 88,
+      "target_internal_id": 90,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "OWNS",
+        "fact": "(Fatima Noor, OWNS, redwood-private-installer): Fatima Noor describes the redwood-private-installer CLI and its upgrade planning process.",
+        "description": "Fatima Noor describes the redwood-private-installer CLI and its upgrade planning process.",
+        "source_chunk_ids": [
+          "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414"
+        ],
+        "src_name": "Fatima Noor",
+        "tgt_name": "redwood-private-installer",
+        "spans": "{\"ed0a3657-f1b2-44f7-b6ec-dbbfe190e414\": [{\"start\": 1334, \"end\": 1419}]}"
+      }
+    },
+    {
+      "source": "fatima_noor__person",
+      "target": "helm__product",
+      "source_internal_id": 88,
+      "target_internal_id": 91,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(Fatima Noor, RELATED_TO, Helm): Fatima Noor explains that Helm is wrapped with an orchestrator to ensure consistency and auditability during chart applies.",
+        "description": "Fatima Noor explains that Helm is wrapped with an orchestrator to ensure consistency and auditability during chart applies.",
+        "source_chunk_ids": [
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+          "cc859d45-e98b-4ac6-a824-de8667942b15"
+        ],
+        "src_name": "Fatima Noor",
+        "tgt_name": "Helm",
+        "spans": "{\"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 23, \"end\": 139}], \"cc859d45-e98b-4ac6-a824-de8667942b15\": [{\"start\": 890, \"end\": 981}]}"
+      }
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "1ca318c7-016a-494b-afb9-0c367b612e8f",
+      "source_internal_id": 89,
+      "target_internal_id": 57,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "42c94eec-d5c8-49b8-bee1-0ef0d0db7416",
+      "source_internal_id": 89,
+      "target_internal_id": 58,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "73b8ecc1-fe26-4a99-90a5-06f5be0e578e",
+      "source_internal_id": 89,
+      "target_internal_id": 59,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 89,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "04580b76-1901-4a36-b760-4385abd0b431",
+      "source_internal_id": 89,
+      "target_internal_id": 61,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 89,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 89,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "47f8c19a-6962-4ca7-be6f-5fa986fa4917",
+      "source_internal_id": 89,
+      "target_internal_id": 64,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "ae3de436-e7dd-4338-b2e0-f4e61a767c6f",
+      "source_internal_id": 89,
+      "target_internal_id": 66,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "62ae9ef5-8e33-4547-a4ea-83efa3591f19",
+      "source_internal_id": 89,
+      "target_internal_id": 67,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "95352475-1117-4194-957c-862852149e6a",
+      "source_internal_id": 89,
+      "target_internal_id": 68,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 89,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 89,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 89,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "0ff21d8b-3758-4727-9936-9664f4190946",
+      "source_internal_id": 89,
+      "target_internal_id": 72,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 89,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 89,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "markus_klein__person",
+      "target": "9cc4654d-c69d-485c-a0cd-c30a57fa8bdb",
+      "source_internal_id": 89,
+      "target_internal_id": 75,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "redwood-private-installer__product",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 90,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "helm__product",
+      "target": "cc859d45-e98b-4ac6-a824-de8667942b15",
+      "source_internal_id": 91,
+      "target_internal_id": 70,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "helm__product",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 91,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "helm__product",
+      "target": "ed0a3657-f1b2-44f7-b6ec-dbbfe190e414",
+      "source_internal_id": 91,
+      "target_internal_id": 74,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "security_team__team",
+      "target": "ab2d02e4-85b2-4932-846c-d2a0190dbaee",
+      "source_internal_id": 92,
+      "target_internal_id": 73,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "security_team__team",
+      "target": "evan_wu__person",
+      "source_internal_id": 92,
+      "target_internal_id": 83,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(security team, RELATED_TO, Evan Wu): The security team enforces policies on Evan Wu's environment prohibiting unverified downloads during upgrades.",
+        "description": "The security team enforces policies on Evan Wu's environment prohibiting unverified downloads during upgrades.",
+        "source_chunk_ids": [
+          "ab2d02e4-85b2-4932-846c-d2a0190dbaee"
+        ],
+        "src_name": "security team",
+        "tgt_name": "Evan Wu",
+        "spans": "{\"ab2d02e4-85b2-4932-846c-d2a0190dbaee\": [{\"start\": 480, \"end\": 569}]}"
+      }
+    },
+    {
+      "source": "kubernetes__platform",
+      "target": "357f24b6-aa8c-45ce-b2cd-d5a56c2504db",
+      "source_internal_id": 93,
+      "target_internal_id": 60,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ceph__platform",
+      "target": "7ad29fe3-ed32-40b5-aab0-587d3aff26d8",
+      "source_internal_id": 94,
+      "target_internal_id": 71,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "vpc_customers__customer",
+      "target": "49f3695f-3787-4051-9298-3740e69b0f60",
+      "source_internal_id": 95,
+      "target_internal_id": 69,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "control-plane_upgrade__process",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 96,
+      "target_internal_id": 65,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "rollback__process",
+      "target": "fa7a6211-f5ed-41f5-80e5-1607b16fe65b",
+      "source_internal_id": 97,
+      "target_internal_id": 65,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "db_components__component",
+      "target": "4befb7d9-e386-4849-9f72-d8147f4ac3cf",
+      "source_internal_id": 98,
+      "target_internal_id": 63,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "pv_snapshot_capability__feature",
+      "target": "af664af4-bed8-4653-8b30-84ebe6c82b66",
+      "source_internal_id": 99,
+      "target_internal_id": 62,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "erb:github:dsid_707ad933d7fd447197439ed606abfb26",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 100,
+      "target_internal_id": 101,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:github:dsid_707ad933d7fd447197439ed606abfb26",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 100,
+      "target_internal_id": 102,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 102,
+      "target_internal_id": 101,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "go__platform",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 103,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "typescript__platform",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 104,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "python__platform",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 105,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "internal/sdk-common__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 106,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "streamiterator__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 107,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "streamiterator__component",
+      "target": "go__platform",
+      "source_internal_id": 107,
+      "target_internal_id": 103,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(StreamIterator, RELATED_TO, Go): StreamIterator serves as the stream consumer API for the Go SDK.",
+        "description": "StreamIterator serves as the stream consumer API for the Go SDK.",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "src_name": "StreamIterator",
+        "tgt_name": "Go",
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 622, \"end\": 745}]}"
+      }
+    },
+    {
+      "source": "createstreamiterable__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 108,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "createstreamiterable__component",
+      "target": "typescript__platform",
+      "source_internal_id": 108,
+      "target_internal_id": 104,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(createStreamIterable, RELATED_TO, TypeScript): createStreamIterable serves as the stream consumer API for the TypeScript SDK.",
+        "description": "createStreamIterable serves as the stream consumer API for the TypeScript SDK.",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "src_name": "createStreamIterable",
+        "tgt_name": "TypeScript",
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 622, \"end\": 745}]}"
+      }
+    },
+    {
+      "source": "streamiterable__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 109,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "streamiterable__component",
+      "target": "python__platform",
+      "source_internal_id": 109,
+      "target_internal_id": 105,
+      "label": "RELATES",
+      "properties": {
+        "rel_type": "RELATED_TO",
+        "fact": "(StreamIterable, RELATED_TO, Python): StreamIterable serves as the stream consumer API for the Python SDK.",
+        "description": "StreamIterable serves as the stream consumer API for the Python SDK.",
+        "source_chunk_ids": [
+          "2614f57c-0ebf-49f6-a177-02e118836847"
+        ],
+        "src_name": "StreamIterable",
+        "tgt_name": "Python",
+        "spans": "{\"2614f57c-0ebf-49f6-a177-02e118836847\": [{\"start\": 622, \"end\": 745}]}"
+      }
+    },
+    {
+      "source": "streamerror__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 110,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "typederror__component",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 111,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "dedicated_region_us-west-2__system",
+      "target": "2614f57c-0ebf-49f6-a177-02e118836847",
+      "source_internal_id": 112,
+      "target_internal_id": 102,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "customer-facing_incident__incident",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 113,
+      "target_internal_id": 101,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "priya_varma__person",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 114,
+      "target_internal_id": 101,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "lina_gomez__person",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 115,
+      "target_internal_id": 101,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "anya_patel__person",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 116,
+      "target_internal_id": 101,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ethan_park__person",
+      "target": "781600f0-bb13-4d14-930c-948435195e9b",
+      "source_internal_id": 117,
+      "target_internal_id": 101,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+      "target": "c2f3451b-959d-47a5-8574-b6ad0c7a98ad",
+      "source_internal_id": 118,
+      "target_internal_id": 119,
+      "label": "PART_OF",
+      "properties": {
+        "index": 2
+      }
+    },
+    {
+      "source": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 118,
+      "target_internal_id": 120,
+      "label": "PART_OF",
+      "properties": {
+        "index": 1
+      }
+    },
+    {
+      "source": "erb:github:dsid_302783937bc849ecb7ef7323233d1efe",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 118,
+      "target_internal_id": 121,
+      "label": "PART_OF",
+      "properties": {
+        "index": 0
+      }
+    },
+    {
+      "source": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "target": "c2f3451b-959d-47a5-8574-b6ad0c7a98ad",
+      "source_internal_id": 120,
+      "target_internal_id": 119,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 121,
+      "target_internal_id": 120,
+      "label": "NEXT_CHUNK",
+      "properties": {}
+    },
+    {
+      "source": "support_incidents__incident",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 122,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "helm/charts/autoscaler/templates/__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 123,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "cmd/controller-manager/main.go__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 124,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "pkg/telemetry/metrics_exporter.go__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 125,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "pkg/scheduler/fair_burst_allocator.go__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 126,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "controller/autoscaler/variance_controller.go__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 127,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "variance-aware_autoscaler__component",
+      "target": "e24c1a7e-3033-4923-bfc8-7898a8b9f2ab",
+      "source_internal_id": 128,
+      "target_internal_id": 121,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "ethan_liu__person",
+      "target": "c2f3451b-959d-47a5-8574-b6ad0c7a98ad",
+      "source_internal_id": 129,
+      "target_internal_id": 119,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "diego_morales__person",
+      "target": "c2f3451b-959d-47a5-8574-b6ad0c7a98ad",
+      "source_internal_id": 130,
+      "target_internal_id": 119,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "diego_morales__person",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 130,
+      "target_internal_id": 120,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "aisha_rahman__person",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 131,
+      "target_internal_id": 120,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng-3620__record",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 132,
+      "target_internal_id": 120,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    },
+    {
+      "source": "eng-3492__record",
+      "target": "4da434ba-ba73-4ddf-8578-a9058f051852",
+      "source_internal_id": 133,
+      "target_internal_id": 120,
+      "label": "MENTIONED_IN",
+      "properties": {}
+    }
+  ]
+}

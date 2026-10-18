@@ -1,0 +1,327 @@
+{
+  "graph": "CompanyBrainPhaseG2",
+  "exported_at": "2026-10-18T09:37:27.667002+00:00",
+  "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
+  "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
+  "counts": {
+    "nodes": 9,
+    "edges": 13
+  },
+  "redacted": {
+    "text": 2
+  },
+  "nodes_by_label": {
+    "Chunk": 2,
+    "Document": 1,
+    "RelationshipEvidence": 4,
+    "__Entity__": 2
+  },
+  "relates_by_rel_type": {},
+  "nodes": [
+    {
+      "internal_id": 33,
+      "labels": [
+        "RelationshipEvidence"
+      ],
+      "properties": {
+        "evidence_id": "rev_52cf3c2fe37418a21d97",
+        "document_id": "g2_doc_1",
+        "chunk_id": "g2_chunk_1",
+        "source_quote": "Checkout Service does not depend on Payments API.",
+        "quote_start": 148,
+        "quote_end": 197,
+        "subject_entity_id": "g2_indexer__service",
+        "subject_name": "Checkout Service",
+        "subject_type": "",
+        "predicate": "DEPENDS_ON",
+        "object_entity_id": "g2_origin_mapper__service",
+        "object_name": "Payments API",
+        "object_type": "",
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "negated",
+        "direction_status": "unclear",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "contradicted",
+        "raw_predicate": "DEPENDS_ON",
+        "raw_subject": "Checkout Service",
+        "raw_object": "Payments API",
+        "extraction_model": "",
+        "validator_version": "g2.1",
+        "created_at": "2026-10-18T09:08:08.342867+00:00",
+        "review_status": "none",
+        "review_note": "",
+        "strong_impact_eligible": false,
+        "reasons": "[\"the sentence negates this relationship; it must never be read as a positive dependency\"]"
+      }
+    },
+    {
+      "internal_id": 34,
+      "labels": [
+        "RelationshipEvidence"
+      ],
+      "properties": {
+        "evidence_id": "rev_4ff140ea0495d7440a92",
+        "document_id": "g2_doc_1",
+        "chunk_id": "g2_chunk_2",
+        "source_quote": "The Indexer depends on Origin Mapper to resolve artifact origins.",
+        "quote_start": 23,
+        "quote_end": 88,
+        "subject_entity_id": "g2_indexer__service",
+        "subject_name": "Indexer",
+        "subject_type": "Service",
+        "predicate": "DEPENDS_ON",
+        "object_entity_id": "g2_origin_mapper__service",
+        "object_name": "Origin Mapper",
+        "object_type": "Service",
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "supported",
+        "direction_status": "as_stated",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "source_backed",
+        "raw_predicate": "DEPENDS_ON",
+        "raw_subject": "Indexer",
+        "raw_object": "Origin Mapper",
+        "extraction_model": "fixture",
+        "validator_version": "g2.1",
+        "created_at": "2026-10-18T09:08:08.264252+00:00",
+        "review_status": "none",
+        "review_note": "",
+        "strong_impact_eligible": true,
+        "reasons": "[\"the sentence states 'Indexer' depends on 'Origin Mapper'. Machine-validated against one sentence; this is NOT a human review.\"]"
+      }
+    },
+    {
+      "internal_id": 35,
+      "labels": [
+        "RelationshipEvidence"
+      ],
+      "properties": {
+        "evidence_id": "rev_deb068013affd71ef05b",
+        "document_id": "g2_doc_1",
+        "chunk_id": "g2_chunk_1",
+        "source_quote": "The Indexer calls Origin Mapper during release.",
+        "quote_start": 39,
+        "quote_end": 86,
+        "subject_entity_id": "g2_indexer__service",
+        "subject_name": "Indexer",
+        "subject_type": "",
+        "predicate": "CALLS",
+        "object_entity_id": "g2_does_not_exist",
+        "object_name": "Origin Mapper",
+        "object_type": "",
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "supported",
+        "direction_status": "as_stated",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "source_backed",
+        "raw_predicate": "CALLS",
+        "raw_subject": "Indexer",
+        "raw_object": "Origin Mapper",
+        "extraction_model": "",
+        "validator_version": "g2.1",
+        "created_at": "2026-10-18T09:08:08.241232+00:00",
+        "review_status": "none",
+        "review_note": "",
+        "strong_impact_eligible": false,
+        "reasons": "[\"the sentence states 'Indexer' calls 'Origin Mapper'. Machine-validated against one sentence; this is NOT a human review.\"]"
+      }
+    },
+    {
+      "internal_id": 36,
+      "labels": [
+        "RelationshipEvidence"
+      ],
+      "properties": {
+        "evidence_id": "rev_95c12d4c27f04c84a361",
+        "document_id": "g2_doc_1",
+        "chunk_id": "g2_chunk_1",
+        "source_quote": "The Indexer depends on Origin Mapper for origin persistence.",
+        "quote_start": 87,
+        "quote_end": 147,
+        "subject_entity_id": "g2_indexer__service",
+        "subject_name": "Indexer",
+        "subject_type": "Service",
+        "predicate": "DEPENDS_ON",
+        "object_entity_id": "g2_origin_mapper__service",
+        "object_name": "Origin Mapper",
+        "object_type": "Service",
+        "quote_status": "valid",
+        "endpoint_binding_status": "both_in_sentence",
+        "predicate_support_status": "supported",
+        "direction_status": "as_stated",
+        "entity_identity_status": "unambiguous",
+        "verification_status": "source_backed",
+        "raw_predicate": "DEPENDS_ON",
+        "raw_subject": "Indexer",
+        "raw_object": "Origin Mapper",
+        "extraction_model": "fixture",
+        "validator_version": "g2.1",
+        "created_at": "2026-10-18T09:08:08.352875+00:00",
+        "review_status": "none",
+        "review_note": "",
+        "strong_impact_eligible": true,
+        "reasons": "[\"the sentence states 'Indexer' depends on 'Origin Mapper'. Machine-validated against one sentence; this is NOT a human review.\"]"
+      }
+    },
+    {
+      "internal_id": 37,
+      "labels": [
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "g2_origin_mapper__service",
+        "name": "Origin Mapper",
+        "type": "Service"
+      }
+    },
+    {
+      "internal_id": 38,
+      "labels": [
+        "__Entity__"
+      ],
+      "properties": {
+        "id": "g2_indexer__service",
+        "name": "Indexer",
+        "type": "Service"
+      }
+    },
+    {
+      "internal_id": 39,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "g2_chunk_2",
+        "index": 1
+      }
+    },
+    {
+      "internal_id": 40,
+      "labels": [
+        "Chunk"
+      ],
+      "properties": {
+        "id": "g2_chunk_1",
+        "index": 0
+      }
+    },
+    {
+      "internal_id": 41,
+      "labels": [
+        "Document"
+      ],
+      "properties": {
+        "id": "g2_doc_1"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": null,
+      "target": "g2_origin_mapper__service",
+      "source_internal_id": 33,
+      "target_internal_id": 37,
+      "label": "OBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_chunk_1",
+      "source_internal_id": 33,
+      "target_internal_id": 40,
+      "label": "EVIDENCED_IN",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_origin_mapper__service",
+      "source_internal_id": 34,
+      "target_internal_id": 37,
+      "label": "OBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_chunk_2",
+      "source_internal_id": 34,
+      "target_internal_id": 39,
+      "label": "EVIDENCED_IN",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_chunk_1",
+      "source_internal_id": 35,
+      "target_internal_id": 40,
+      "label": "EVIDENCED_IN",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_origin_mapper__service",
+      "source_internal_id": 36,
+      "target_internal_id": 37,
+      "label": "OBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": null,
+      "target": "g2_chunk_1",
+      "source_internal_id": 36,
+      "target_internal_id": 40,
+      "label": "EVIDENCED_IN",
+      "properties": {}
+    },
+    {
+      "source": "g2_indexer__service",
+      "target": null,
+      "source_internal_id": 38,
+      "target_internal_id": 33,
+      "label": "SUBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": "g2_indexer__service",
+      "target": null,
+      "source_internal_id": 38,
+      "target_internal_id": 34,
+      "label": "SUBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": "g2_indexer__service",
+      "target": null,
+      "source_internal_id": 38,
+      "target_internal_id": 35,
+      "label": "SUBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": "g2_indexer__service",
+      "target": null,
+      "source_internal_id": 38,
+      "target_internal_id": 36,
+      "label": "SUBJECT_OF",
+      "properties": {}
+    },
+    {
+      "source": "g2_doc_1",
+      "target": "g2_chunk_2",
+      "source_internal_id": 41,
+      "target_internal_id": 39,
+      "label": "PART_OF",
+      "properties": {}
+    },
+    {
+      "source": "g2_doc_1",
+      "target": "g2_chunk_1",
+      "source_internal_id": 41,
+      "target_internal_id": 40,
+      "label": "PART_OF",
+      "properties": {}
+    }
+  ]
+}
