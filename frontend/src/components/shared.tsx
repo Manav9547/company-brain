@@ -100,10 +100,14 @@ export function ErrorPanel({
   failure: ApiFailure;
   onRetry?: () => void;
 }) {
+  // The server's own code. Message text is prose and gets reworded;
+  // an earlier version sniffed it for "configuration" and silently
+  // stopped recognising the case.
   const serverConfig =
-    failure.kind === "http" &&
-    failure.status === 500 &&
-    /configuration/i.test(failure.message);
+    failure.code === "invalid_configuration" ||
+    (failure.kind === "http" &&
+      failure.status === 500 &&
+      /configuration/i.test(failure.message));
 
   return (
     <section className="panel error-panel" role="alert">

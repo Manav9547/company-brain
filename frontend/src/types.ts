@@ -68,6 +68,15 @@ export interface ApiFailure {
   kind: "http" | "network";
   status?: number;
   message: string;
+  /**
+   * The server's own error code (`detail.error`), when it sent one.
+   *
+   * Carried rather than re-derived: the UI needs to tell a server
+   * misconfiguration from a bad request, and sniffing the prose for
+   * the word "configuration" fails the moment the message is
+   * reworded -- which is exactly what happened.
+   */
+  code?: string;
 }
 
 /**
@@ -197,6 +206,38 @@ export interface EntitySearchResponse {
 }
 
 /**
+ * One `context_relationships` entry.
+ *
+ * NOT the same shape as an impact-path `Relationship`, and typing it
+ * as one was a real bug: context relationships carry no
+ * `predicate_verified`, no `evidence_id` and no `evidence_passage`.
+ * Reading those absent fields made every edge in the Knowledge
+ * Explorer render as "predicate not verified", which states something
+ * the API never said. Unknown and false are different.
+ */
+export interface ContextRelationship {
+  source: EntityRef;
+  target: EntityRef;
+  rel_type: string;
+  physical_type: string;
+  /** Generated. Never render as a quotation. */
+  fact: string;
+  /** The persisted quote, where the extractor stored one. */
+  source_quote: string | null;
+  quote_chunk_id: string | null;
+  evidence_level: string;
+  evidence_reasons: string[];
+  supports_impact_claim: boolean;
+  source_grounded: boolean;
+  target_grounded: boolean;
+  provenance?: {
+    document_ids?: string[];
+    document_titles?: string[];
+    source_types?: string[];
+  };
+}
+
+/**
  * `POST /investigations/impact` with `include_context`.
  *
  * Used by Knowledge Explorer for an entity's neighbourhood. Context
@@ -205,8 +246,22 @@ export interface EntitySearchResponse {
  */
 export interface NeighbourhoodResponse {
   resolved_entity: EntityRef | null;
-  context_relationships: Relationship[];
+  context_relationships: ContextRelationship[];
   impact_candidates: unknown[];
   ambiguities: EntityRef[];
   limitations: string[];
+}
+
+/**
+ * What the graph needs to draw an edge, from either source.
+ *
+ * `predicateVerified` is deliberately three-valued. Impact paths
+ * report it; context relationships do not, and `null` keeps "the API
+ * did not say" distinct from "the validator rejected it".
+ */
+export interface GraphLink {
+  source: EntityRef;
+  target: EntityRef;
+  relType: string;
+  predicateVerified: boolean | null;
 }

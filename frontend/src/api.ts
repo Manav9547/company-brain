@@ -41,9 +41,11 @@ export async function investigate(
 
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`;
+    let code: string | undefined;
     try {
       const body = await response.json();
       const detail = body?.detail;
+      code = typeof detail?.error === "string" ? detail.error : undefined;
       if (detail?.error === "graph_unavailable") {
         message = `The graph is unavailable: ${detail.message ?? ""}`.trim();
       } else if (typeof detail?.message === "string") {
@@ -54,7 +56,7 @@ export async function investigate(
     } catch {
       // Keep the status line; the body was not JSON.
     }
-    return { kind: "http", status: response.status, message };
+    return { kind: "http", status: response.status, message, code };
   }
 
   return (await response.json()) as InvestigationResponse;
@@ -98,20 +100,20 @@ export async function ask(
 
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`;
+    let code: string | undefined;
     try {
       const body = await response.json();
       const detail = body?.detail;
+      code = typeof detail?.error === "string" ? detail.error : undefined;
       if (detail?.error === "graph_unavailable") {
         message = `The graph is unavailable: ${detail.message ?? ""}`.trim();
-      } else if (detail?.error === "invalid_configuration") {
-        message = `Server configuration error: ${detail.message ?? ""}`.trim();
       } else if (typeof detail?.message === "string") {
         message = detail.message;
       }
     } catch {
       // Keep the status line; the body was not JSON.
     }
-    return { kind: "http", status: response.status, message };
+    return { kind: "http", status: response.status, message, code };
   }
 
   return (await response.json()) as AskResponse;
