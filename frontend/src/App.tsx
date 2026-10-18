@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ask, investigate, isFailure } from "./api";
 import type {
   AgentToolCall,
@@ -216,8 +216,37 @@ function Results({ data }: { data: InvestigationResponse }) {
   );
 }
 
+/** An entity name you can follow, turning a result into a next question. */
+function EntityLink({
+  name,
+  onAsk,
+}: {
+  name: string;
+  onAsk?: (question: string) => void;
+}) {
+  if (!onAsk) return <>{name}</>;
+  return (
+    <button
+      type="button"
+      className="entity-link"
+      title={`Ask about ${name}`}
+      onClick={() => onAsk(`What do we know about ${name}?`)}
+    >
+      {name}
+    </button>
+  );
+}
+
 /** One citation, rendered so a reader can judge it without leaving. */
-function Citation({ id, record }: { id: string; record?: EvidenceRecord }) {
+function Citation({
+  id,
+  record,
+  onAsk,
+}: {
+  id: string;
+  record?: EvidenceRecord;
+  onAsk?: (question: string) => void;
+}) {
   const detail = record ?? {};
   const quote = detail.passage ?? detail.source_sentence ?? null;
   const title =
@@ -237,8 +266,9 @@ function Citation({ id, record }: { id: string; record?: EvidenceRecord }) {
         // is shown as what it is -- extracted, not quoted.
         <p className="no-quote">
           <span className="chip chip-muted">extracted, not quoted</span>{" "}
-          {detail.source} →{" "}
-          <strong>{detail.relationship}</strong> → {detail.target}
+          <EntityLink name={detail.source ?? "?"} onAsk={onAsk} /> →{" "}
+          <strong>{detail.relationship}</strong> →{" "}
+          <EntityLink name={detail.target ?? "?"} onAsk={onAsk} />
         </p>
       ) : null}
       <p className="citation-meta">
@@ -256,7 +286,13 @@ function Citation({ id, record }: { id: string; record?: EvidenceRecord }) {
   );
 }
 
-function AskResult({ data }: { data: AskResponse }) {
+function AskResult({
+  data,
+  onAsk,
+}: {
+  data: AskResponse;
+  onAsk?: (question: string) => void;
+}) {
   const status = ASK_STATUS[data.status] ?? {
     label: data.status,
     detail: "",
@@ -291,7 +327,7 @@ function AskResult({ data }: { data: AskResponse }) {
           <h3>Sources it cited</h3>
           <ul className="citations">
             {data.evidence_ids.map((id) => (
-              <Citation key={id} id={id} record={data.evidence[id]} />
+              <Citation key={id} id={id} record={data.evidence[id]} onAsk={onAsk} />
             ))}
           </ul>
         </>
@@ -308,7 +344,7 @@ function AskResult({ data }: { data: AskResponse }) {
           </p>
           <ul className="citations">
             {unused.map((id) => (
-              <Citation key={id} id={id} record={data.evidence[id]} />
+              <Citation key={id} id={id} record={data.evidence[id]} onAsk={onAsk} />
             ))}
           </ul>
         </details>
@@ -334,53 +370,157 @@ function AskResult({ data }: { data: AskResponse }) {
 
 type Mode = "ask" | "radar";
 
+/**
+ * One question and what came back.
+ *
+ * Turns accumulate rather than replace. Asking a second question used
+ * to erase the first, which made it impossible to see that the system
+ * answers one question and refuses the next -- the comparison that
+ * shows the evidence rule is real.
+ */
+interface Turn {
+  id: number;
+  question: string;
+  mode: Mode;
+  /** Wall clock at submission; the id is not a usable timestamp. */
+  startedAt: number;
+  state: "loading" | "done" | "failed";
+  answer?: AskResponse;
+  data?: InvestigationResponse;
+  failure?: ApiFailure;
+  /** Wall-clock seconds, so the cost of checking citations is visible. */
+  elapsed?: number;
+}
+
+let nextTurnId = 1;
+
+/** How long a turn has been running, ticking once a second. */
+function Elapsed({ since }: { since: number }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <span className="elapsed">{((now - since) / 1000).toFixed(1)}s</span>;
+}
+
+function TurnView({
+  turn,
+  onAsk,
+}: {
+  turn: Turn;
+  onAsk: (question: string) => void;
+}) {
+  return (
+    <article className="turn">
+      <h2 className="turn-question">
+        <span className="turn-mode">{turn.mode === "ask" ? "Ask" : "Radar"}</span>
+        {turn.question}
+      </h2>
+
+      {turn.state === "loading" ? (
+        <p className="loading" role="status">
+          {turn.mode === "ask"
+            ? "Searching the documents, then checking every citation…"
+            : "Querying the graph…"}{" "}
+          <Elapsed since={turn.startedAt} />
+        </p>
+      ) : null}
+
+      {turn.state === "failed" && turn.failure ? (
+        <section className="panel error" role="alert">
+          <h3>The request failed</h3>
+          <p>{turn.failure.message}</p>
+          <p className="error-note">
+            This is a backend or connection failure, not an empty result.
+            Nothing can be concluded about dependencies from it.
+          </p>
+        </section>
+      ) : null}
+
+      {turn.answer ? <AskResult data={turn.answer} onAsk={onAsk} /> : null}
+      {turn.data ? <Results data={turn.data} /> : null}
+
+      {turn.elapsed !== undefined && turn.state === "done" ? (
+        <p className="turn-footer muted">answered in {turn.elapsed.toFixed(1)}s</p>
+      ) : null}
+    </article>
+  );
+}
+
 export default function App() {
   // Ask is the default: it is the thing the system is for, and the
   // radar is one specialised view of the same evidence.
   const [mode, setMode] = useState<Mode>("ask");
   const [question, setQuestion] = useState(ASK_EXAMPLES[0]);
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<InvestigationResponse | null>(null);
-  const [answer, setAnswer] = useState<AskResponse | null>(null);
-  const [failure, setFailure] = useState<ApiFailure | null>(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const abort = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   const examples = mode === "ask" ? ASK_EXAMPLES : EXAMPLES;
+  const loading = turns.some((t) => t.state === "loading");
 
   function switchMode(next: Mode) {
     if (next === mode) return;
     abort.current?.abort();
     setMode(next);
-    setData(null);
-    setAnswer(null);
-    setFailure(null);
-    setLoading(false);
     setQuestion(next === "ask" ? ASK_EXAMPLES[0] : EXAMPLES[0]);
+    inputRef.current?.focus();
   }
 
   async function run(q: string, forMode: Mode = mode) {
     abort.current?.abort();
     const controller = new AbortController();
     abort.current = controller;
-    setLoading(true);
-    setFailure(null);
-    setData(null);
-    setAnswer(null);
+
+    const id = Date.now() + nextTurnId++;
+    const started = performance.now();
+    setTurns((previous) => [
+      {
+        id,
+        question: q,
+        mode: forMode,
+        state: "loading",
+        startedAt: Date.now(),
+      },
+      ...previous,
+    ]);
 
     const result =
       forMode === "ask"
         ? await ask(q, controller.signal)
         : await investigate(q, controller.signal);
-    if (controller.signal.aborted) return;
-
-    if (isFailure(result)) {
-      setFailure(result);
-    } else if (forMode === "ask") {
-      setAnswer(result as AskResponse);
-    } else {
-      setData(result as InvestigationResponse);
+    if (controller.signal.aborted) {
+      // Drop the abandoned turn rather than leaving it spinning.
+      setTurns((previous) => previous.filter((t) => t.id !== id));
+      return;
     }
-    setLoading(false);
+
+    const elapsed = (performance.now() - started) / 1000;
+    setTurns((previous) =>
+      previous.map((t) =>
+        t.id !== id
+          ? t
+          : isFailure(result)
+            ? { ...t, state: "failed", failure: result, elapsed }
+            : forMode === "ask"
+              ? { ...t, state: "done", answer: result as AskResponse, elapsed }
+              : {
+                  ...t,
+                  state: "done",
+                  data: result as InvestigationResponse,
+                  elapsed,
+                },
+      ),
+    );
+  }
+
+  /** A follow-up from a clicked entity. Always an Ask. */
+  function followUp(next: string) {
+    setMode("ask");
+    setQuestion(next);
+    void run(next, "ask");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
@@ -425,6 +565,7 @@ export default function App() {
         <div className="ask-row">
           <input
             id="question"
+            ref={inputRef}
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             placeholder={
@@ -461,27 +602,35 @@ export default function App() {
         </div>
       </form>
 
-      {loading ? (
-        <p className="loading" role="status">
-          {mode === "ask"
-            ? "Searching the documents, then checking every citation…"
-            : "Querying the graph…"}
-        </p>
-      ) : null}
-
-      {failure ? (
-        <section className="panel error" role="alert">
-          <h2>The request failed</h2>
-          <p>{failure.message}</p>
-          <p className="error-note">
-            This is a backend or connection failure, not an empty result.
-            Nothing can be concluded about dependencies from it.
+      {turns.length === 0 ? (
+        <section className="intro">
+          <p>
+            Every answer here cites the sentence it came from. When the
+            documents do not contain an answer, this says so instead of
+            producing a plausible one.
+          </p>
+          <p className="muted">
+            Try the third example. It has no answer in the corpus, and
+            watching the refusal is the point.
           </p>
         </section>
       ) : null}
 
-      {answer ? <AskResult data={answer} /> : null}
-      {data ? <Results data={data} /> : null}
+      <div className="turns">
+        {turns.map((turn) => (
+          <TurnView key={turn.id} turn={turn} onAsk={followUp} />
+        ))}
+      </div>
+
+      {turns.length > 1 ? (
+        <button
+          type="button"
+          className="link clear"
+          onClick={() => setTurns([])}
+        >
+          Clear history
+        </button>
+      ) : null}
     </main>
   );
 }

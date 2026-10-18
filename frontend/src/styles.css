@@ -263,3 +263,63 @@ blockquote {
 .tool-calls { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
 .tool-calls li { margin-bottom: 0.3rem; }
 .tool-calls code { color: var(--accent); }
+
+/* -- Conversation turns -------------------------------------------- */
+
+.intro {
+  margin: 2rem 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  max-width: 46rem;
+}
+.intro p { margin: 0 0 0.5rem; line-height: 1.6; }
+.intro p:last-child { margin-bottom: 0; }
+
+.turns { display: grid; gap: 2rem; margin-top: 1.8rem; }
+
+/* Newest first, so the latest answer never needs scrolling to. */
+.turn { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.turn:first-child { border-top: none; padding-top: 0; }
+
+.turn-question {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.turn-mode {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-weight: 600;
+}
+.turn-footer { margin: 0.8rem 0 0; font-size: 0.8rem; }
+
+.elapsed {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.clear { margin-top: 2rem; display: inline-block; }
+
+/* An entity you can follow. Styled as text, not a button, so a result
+   does not turn into a wall of controls. */
+.entity-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  border-bottom: 1px dotted currentColor;
+}
+.entity-link:hover, .entity-link:focus-visible { border-bottom-style: solid; }
