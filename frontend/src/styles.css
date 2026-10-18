@@ -323,3 +323,34 @@ blockquote {
   border-bottom: 1px dotted currentColor;
 }
 .entity-link:hover, .entity-link:focus-visible { border-bottom-style: solid; }
+
+/* -- Live trace ---------------------------------------------------- */
+
+.live-trace {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.live-trace .step { display: flex; gap: 0.45rem; align-items: baseline; }
+.live-trace .step::before {
+  content: "✓";
+  color: var(--ok);
+  font-size: 0.8rem;
+}
+.live-trace .step.running::before {
+  content: "•";
+  color: var(--muted);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+.live-trace code { color: var(--accent); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-trace .step.running::before { animation: none; opacity: 0.7; }
+}

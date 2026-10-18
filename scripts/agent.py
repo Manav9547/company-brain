@@ -507,8 +507,24 @@ class GroundedAgent:
 
     # -- the loop ------------------------------------------------------
 
-    def ask(self, question: str) -> AgentAnswer:
+    def ask(self, question: str, on_event=None) -> AgentAnswer:
+        """Answer a question.
+
+        ``on_event`` receives dicts as the run progresses -- which tool
+        is about to run, what it returned -- so a caller can show the
+        work instead of a spinner. It is advisory: nothing about the
+        answer depends on anyone listening, and an exception from a
+        listener must not break the run.
+        """
         import litellm
+
+        def emit(**event):
+            if on_event is None:
+                return
+            try:
+                on_event(event)
+            except Exception:  # noqa: BLE001
+                pass  # A broken listener is not a broken answer.
 
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -518,7 +534,8 @@ class GroundedAgent:
         available: list[str] = []
         records: dict = {}
 
-        for _round in range(MAX_TOOL_ROUNDS):
+        for round_number in range(MAX_TOOL_ROUNDS):
+            emit(type="thinking", round=round_number + 1)
             response = litellm.completion(
                 model=self.model, api_key=self.api_key, messages=messages,
                 tools=TOOL_SCHEMA, tool_choice="auto", temperature=0,
@@ -537,8 +554,12 @@ class GroundedAgent:
                     arguments = json.loads(call.function.arguments or "{}")
                 except ValueError:
                     arguments = {}
+                emit(type="tool_start", name=name, arguments=arguments)
                 result = self._dispatch(name, arguments)
                 ids = _collect_evidence_ids(result)
+                emit(type="tool_end", name=name, arguments=arguments,
+                     summary=str(result.get("status")),
+                     evidence_count=len(ids))
                 for identifier, detail in _collect_evidence_records(
                         result).items():
                     records.setdefault(identifier, detail)

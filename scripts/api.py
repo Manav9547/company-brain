@@ -19,6 +19,7 @@ evidence level that justifies it. See docs/evidence-policy.md.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Literal
@@ -57,6 +58,8 @@ app = FastAPI(
         "investigate, not proof that a change will break something."
     ),
 )
+
+NEWLINE = chr(10)
 
 _retriever: GraphRetriever | None = None
 _service: InvestigationService | None = None
@@ -554,6 +557,69 @@ def ask(request: AskRequest) -> AskResponse:
     payload = result.to_dict()
     payload["limitations"] = STANDARD_LIMITATIONS
     return AskResponse(**payload)
+
+
+@app.post("/ask/stream")
+def ask_stream(request: AskRequest):
+    """The same answer as POST /ask, reported as it happens.
+
+    Newline-delimited JSON, one event per line::
+
+        {"type": "thinking", "round": 1}
+        {"type": "tool_start", "name": "who_owns", ...}
+        {"type": "tool_end", "name": "who_owns", "summary": "found", ...}
+        {"type": "answer", ...}          the full AskResponse payload
+        {"type": "error", "error": ..., "message": ...}
+
+    Checking citations takes seconds, and a spinner hides what those
+    seconds buy. Streaming the tool calls shows a reader that the
+    answer came from somewhere.
+
+    The agent is synchronous, so it runs on a worker thread and pushes
+    events through a queue. A client that disconnects simply stops
+    reading; the run finishes on its thread and is discarded.
+    """
+    import queue
+    import threading
+
+    from fastapi.responses import StreamingResponse
+
+    events: queue.Queue = queue.Queue()
+    done = object()
+
+    def run():
+        try:
+            result = agent().ask(
+                request.question, on_event=events.put)
+            payload = result.to_dict()
+            payload["limitations"] = STANDARD_LIMITATIONS
+            events.put({"type": "answer", **payload})
+        except ConfigError as exc:
+            events.put({"type": "error", "error": "invalid_configuration",
+                        "message": str(exc)})
+        except GraphUnavailable as exc:
+            events.put({"type": "error", "error": "graph_unavailable",
+                        "message": str(exc)})
+        except RetrievalError as exc:
+            events.put({"type": "error", "error": "invalid_request",
+                        "message": str(exc)})
+        except Exception as exc:  # noqa: BLE001
+            # Never strand a client on an open stream.
+            events.put({"type": "error", "error": "internal",
+                        "message": f"{type(exc).__name__}: {exc}"})
+        finally:
+            events.put(done)
+
+    threading.Thread(target=run, daemon=True).start()
+
+    def body():
+        while True:
+            event = events.get()
+            if event is done:
+                return
+            yield json.dumps(event, default=str) + NEWLINE
+
+    return StreamingResponse(body(), media_type="application/x-ndjson")
 
 
 @app.get("/content/search")

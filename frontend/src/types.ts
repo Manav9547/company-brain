@@ -121,3 +121,17 @@ export interface AgentToolCall {
   evidence_ids: string[];
   summary: string;
 }
+
+/** One line of `POST /ask/stream`. */
+export type AgentEvent =
+  | { type: "thinking"; round: number }
+  | { type: "tool_start"; name: string; arguments: Record<string, unknown> }
+  | {
+      type: "tool_end";
+      name: string;
+      arguments: Record<string, unknown>;
+      summary: string;
+      evidence_count: number;
+    }
+  | ({ type: "answer" } & AskResponse)
+  | { type: "error"; error: string; message: string };

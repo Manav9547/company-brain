@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ask, investigate, isFailure } from "./api";
+import { askStream, investigate, isFailure } from "./api";
 import type {
+  AgentEvent,
   AgentToolCall,
   ApiFailure,
   AskResponse,
@@ -390,6 +391,42 @@ interface Turn {
   failure?: ApiFailure;
   /** Wall-clock seconds, so the cost of checking citations is visible. */
   elapsed?: number;
+  /** Progress events, appended as they stream in. */
+  events: AgentEvent[];
+}
+
+/** What the agent is doing, while it is doing it. */
+function LiveTrace({ events }: { events: AgentEvent[] }) {
+  const steps = events.filter(
+    (e) => e.type === "tool_start" || e.type === "tool_end",
+  );
+  const running = events.filter((e) => e.type === "thinking").length;
+
+  return (
+    <ol className="live-trace">
+      {steps.map((event, index) =>
+        event.type === "tool_end" ? (
+          <li key={index} className="step done">
+            <code>{event.name}</code>
+            <span className="muted">
+              {" "}
+              → {event.summary}
+              {event.evidence_count > 0
+                ? `, ${event.evidence_count} source${
+                    event.evidence_count === 1 ? "" : "s"
+                  }`
+                : ""}
+            </span>
+          </li>
+        ) : null,
+      )}
+      {running > 0 ? (
+        <li className="step running">
+          <span className="muted">deciding what to look up…</span>
+        </li>
+      ) : null}
+    </ol>
+  );
 }
 
 let nextTurnId = 1;
@@ -419,12 +456,15 @@ function TurnView({
       </h2>
 
       {turn.state === "loading" ? (
-        <p className="loading" role="status">
-          {turn.mode === "ask"
-            ? "Searching the documents, then checking every citation…"
-            : "Querying the graph…"}{" "}
-          <Elapsed since={turn.startedAt} />
-        </p>
+        <div className="loading" role="status">
+          <p>
+            {turn.mode === "ask"
+              ? "Searching the documents, then checking every citation…"
+              : "Querying the graph…"}{" "}
+            <Elapsed since={turn.startedAt} />
+          </p>
+          {turn.mode === "ask" ? <LiveTrace events={turn.events} /> : null}
+        </div>
       ) : null}
 
       {turn.state === "failed" && turn.failure ? (
@@ -482,14 +522,33 @@ export default function App() {
         mode: forMode,
         state: "loading",
         startedAt: Date.now(),
+        events: [],
       },
       ...previous,
     ]);
 
-    const result =
-      forMode === "ask"
-        ? await ask(q, controller.signal)
-        : await investigate(q, controller.signal);
+    // Progress events land on their own turn, so a second question
+    // asked mid-flight cannot scribble on the first one's trace.
+    const record = (event: AgentEvent) =>
+      setTurns((previous) =>
+        previous.map((t) =>
+          t.id === id ? { ...t, events: [...t.events, event] } : t,
+        ),
+      );
+
+    let result;
+    try {
+      result =
+        forMode === "ask"
+          ? await askStream(q, record, controller.signal)
+          : await investigate(q, controller.signal);
+    } catch (error) {
+      // An abort throws out of the stream reader; the cleanup below
+      // handles it the same way as a flagged abort.
+      if ((error as Error)?.name !== "AbortError") throw error;
+      setTurns((previous) => previous.filter((t) => t.id !== id));
+      return;
+    }
     if (controller.signal.aborted) {
       // Drop the abandoned turn rather than leaving it spinning.
       setTurns((previous) => previous.filter((t) => t.id !== id));

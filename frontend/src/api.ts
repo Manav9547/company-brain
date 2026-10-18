@@ -1,4 +1,9 @@
-import type { ApiFailure, AskResponse, InvestigationResponse } from "./types";
+import type {
+  AgentEvent,
+  ApiFailure,
+  AskResponse,
+  InvestigationResponse,
+} from "./types";
 
 /**
  * The single API call this page makes.
@@ -107,4 +112,89 @@ export async function ask(
   }
 
   return (await response.json()) as AskResponse;
+}
+
+/**
+ * Ask, reporting progress as it happens.
+ *
+ * Same answer as `ask`, but the tool calls arrive while they run, so
+ * the seconds spent checking citations are visible instead of hidden
+ * behind a spinner.
+ *
+ * Returns the final answer, or an `ApiFailure`. `onEvent` sees every
+ * line including the last, so a caller can render progress and the
+ * result from one place.
+ */
+export async function askStream(
+  question: string,
+  onEvent: (event: AgentEvent) => void,
+  signal?: AbortSignal,
+): Promise<AskResponse | ApiFailure> {
+  let response: Response;
+  try {
+    response = await fetch("/api/ask/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal,
+    });
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") throw error;
+    return {
+      kind: "network",
+      message:
+        error instanceof Error
+          ? `Could not reach the API: ${error.message}`
+          : "Could not reach the API.",
+    };
+  }
+
+  if (!response.ok || !response.body) {
+    return {
+      kind: "http",
+      status: response.status,
+      message: `${response.status} ${response.statusText}`,
+    };
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let answer: AskResponse | null = null;
+  let failure: ApiFailure | null = null;
+
+  const handle = (line: string) => {
+    if (!line.trim()) return;
+    let event: AgentEvent;
+    try {
+      event = JSON.parse(line) as AgentEvent;
+    } catch {
+      return; // A half-written line is not an error; the next read completes it.
+    }
+    onEvent(event);
+    if (event.type === "answer") {
+      const { type: _ignored, ...rest } = event;
+      answer = rest as AskResponse;
+    } else if (event.type === "error") {
+      failure = { kind: "http", status: 500, message: event.message };
+    }
+  };
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    // The trailing fragment is an incomplete line; keep it for later.
+    buffer = lines.pop() ?? "";
+    lines.forEach(handle);
+  }
+  handle(buffer);
+
+  if (failure) return failure;
+  if (answer) return answer;
+  return {
+    kind: "network",
+    message: "The stream ended before an answer arrived.",
+  };
 }

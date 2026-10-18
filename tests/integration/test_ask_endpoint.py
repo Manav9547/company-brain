@@ -181,3 +181,120 @@ def test_a_graph_outage_is_a_503_and_says_so(client):
         "/ask", json={"question": "x"})
     assert response.status_code == 503
     assert response.json()["detail"]["error"] == "graph_unavailable"
+
+
+# -- the streaming variant ----------------------------------------------
+
+
+class _StreamingStubAgent:
+    """Emits a scripted trace, then returns (or raises)."""
+
+    def __init__(self, answer, events=()):
+        self._answer = answer
+        self._events = list(events)
+
+    def ask(self, question, on_event=None):
+        for event in self._events:
+            if on_event:
+                on_event(dict(event))
+        if isinstance(self._answer, Exception):
+            raise self._answer
+        return self._answer
+
+
+TRACE = [
+    {"type": "thinking", "round": 1},
+    {"type": "tool_start", "name": "who_owns", "arguments": {"entity": "x"}},
+    {"type": "tool_end", "name": "who_owns", "arguments": {"entity": "x"},
+     "summary": "found", "evidence_count": 1},
+]
+
+
+@pytest.fixture
+def stream_client(monkeypatch):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    import api
+
+    def build(answer, events=TRACE):
+        monkeypatch.setattr(
+            api, "agent", lambda: _StreamingStubAgent(answer, events))
+        return TestClient(api.app, raise_server_exceptions=False)
+
+    return build
+
+
+def read_events(response):
+    import json
+
+    assert response.status_code == 200, response.text
+    return [json.loads(line) for line in response.text.splitlines() if line.strip()]
+
+
+def test_the_stream_reports_progress_then_the_answer(stream_client):
+    response = stream_client(ANSWERED).post(
+        "/ask/stream", json={"question": "Who owns the Redwood API?"})
+    events = read_events(response)
+    assert [e["type"] for e in events] == [
+        "thinking", "tool_start", "tool_end", "answer"]
+    assert events[-1]["status"] == "answered"
+    assert events[-1]["evidence_ids"] == ["ev_79b8a8236dff1aa5"]
+
+
+def test_the_final_event_carries_the_whole_answer(stream_client):
+    """A client must not need a second request to get the evidence."""
+    final = read_events(stream_client(ANSWERED).post(
+        "/ask/stream", json={"question": "x"}))[-1]
+    assert final["type"] == "answer"
+    for key in ("answer", "status", "evidence_ids", "evidence",
+                "available_evidence_ids", "limitations"):
+        assert key in final, key
+    assert final["evidence"][final["evidence_ids"][0]]["passage"]
+
+
+def test_each_line_is_independently_parsable(stream_client):
+    """NDJSON: a reader that splits on newlines must not choke."""
+    import json
+
+    body = stream_client(ANSWERED).post(
+        "/ask/stream", json={"question": "x"}).text
+    lines = [line for line in body.split("\n") if line.strip()]
+    assert len(lines) == 4
+    for line in lines:
+        assert json.loads(line)["type"]
+
+
+def test_an_abstention_streams_like_any_other_answer(stream_client):
+    final = read_events(stream_client(ABSTAINED).post(
+        "/ask/stream", json={"question": "root password?"}))[-1]
+    assert final["status"] == "abstained"
+    assert final["evidence_ids"] == []
+
+
+def test_a_failure_arrives_as_an_error_event_not_a_dead_stream(stream_client):
+    """The response is already 200 by the time the agent fails, so the
+    failure has to travel in the body or the client hangs."""
+    from app_config import ConfigError
+
+    events = read_events(stream_client(
+        ConfigError("GEMINI_API_KEY is not set")).post(
+            "/ask/stream", json={"question": "x"}))
+    assert events[-1]["type"] == "error"
+    assert events[-1]["error"] == "invalid_configuration"
+
+
+def test_an_unexpected_exception_still_closes_the_stream(stream_client):
+    events = read_events(stream_client(RuntimeError("boom")).post(
+        "/ask/stream", json={"question": "x"}))
+    assert events[-1]["type"] == "error"
+    assert events[-1]["error"] == "internal"
+    assert "boom" in events[-1]["message"]
+
+
+def test_the_stream_takes_the_same_closed_request_model(stream_client):
+    import api
+
+    assert set(api.AskRequest.model_fields) == {"question"}
+    assert stream_client(ANSWERED).post(
+        "/ask/stream", json={"question": ""}).status_code == 422
