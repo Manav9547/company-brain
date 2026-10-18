@@ -109,6 +109,10 @@ than hidden behind a spinner.
 > '…/node_modules/.vite/deps'`** — OneDrive holds a lock on the dependency
 > cache. `rm -rf frontend/node_modules/.vite` and start it again.
 
+A scripted four-minute walkthrough, with every number and quote
+verified against the live stack, is in
+[docs/DEMO.md](docs/DEMO.md).
+
 ### The screens
 
 | Screen | What it does | Backed by |
