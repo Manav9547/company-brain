@@ -1,34 +1,11 @@
-:root {
-  --bg: #fbfbfd;
-  --panel: #ffffff;
-  --ink: #16161a;
-  --muted: #5d6068;
-  --line: #e3e4e8;
-  --ok: #0f7b4f;
-  --ok-bg: #e6f4ec;
-  --warn: #8a5a00;
-  --warn-bg: #fdf1dc;
-  --err: #a32020;
-  --err-bg: #fbeaea;
-  --accent: #2a4b8d;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+@import "./tokens.css";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15161a;
-    --panel: #1d1f24;
-    --ink: #f2f2f4;
-    --muted: #a6a9b2;
-    --line: #32343b;
-    --ok: #6ddfa6;
-    --ok-bg: #16362a;
-    --warn: #f0c175;
-    --warn-bg: #3a2e14;
-    --err: #ff9b9b;
-    --err-bg: #3c1d1d;
-    --accent: #9db8f0;
-  }
+/* The old palette's names, mapped onto the spec's tokens, so the
+   components written before the design system keep working. */
+:root {
+  --bg: var(--canvas);
+  --panel: var(--surface);
+  font-family: var(--sans);
 }
 
 * { box-sizing: border-box; }
@@ -40,11 +17,15 @@ body {
   line-height: 1.5;
 }
 
-main {
-  max-width: 54rem;
+.page {
+  max-width: 76rem;
   margin: 0 auto;
-  padding: 2rem 16px 4rem;
+  padding: var(--s5) var(--s4) var(--s6);
 }
+
+/* The investigation canvas is wider than prose; keep reading columns
+   narrow even when the page is not. */
+.prose { max-width: 48rem; }
 
 .masthead h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
 .tagline { margin: 0.1rem 0 1.5rem; color: var(--muted); font-size: 1.05rem; }

@@ -490,3 +490,42 @@ def test_the_production_allowlist_is_unchanged():
     assert set(DEPENDENCY_PREDICATES) == set(TRAVERSABLE_REL_TYPES)
     assert "CALLS" not in ALL_REL_TYPES
     assert PRODUCTION.traversable == frozenset(DEPENDENCY_PREDICATES)
+
+
+# -- /health reports the policy honestly ---------------------------------
+
+
+def test_health_reports_the_production_policy(client_for):
+    body = client_for().get("/health").json()
+    assert body["traversal_policy"] == "production"
+    assert body["evaluation_mode"] is False
+    assert set(body["traversable_predicates"]) == {
+        "AFFECTS", "DEPENDS_ON", "PART_OF_SYSTEM"}
+
+
+def test_health_reports_an_evaluation_deployment_as_evaluation(client_for):
+    """A deployment running variant C must say so. A UI badge reading
+    "Production" here would be the one lie it exists to prevent."""
+    body = client_for(EVAL_ENV).get("/health").json()
+    assert body["traversal_policy"] == "eval_calls_variant_c"
+    assert body["evaluation_mode"] is True
+    assert "CALLS" in body["traversable_predicates"]
+
+
+def test_an_unreadable_policy_is_null_not_production(client_for):
+    """The honesty case. Misconfigured is its own state: reporting
+    "production" would tell an operator the safe thing is running when
+    nothing could be resolved at all."""
+    body = client_for({"TRAVERSAL_POLICY": "calls_please",
+                       "ENABLE_EVAL_POLICIES": "true"}).get("/health").json()
+    assert body["traversal_policy"] is None
+    assert body["evaluation_mode"] is None
+    assert body["traversable_predicates"] == []
+
+
+def test_health_keeps_api_and_graph_health_separate(client_for):
+    """Two independent facts. A UI must not infer either from the
+    other, so both are always present."""
+    body = client_for().get("/health").json()
+    assert "status" in body and "graph_reachable" in body
+    assert isinstance(body["graph_reachable"], bool)

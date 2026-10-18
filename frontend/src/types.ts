@@ -56,6 +56,8 @@ export interface InvestigationResponse {
   answer_status: "answered" | "partial" | "abstained" | "insufficient_evidence";
   summary: string;
   impact_paths: ImpactPath[];
+  /** The citable passages, joined to edges by evidence_id. */
+  edge_evidence: EdgeEvidence[];
   resolved_entity: EntityRef | null;
   ambiguities: EntityRef[];
   limitations: string[];
@@ -135,3 +137,44 @@ export type AgentEvent =
     }
   | ({ type: "answer" } & AskResponse)
   | { type: "error"; error: string; message: string };
+
+/**
+ * `GET /health`.
+ *
+ * API health and graph health are separate fields on purpose: this
+ * endpoint answering says nothing about FalkorDB being reachable, and
+ * the UI must never infer one from the other.
+ *
+ * `traversal_policy` is null when configuration could not be read.
+ * That is a real state -- "unknown" -- and must not render as
+ * "production".
+ */
+export interface HealthResponse {
+  status: "ok" | "degraded";
+  graph_reachable: boolean;
+  graph: string;
+  entities: number | null;
+  documents: number | null;
+  relationships: number | null;
+  detail: string | null;
+  traversal_policy: string | null;
+  evaluation_mode: boolean | null;
+  traversable_predicates: string[];
+}
+
+/**
+ * One entry of `edge_evidence`.
+ *
+ * Joined to a relationship by `evidence_id` and never by array
+ * position: the same edge can appear in several paths, and positions
+ * do not line up.
+ */
+export interface EdgeEvidence {
+  evidence_id: string;
+  edge: string;
+  passage: string | null;
+  chunk_id: string | null;
+  document_ids: string[];
+  document_titles: string[];
+  source_types: string[];
+}

@@ -1,0 +1,81 @@
+/**
+ * Design tokens from the UI spec, section 5.
+ *
+ * Direction: technical, calm, precise. A dark navy shell over a light
+ * investigation canvas. No neon, no glass.
+ *
+ * Status colours are never the only signal -- every state that uses
+ * one also carries a text label, because the spec requires state to
+ * survive colour blindness and high-contrast modes.
+ */
+
+:root {
+  /* Structure */
+  --shell: #101827;
+  --shell-ink: #e7ecf3;
+  --shell-muted: #9aa7bd;
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+
+  /* Type */
+  --ink: #182230;
+  --muted: #586579;
+  --line: #dce3ec;
+
+  /* Meaning */
+  --accent: #356ae6;
+  --accent-soft: #eaf0fd;
+  --ok: #18794e;
+  --ok-bg: #e7f4ed;
+  --warn: #946200;
+  --warn-bg: #fdf3e0;
+  --err: #b42318;
+  --err-bg: #fdeceb;
+
+  /* Graph */
+  --graph-context: #8a94a6;
+
+  /* Spacing scale: 4 8 12 16 24 32 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/**
+ * Dark mode.
+ *
+ * The shell is already dark, so only the canvas and surfaces move.
+ * Status hues are lightened rather than swapped, so a reader who
+ * learned "amber means unverified" in one mode is not retaught in the
+ * other.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0d1117;
+    --surface: #161b22;
+    --ink: #e9edf3;
+    --muted: #9aa5b4;
+    --line: #2a313c;
+
+    --accent: #7ba1f5;
+    --accent-soft: #18233a;
+    --ok: #5fd39b;
+    --ok-bg: #11291f;
+    --warn: #e5b367;
+    --warn-bg: #2d2413;
+    --err: #ff9b93;
+    --err-bg: #30191a;
+
+    --graph-context: #6b7687;
+  }
+}

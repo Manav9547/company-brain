@@ -30,6 +30,7 @@ from fastapi import FastAPI, HTTPException, Query  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from app_config import ConfigError, load_config  # noqa: E402
+from traversal_policy import PolicyError, get_policy  # noqa: E402
 from evidence import DEPENDENCY_PREDICATES  # noqa: E402
 from investigation import InvestigationService  # noqa: E402
 from content_retrieval import (  # noqa: E402
@@ -129,6 +130,13 @@ class SearchResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
+    """API health and graph health, reported separately.
+
+    `status` is the API answering at all. `graph_reachable` is a real
+    query against FalkorDB. A UI must not infer either from the other:
+    this endpoint responding says nothing about the graph.
+    """
+
     status: Literal["ok", "degraded"]
     graph_reachable: bool
     graph: str
@@ -136,6 +144,15 @@ class HealthResponse(BaseModel):
     documents: int | None = None
     relationships: int | None = None
     detail: str | None = None
+    #: The traversal policy this deployment is actually running, so a
+    #: UI can label production and evaluation modes honestly instead of
+    #: guessing. Null when configuration could not be read -- "unknown"
+    #: is a legitimate state and must not render as "production".
+    traversal_policy: str | None = None
+    evaluation_mode: bool | None = None
+    #: Predicates this deployment will traverse. Shown so a reader can
+    #: see what the policy label actually means.
+    traversable_predicates: list[str] = []
 
 
 class ImpactRequest(BaseModel):
@@ -248,10 +265,28 @@ def _misconfigured(exc: ConfigError) -> HTTPException:
 
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
-    """Reachability and graph size. Never reports credentials."""
+    """Reachability, graph size and active policy. No credentials."""
     info = retriever().health()
+    try:
+        policy_name = traversal_policy()
+        policy = get_policy(policy_name)
+        policy_fields = {
+            "traversal_policy": policy.name,
+            "evaluation_mode": not policy.production,
+            "traversable_predicates": sorted(policy.traversable),
+        }
+    except (ConfigError, PolicyError):
+        # Misconfigured is its own state. Reporting "production" here
+        # would be the one lie this badge exists to prevent.
+        policy_fields = {
+            "traversal_policy": None,
+            "evaluation_mode": None,
+            "traversable_predicates": [],
+        }
     return HealthResponse(
-        status="ok" if info["graph_reachable"] else "degraded", **info
+        status="ok" if info["graph_reachable"] else "degraded",
+        **info,
+        **policy_fields,
     )
 
 

@@ -2,6 +2,7 @@ import type {
   AgentEvent,
   ApiFailure,
   AskResponse,
+  HealthResponse,
   InvestigationResponse,
 } from "./types";
 
@@ -197,4 +198,29 @@ export async function askStream(
     kind: "network",
     message: "The stream ended before an answer arrived.",
   };
+}
+
+/** `GET /health`. Used for the policy and health indicators. */
+export async function getHealth(
+  signal?: AbortSignal,
+): Promise<HealthResponse | ApiFailure> {
+  try {
+    const response = await fetch("/api/health", { signal });
+    if (!response.ok) {
+      return {
+        kind: "http",
+        status: response.status,
+        message: `${response.status} ${response.statusText}`,
+      };
+    }
+    return (await response.json()) as HealthResponse;
+  } catch (error) {
+    return {
+      kind: "network",
+      message:
+        error instanceof Error
+          ? `Could not reach the API: ${error.message}`
+          : "Could not reach the API.",
+    };
+  }
 }
