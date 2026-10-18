@@ -1,6 +1,6 @@
 {
   "graph": "CompanyBrainChainFixture",
-  "exported_at": "2026-10-18T09:37:27.174750+00:00",
+  "exported_at": "2026-10-18T15:51:53.046511+00:00",
   "note": "Export of a FalkorDB graph held in a container with no mounted volume. Restore with scripts/import_graphs.py.",
   "redaction_note": "Chunk 'text' and 'embedding' are withheld: the corpus is EnterpriseRAG-Bench, whose terms ask it not be redistributed (see .gitignore), and embeddings are regenerable bulk. Text can be re-attached by chunk id from data/benchmark/cache/. Run with --full for an unredacted local copy.",
   "counts": {
