@@ -33,3 +33,10 @@ fsspec==2026.9.0
 fastapi==0.143.2
 uvicorn==0.54.0
 httpx==0.28.1
+
+# Imported directly by scripts/, not only pulled in transitively.
+# pydantic arrives with fastapi and redis with falkordb today, but a
+# direct import should be declared: a future release of either could
+# drop or move them and the break would look unrelated.
+pydantic==2.14.1
+redis==8.1.0
