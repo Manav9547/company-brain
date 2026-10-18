@@ -117,6 +117,10 @@ class AgentAnswer:
     available_evidence_ids: list[str] = field(default_factory=list)
     tool_calls: list[ToolCall] = field(default_factory=list)
     violations: list[str] = field(default_factory=list)
+    #: id -> what it points at. A citation a reader cannot resolve is
+    #: decoration, so the answer carries its own sources rather than
+    #: expecting a second round trip to look them up.
+    evidence: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -125,6 +129,7 @@ class AgentAnswer:
             "status": self.status,
             "evidence_ids": self.evidence_ids,
             "available_evidence_ids": self.available_evidence_ids,
+            "evidence": self.evidence,
             "tool_calls": [
                 {"name": c.name, "arguments": c.arguments,
                  "evidence_ids": c.evidence_ids, "summary": c.summary}
@@ -173,6 +178,63 @@ def _cited_in(answer: str) -> list[str]:
     """Citations the model wrote, both kinds, deduplicated in order."""
     found = EVIDENCE_ID.findall(answer) + DOCUMENT_ID.findall(answer)
     return list(dict.fromkeys(found))
+
+
+#: Fields worth keeping beside an id so a reader can judge it.
+EVIDENCE_DETAIL_KEYS = (
+    # content search
+    "passage", "document_title", "source_type", "qualifiers_present",
+    # impact edges
+    "source_sentence", "document", "relationship", "chain", "claim_status",
+    "predicate_verified", "caveat",
+    # ownership edges, which use plural keys and carry no sentence
+    "source", "target", "fact", "document_titles", "source_types",
+)
+
+
+def _collect_evidence_records(payload) -> dict:
+    """Map each citable id to the detail sitting beside it.
+
+    Walks the same tool results as :func:`_collect_evidence_ids`, but
+    keeps the neighbouring fields -- the passage, the document, whether
+    the predicate was verified -- so an answer can ship the sources a
+    reader needs to check it.
+    """
+    records: dict = {}
+
+    def remember(ids, node: dict):
+        detail = {k: node[k] for k in EVIDENCE_DETAIL_KEYS
+                  if node.get(k) not in (None, "", [], {})}
+        for identifier in ids:
+            text = str(identifier)
+            if not (EVIDENCE_ID.fullmatch(text)
+                    or DOCUMENT_ID.fullmatch(text)):
+                continue
+            # First sighting wins: the earliest tool to return an id
+            # saw it in its own context.
+            if text not in records:
+                records[text] = dict(detail)
+
+    def walk(node):
+        if isinstance(node, dict):
+            local = []
+            for key in CITABLE_KEYS:
+                value = node.get(key)
+                if value is None:
+                    continue
+                local.extend(value if isinstance(value, (list, tuple))
+                             else [value])
+            if local:
+                remember(local, node)
+            for key, value in node.items():
+                if key not in CITABLE_KEYS:
+                    walk(value)
+        elif isinstance(node, (list, tuple)):
+            for item in node:
+                walk(item)
+
+    walk(payload)
+    return records
 
 
 TOOL_SCHEMA = [
@@ -454,6 +516,7 @@ class GroundedAgent:
         ]
         calls: list[ToolCall] = []
         available: list[str] = []
+        records: dict = {}
 
         for _round in range(MAX_TOOL_ROUNDS):
             response = litellm.completion(
@@ -476,6 +539,9 @@ class GroundedAgent:
                     arguments = {}
                 result = self._dispatch(name, arguments)
                 ids = _collect_evidence_ids(result)
+                for identifier, detail in _collect_evidence_records(
+                        result).items():
+                    records.setdefault(identifier, detail)
                 for evidence_id in ids:
                     if evidence_id not in available:
                         available.append(evidence_id)
@@ -491,7 +557,8 @@ class GroundedAgent:
                 question=question, status="abstained",
                 answer=("I could not settle this within the tool-call "
                         "budget, so I am not going to guess."),
-                available_evidence_ids=available, tool_calls=calls)
+                available_evidence_ids=available, tool_calls=calls,
+                evidence=records)
 
         # Forced abstention: with nothing retrieved there is nothing to
         # write from, whatever the model produced.
@@ -517,7 +584,7 @@ class GroundedAgent:
                     f"tool returned ({', '.join(fabricated)}). A citation "
                     "that cannot be resolved is worse than no answer."),
                 evidence_ids=[], available_evidence_ids=available,
-                tool_calls=calls,
+                tool_calls=calls, evidence=records,
                 violations=[f"fabricated citation {c}" for c in fabricated])
 
         # No citation means no sourced answer, whatever the prose says
@@ -529,7 +596,7 @@ class GroundedAgent:
         return AgentAnswer(
             question=question, answer=answer, status=status,
             evidence_ids=cited, available_evidence_ids=available,
-            tool_calls=calls)
+            tool_calls=calls, evidence=records)
 
 
 def main() -> int:

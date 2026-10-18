@@ -486,6 +486,76 @@ def investigate(request: InvestigationRequest) -> InvestigationResponse:
     return InvestigationResponse(**result)
 
 
+class AskRequest(BaseModel):
+    """A question for the agent.
+
+    Deliberately one field. The policy, the graph and the tools are all
+    server decisions -- a client that could choose them could choose a
+    looser traversal, which is the thing the policy registry exists to
+    prevent.
+    """
+
+    question: str = Field(..., min_length=1, max_length=MAX_QUERY_LENGTH * 2)
+
+
+class AskResponse(BaseModel):
+    question: str
+    answer: str
+    #: answered | abstained | refused
+    status: str
+    #: Ids the answer actually cites, in the order it cites them.
+    evidence_ids: list[str] = []
+    #: Everything retrieved, cited or not, so a reader can see what was
+    #: available and judge what the agent left out.
+    available_evidence_ids: list[str] = []
+    #: id -> passage, document, verification state. Without this a
+    #: citation is a string the reader cannot check.
+    evidence: dict = {}
+    tool_calls: list[dict] = []
+    violations: list[str] = []
+    limitations: list[str] = []
+
+
+_agent = None
+
+
+def agent():
+    """The shared agent. Built on first use, because it needs a key."""
+    global _agent
+    if _agent is None or _agent.api is not retriever():
+        from agent import GroundedAgent
+
+        _agent = GroundedAgent(retriever=retriever())
+    return _agent
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask(request: AskRequest) -> AskResponse:
+    """Ask in plain language; get an answer that cites its sources.
+
+    Slower than the other endpoints -- it makes several model calls --
+    and that is the trade. The model routes and writes; it is never a
+    source. Every id in the answer is verified against what the tools
+    returned, so a `refused` status means the agent tried to cite
+    something that does not exist and the answer was withheld.
+
+    `abstained` is a success, not a failure: it means the documents do
+    not answer the question and the agent declined to improvise.
+    """
+    try:
+        result = agent().ask(request.question)
+    except ConfigError as exc:
+        raise _misconfigured(exc) from exc
+    except GraphUnavailable as exc:
+        raise _unavailable(exc) from exc
+    except RetrievalError as exc:
+        raise _bad_request(exc) from exc
+
+    payload = result.to_dict()
+    payload["limitations"] = STANDARD_LIMITATIONS
+    return AskResponse(**payload)
+
+
 @app.get("/content/search")
 def search_content_endpoint(
     q: str = Query(..., min_length=1, max_length=MAX_QUERY_LENGTH * 2),

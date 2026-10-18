@@ -1,4 +1,4 @@
-import type { ApiFailure, InvestigationResponse } from "./types";
+import type { ApiFailure, AskResponse, InvestigationResponse } from "./types";
 
 /**
  * The single API call this page makes.
@@ -52,8 +52,59 @@ export async function investigate(
   return (await response.json()) as InvestigationResponse;
 }
 
-export function isFailure(
-  value: InvestigationResponse | ApiFailure,
+export function isFailure<T>(
+  value: T | ApiFailure,
 ): value is ApiFailure {
   return (value as ApiFailure).kind !== undefined;
+}
+
+/**
+ * Ask the agent. Slower than `investigate` -- it makes several model
+ * calls -- so callers should expect seconds, not milliseconds.
+ *
+ * Note there is no policy or graph argument, and there must not be:
+ * those are server decisions, and a client that could set them could
+ * widen traversal past what the evidence policy allows.
+ */
+export async function ask(
+  question: string,
+  signal?: AbortSignal,
+): Promise<AskResponse | ApiFailure> {
+  let response: Response;
+  try {
+    response = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal,
+    });
+  } catch (error) {
+    return {
+      kind: "network",
+      message:
+        error instanceof Error
+          ? `Could not reach the API: ${error.message}`
+          : "Could not reach the API.",
+    };
+  }
+
+  if (!response.ok) {
+    let message = `${response.status} ${response.statusText}`;
+    try {
+      const body = await response.json();
+      const detail = body?.detail;
+      if (detail?.error === "graph_unavailable") {
+        message = `The graph is unavailable: ${detail.message ?? ""}`.trim();
+      } else if (detail?.error === "invalid_configuration") {
+        message = `Server configuration error: ${detail.message ?? ""}`.trim();
+      } else if (typeof detail?.message === "string") {
+        message = detail.message;
+      }
+    } catch {
+      // Keep the status line; the body was not JSON.
+    }
+    return { kind: "http", status: response.status, message };
+  }
+
+  return (await response.json()) as AskResponse;
 }

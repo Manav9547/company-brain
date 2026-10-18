@@ -67,3 +67,57 @@ export interface ApiFailure {
   status?: number;
   message: string;
 }
+
+/**
+ * Mirrors `POST /ask`.
+ *
+ * `status` carries the whole point of the agent, so the UI must not
+ * flatten it:
+ *
+ *  - `answered`  the answer cites evidence the tools actually returned
+ *  - `abstained` the documents do not answer the question, and the
+ *                agent declined to improvise. A success, not a failure.
+ *  - `refused`   the agent tried to cite something that does not exist,
+ *                and the answer was withheld. Never render the model's
+ *                prose in this case.
+ */
+export interface AskResponse {
+  question: string;
+  answer: string;
+  status: "answered" | "abstained" | "refused";
+  /** Ids the answer cites, in the order it cites them. */
+  evidence_ids: string[];
+  /** Everything retrieved, so a reader can see what was not used. */
+  available_evidence_ids: string[];
+  /** id -> what it points at. Without this a citation is uncheckable. */
+  evidence: Record<string, EvidenceRecord>;
+  tool_calls: AgentToolCall[];
+  violations: string[];
+  limitations: string[];
+}
+
+export interface EvidenceRecord {
+  passage?: string | null;
+  source_sentence?: string | null;
+  document_title?: string | null;
+  document?: string | null;
+  document_titles?: string[] | null;
+  source_type?: string | null;
+  source_types?: string[] | null;
+  relationship?: string | null;
+  source?: string | null;
+  target?: string | null;
+  fact?: string | null;
+  chain?: string | null;
+  claim_status?: string | null;
+  predicate_verified?: boolean | null;
+  caveat?: string | null;
+  qualifiers_present?: string[] | null;
+}
+
+export interface AgentToolCall {
+  name: string;
+  arguments: Record<string, unknown>;
+  evidence_ids: string[];
+  summary: string;
+}

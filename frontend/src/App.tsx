@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
-import { investigate, isFailure } from "./api";
+import { ask, investigate, isFailure } from "./api";
 import type {
+  AgentToolCall,
   ApiFailure,
+  AskResponse,
+  EvidenceRecord,
   ImpactPath,
   InvestigationResponse,
   Relationship,
@@ -11,6 +14,33 @@ const EXAMPLES = [
   "What depends on Origin-mapper?",
   "What could break if we change Authentication?",
 ];
+
+const ASK_EXAMPLES = [
+  "Who owns the Redwood API?",
+  "What do we know about the Dedicated throughput SLO?",
+  // Deliberately unanswerable. The abstention is the demo.
+  "What is our AWS root account password?",
+];
+
+/** The agent's own three outcomes, spelled out. */
+const ASK_STATUS: Record<string, { label: string; detail: string }> = {
+  answered: {
+    label: "Answered",
+    detail: "Every claim below cites evidence the tools actually returned.",
+  },
+  abstained: {
+    label: "Abstained",
+    detail:
+      "The indexed documents do not answer this. The agent declined to " +
+      "improvise rather than produce a plausible guess.",
+  },
+  refused: {
+    label: "Refused",
+    detail:
+      "The agent cited evidence that does not exist, so its answer was " +
+      "withheld. A citation that cannot be resolved is worse than no answer.",
+  },
+};
 
 /** Plain-language gloss for the backend's own status values. */
 const ANSWER_STATUS: Record<string, { label: string; detail: string }> = {
@@ -186,27 +216,169 @@ function Results({ data }: { data: InvestigationResponse }) {
   );
 }
 
+/** One citation, rendered so a reader can judge it without leaving. */
+function Citation({ id, record }: { id: string; record?: EvidenceRecord }) {
+  const detail = record ?? {};
+  const quote = detail.passage ?? detail.source_sentence ?? null;
+  const title =
+    detail.document_title ??
+    detail.document ??
+    detail.document_titles?.[0] ??
+    null;
+  const source = detail.source_type ?? detail.source_types?.[0] ?? null;
+
+  return (
+    <li className="citation">
+      <code className="evidence-id">{id}</code>
+      {quote ? (
+        <blockquote className="quote">{quote}</blockquote>
+      ) : detail.fact ? (
+        // No source sentence exists for this edge, so the relationship
+        // is shown as what it is -- extracted, not quoted.
+        <p className="no-quote">
+          <span className="chip chip-muted">extracted, not quoted</span>{" "}
+          {detail.source} →{" "}
+          <strong>{detail.relationship}</strong> → {detail.target}
+        </p>
+      ) : null}
+      <p className="citation-meta">
+        {title ? <span>{title}</span> : null}
+        {source ? <span className="muted"> · {source}</span> : null}
+        {detail.claim_status ? (
+          <span className="muted"> · {detail.claim_status}</span>
+        ) : null}
+        {detail.predicate_verified === false ? (
+          <span className="chip chip-warn">predicate not verified</span>
+        ) : null}
+      </p>
+      {detail.caveat ? <p className="caveat">{detail.caveat}</p> : null}
+    </li>
+  );
+}
+
+function AskResult({ data }: { data: AskResponse }) {
+  const status = ASK_STATUS[data.status] ?? {
+    label: data.status,
+    detail: "",
+  };
+  const unused = data.available_evidence_ids.filter(
+    (id) => !data.evidence_ids.includes(id),
+  );
+
+  return (
+    <section className={`panel ask-result ${data.status}`}>
+      <header className="ask-head">
+        <span className={`chip chip-${data.status}`}>{status.label}</span>
+        <p className="ask-status-detail">{status.detail}</p>
+      </header>
+
+      {data.status === "refused" ? (
+        <p className="refused-note">{data.answer}</p>
+      ) : (
+        <p className="answer">{data.answer}</p>
+      )}
+
+      {data.violations.length > 0 ? (
+        <ul className="violations">
+          {data.violations.map((v) => (
+            <li key={v}>{v}</li>
+          ))}
+        </ul>
+      ) : null}
+
+      {data.evidence_ids.length > 0 ? (
+        <>
+          <h3>Sources it cited</h3>
+          <ul className="citations">
+            {data.evidence_ids.map((id) => (
+              <Citation key={id} id={id} record={data.evidence[id]} />
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      {unused.length > 0 ? (
+        <details className="unused">
+          <summary>
+            {unused.length} more passage{unused.length === 1 ? "" : "s"}{" "}
+            retrieved but not cited
+          </summary>
+          <p className="muted">
+            Shown so you can see what the agent chose not to rely on.
+          </p>
+          <ul className="citations">
+            {unused.map((id) => (
+              <Citation key={id} id={id} record={data.evidence[id]} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+
+      <details className="trace">
+        <summary>How it got there ({data.tool_calls.length} tool calls)</summary>
+        <ol className="tool-calls">
+          {data.tool_calls.map((call: AgentToolCall, index: number) => (
+            <li key={index}>
+              <code>{call.name}</code>
+              <span className="muted">
+                {" "}
+                {JSON.stringify(call.arguments)} → {call.summary}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </section>
+  );
+}
+
+type Mode = "ask" | "radar";
+
 export default function App() {
-  const [question, setQuestion] = useState(EXAMPLES[0]);
+  // Ask is the default: it is the thing the system is for, and the
+  // radar is one specialised view of the same evidence.
+  const [mode, setMode] = useState<Mode>("ask");
+  const [question, setQuestion] = useState(ASK_EXAMPLES[0]);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<InvestigationResponse | null>(null);
+  const [answer, setAnswer] = useState<AskResponse | null>(null);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   const abort = useRef<AbortController | null>(null);
 
-  async function run(q: string) {
+  const examples = mode === "ask" ? ASK_EXAMPLES : EXAMPLES;
+
+  function switchMode(next: Mode) {
+    if (next === mode) return;
+    abort.current?.abort();
+    setMode(next);
+    setData(null);
+    setAnswer(null);
+    setFailure(null);
+    setLoading(false);
+    setQuestion(next === "ask" ? ASK_EXAMPLES[0] : EXAMPLES[0]);
+  }
+
+  async function run(q: string, forMode: Mode = mode) {
     abort.current?.abort();
     const controller = new AbortController();
     abort.current = controller;
     setLoading(true);
     setFailure(null);
     setData(null);
+    setAnswer(null);
 
-    const result = await investigate(q, controller.signal);
+    const result =
+      forMode === "ask"
+        ? await ask(q, controller.signal)
+        : await investigate(q, controller.signal);
     if (controller.signal.aborted) return;
+
     if (isFailure(result)) {
       setFailure(result);
+    } else if (forMode === "ask") {
+      setAnswer(result as AskResponse);
     } else {
-      setData(result);
+      setData(result as InvestigationResponse);
     }
     setLoading(false);
   }
@@ -215,7 +387,29 @@ export default function App() {
     <main>
       <header className="masthead">
         <h1>Company Brain</h1>
-        <p className="tagline">Change Impact Radar</p>
+        <p className="tagline">
+          {mode === "ask"
+            ? "Answers that cite their source, or no answer at all"
+            : "Change Impact Radar"}
+        </p>
+        <nav className="modes" aria-label="View">
+          <button
+            type="button"
+            className={mode === "ask" ? "mode active" : "mode"}
+            aria-pressed={mode === "ask"}
+            onClick={() => switchMode("ask")}
+          >
+            Ask
+          </button>
+          <button
+            type="button"
+            className={mode === "radar" ? "mode active" : "mode"}
+            aria-pressed={mode === "radar"}
+            onClick={() => switchMode("radar")}
+          >
+            Impact Radar
+          </button>
+        </nav>
       </header>
 
       <form
@@ -225,21 +419,33 @@ export default function App() {
           if (question.trim()) void run(question.trim());
         }}
       >
-        <label htmlFor="question">Investigation</label>
+        <label htmlFor="question">
+          {mode === "ask" ? "Question" : "Investigation"}
+        </label>
         <div className="ask-row">
           <input
             id="question"
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
-            placeholder="What could break if we change …?"
+            placeholder={
+              mode === "ask"
+                ? "Ask anything about the company…"
+                : "What could break if we change …?"
+            }
             autoComplete="off"
           />
           <button type="submit" disabled={loading || !question.trim()}>
-            {loading ? "Investigating…" : "Investigate"}
+            {loading
+              ? mode === "ask"
+                ? "Thinking…"
+                : "Investigating…"
+              : mode === "ask"
+                ? "Ask"
+                : "Investigate"}
           </button>
         </div>
         <div className="examples">
-          {EXAMPLES.map((example) => (
+          {examples.map((example) => (
             <button
               type="button"
               key={example}
@@ -257,7 +463,9 @@ export default function App() {
 
       {loading ? (
         <p className="loading" role="status">
-          Querying the graph…
+          {mode === "ask"
+            ? "Searching the documents, then checking every citation…"
+            : "Querying the graph…"}
         </p>
       ) : null}
 
@@ -272,6 +480,7 @@ export default function App() {
         </section>
       ) : null}
 
+      {answer ? <AskResult data={answer} /> : null}
       {data ? <Results data={data} /> : null}
     </main>
   );

@@ -173,3 +173,93 @@ blockquote {
 
 .limitations { margin-top: 1.25rem; font-size: 0.88rem; color: var(--muted); }
 .limitations summary { cursor: pointer; font-weight: 600; }
+
+/* -- Ask view ------------------------------------------------------ */
+
+.modes { display: flex; gap: 0.25rem; margin: 0 0 1.5rem; }
+.mode {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.mode.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--panel);
+}
+
+.ask-head { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+.ask-status-detail {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  flex: 1 1 18rem;
+}
+
+/* The answer is the one piece of model-written prose on the page, so
+   it is set apart from the evidence rather than blended into it. */
+.answer {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  margin: 1rem 0 0.4rem;
+  white-space: pre-wrap;
+}
+.refused-note {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--err-bg);
+  color: var(--err);
+  border-radius: 6px;
+}
+.violations { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--err); font-size: 0.9rem; }
+
+.ask-result h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 1.6rem 0 0.6rem;
+}
+
+.citations { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.citation {
+  border-left: 3px solid var(--line);
+  padding: 0 0 0 0.9rem;
+}
+.evidence-id {
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+.quote {
+  margin: 0.4rem 0 0.3rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+.no-quote { margin: 0.4rem 0 0.3rem; }
+.citation-meta { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.citation-meta .chip { margin-left: 0.4rem; }
+.citation .caveat { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--warn); }
+
+/* chip-answered and chip-abstained already exist in the design
+   system above. Only the agent's third outcome is new. */
+.chip-refused { background: var(--err-bg); color: var(--err); }
+
+.unused, .trace { margin-top: 1.4rem; }
+.unused summary, .trace summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.unused .citations { margin-top: 0.8rem; }
+.tool-calls { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
+.tool-calls li { margin-bottom: 0.3rem; }
+.tool-calls code { color: var(--accent); }
