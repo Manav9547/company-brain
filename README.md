@@ -1,14 +1,133 @@
 # Company Brain
 
-A knowledge graph over company documents, built on [FalkorDB](https://www.falkordb.com/)
-and the [FalkorDB GraphRAG SDK](https://github.com/FalkorDB/GraphRAG-SDK).
+**An agent that answers questions about how a company works — and refuses to
+answer when it cannot cite the sentence it got the answer from.**
 
-This repository currently contains the **Day 1 smoke test**: the smallest
-end-to-end proof that Python, the GraphRAG SDK, a configured LLM provider,
-and a local FalkorDB container work together, and that the data written is
-queryable afterwards.
+Built on [FalkorDB](https://www.falkordb.com/) and the
+[FalkorDB GraphRAG SDK](https://github.com/FalkorDB/GraphRAG-SDK).
 
-Day 1 scope and results are recorded in [reports/day1-smoke-test.md](reports/day1-smoke-test.md).
+Most document-QA systems fail quietly: ask something the corpus does not
+answer and you get a fluent, plausible, unsupported paragraph. Company Brain
+is built so that cannot happen. Every claim carries the verbatim sentence it
+came from, every relationship is graded by how well its evidence supports it,
+and an answer that cannot be traced to a source is withheld rather than
+guessed.
+
+```
+$ python scripts/agent.py "What is our AWS root account password?"
+
+I could not find anything in the indexed documents about the AWS root
+account password.
+
+[abstained] 10 evidence ids retrieved
+```
+
+Ten passages matched loosely. None answered the question. So it said so.
+
+```
+$ python scripts/agent.py "Who owns the Redwood API?"
+
+According to "Go-Live Protocols: Cross-Org Communications & Escalation",
+the Oncall SRE owns the live monitoring dashboard that tracks Redwood API
+performance metrics (ev_79b8a8236dff1aa5).
+
+[answered] citing 1 of 5 retrieved evidence ids
+```
+
+`ev_79b8a8236dff1aa5` resolves to a chunk, a document and a character range.
+You can check it.
+
+---
+
+## Why the agent cannot hallucinate
+
+The model routes and writes. It is never a source. Three enforcements, and
+only the first is a prompt:
+
+1. **The prompt forbids outside knowledge.** Necessary, nowhere near
+   sufficient.
+2. **Citation verification.** Every id in the answer is checked against the
+   ids the tools actually returned. A citation no tool produced is a
+   fabricated citation, and the answer is refused outright — one real
+   citation does not launder an invented one.
+3. **Forced abstention.** No citation means no sourced answer, however
+   confident the prose. A graph failure is reported as a graph failure, never
+   as "nothing found".
+
+This is tested by feeding the loop a model that misbehaves on purpose
+([tests/unit/test_agent.py](tests/unit/test_agent.py)), not by hoping.
+
+Below the agent, the retrieval layer grades every relationship it returns:
+
+| Label | Meaning |
+| --- | --- |
+| `source_backed` | Every predicate on the path verified against its own sentence |
+| `inferred_hypothesis` | The path exists; at least one predicate is not supported by its sentence |
+| `insufficient_evidence` | Negated, hypothetical, or endpoint binding failed |
+
+The distinction is real, not cosmetic. `release pipeline will emit v2 indexes`
+is a traversable `AFFECTS` edge whose verb is not an `AFFECTS` cue, so it is
+returned as `inferred_hypothesis` with a caveat rather than stated as fact.
+
+---
+
+## Against the brief
+
+Honest mapping, including where it falls short.
+
+| Focus | State |
+| --- | --- |
+| Knowledge from docs, tickets and chats in one graph | **Partial.** 30 documents across Confluence (10), GitHub (10), meeting transcripts (9), email (1). **No ticket sources** — Jira and Linear are absent from the ingested subset. |
+| Who owns what, and who knows what | **Covered** by the agent's `who_owns` tool over `OWNS` / `MEMBER_OF` / `INVOLVES` edges. |
+| Tracing decisions back to their source | **Strongest area.** Verbatim quote → chunk → document, with stable evidence ids. |
+| Keeping knowledge current as things change | **Weakest area.** Documents carry a `content_hash` and re-ingestion skips unchanged ones, but there is no staleness detection or change feed. |
+| Answers with clear sources | **Strongest area.** See above. |
+
+---
+
+## Try it
+
+```powershell
+python scripts/agent.py "Who owns the Redwood API?"
+python scripts/agent.py "What do we know about the Dedicated throughput SLO?"
+python scripts/agent.py --json "Who is on the Platform team?"   # full trace
+```
+
+The impact demo runs against an isolated graph, because the capability it
+shows is deliberately **not** enabled in production:
+
+```powershell
+$env:TRAVERSAL_POLICY="eval_calls_variant_c"; $env:ENABLE_EVAL_POLICIES="true"
+python scripts/agent.py --graph CompanyBrainChainDemoV5 `
+  "What might break if we change the release pipeline?"
+```
+
+That returns a two-hop chain — `release pipeline → origin-mapper → internal
+buildkite/jenkins/job-run APIs` — with a verbatim quote for each hop. Why it
+is off by default is in
+[docs/calls-policy-traversal-isolation.md](docs/calls-policy-traversal-isolation.md).
+
+---
+
+## What it does not do
+
+Stated plainly, because a system about evidence should be honest about its own.
+
+- **Runtime dependency coverage is thin.** The real corpus contains **zero**
+  `CALLS` edges; 85 of its 186 relationships are the weak `RELATED_TO`. The
+  benchmark graph was built by an earlier extractor and carries no source
+  quotes at all. The quote-first extractor exists and is tested, but
+  re-ingesting the corpus with it has not been run.
+- **Entity typing is unreliable.** `Redwood Inference` exists three times, as
+  `Service`, `Team` and `Customer`. This is why every two-hop chain in the
+  real corpus fails a technical-component type gate.
+- **A permission scope reads as a dependency.** *"minimal privileges for
+  origin-mapper to query job metadata APIs"* is graded as a dependency,
+  because the cue "query" sits between two bound endpoints. Fixing it needs a
+  modality classifier, not a config change.
+- **No ticket sources, no write actions, no auth.** The agent answers; it does
+  not act.
+- **30 of 511,962 benchmark documents** are ingested.
 
 ---
 
@@ -103,7 +222,11 @@ credits; API access and billing are separate.
 
 ---
 
-## Running the Day 1 smoke test
+## Verifying the environment
+
+The original Day 1 bring-up sequence, still the fastest way to find out which
+part of the stack is broken. Each script exits non-zero, so the run stops at
+the real problem.
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -210,16 +333,29 @@ query it runs so they can be pasted in directly.
 
 ## Data and persistence
 
-[docker-compose.yml](docker-compose.yml) mounts **no volume**. Day 1 data is
-disposable synthetic smoke-test content, and leaving it in the container
-keeps resets simple:
+[docker-compose.yml](docker-compose.yml) mounts **no volume**. That was a
+reasonable Day 1 choice for disposable smoke-test data and is a liability now
+that the graphs hold real ingested knowledge: RDB snapshotting writes inside
+the container's own writable layer, so the data survives a stop/start and dies
+with `docker rm` or a Docker Desktop reset.
+
+Until a named volume is added, git is what protects the graphs:
 
 ```powershell
-docker compose down     # container and its data are gone
-docker compose up -d    # fresh instance
+python scripts/export_graphs.py --verify        # every graph -> data/graph-exports/
+python scripts/import_graphs.py --self-test     # prove an export restores
+python scripts/import_graphs.py --file data/graph-exports/X.json --into XRestored
 ```
 
-Add a named volume before putting anything worth keeping in the graph.
+Committed exports are **redacted**: chunk text is EnterpriseRAG-Bench corpus
+content, which `.gitignore` already keeps out of the repository, and
+embeddings are regenerable bulk at roughly 90% of the file. Structure,
+entities, relationships and edge quotations all survive. `--full` writes an
+unredacted local copy to a gitignored path.
+
+`import_graphs.py` refuses to restore over `CompanyBrainSmokeTest` or
+`CompanyBrainBenchmark`; those are the baselines the integration suite asserts
+against.
 
 ---
 
@@ -236,28 +372,51 @@ in a field excluded from `repr()` and renders it as `SET` or `MISSING`.
 ## Repository layout
 
 ```text
-.env.example              placeholder configuration
-docker-compose.yml        local FalkorDB
-requirements-day1.txt     pinned dependency list
 scripts/
-  app_config.py           reads .env, validates, hands values to the SDK
-  check_environment.py    check 1/4
-  check_falkordb.py       check 2/4
-  ingest_smoke_document.py  check 3/4
-  inspect_smoke_graph.py  check 4/4
-data/smoke/
-  sample_decision.md      fixed synthetic document
-reports/
-  day1-smoke-test.md      what actually passed, failed, or was blocked
+  agent.py                     the agent: tools, citation verification, abstention
+  api.py                       FastAPI; /investigations, /content/search, /entities/search
+  investigation.py             composes content retrieval and traversal; trust contract
+  retrieval.py                 named, parameterised Cypher only. No text-to-Cypher.
+  evidence.py                  evidence levels and impact eligibility
+  relationship_validator.py    does this sentence actually assert this relationship?
+  evidence_extraction_strategy.py  quote-first extraction (prompt g2.5-quote-first-5)
+  entity_resolution.py         merge rules R1-R5, evidence-based, never similarity
+  traversal_policy.py          named traversal policies; production vs offline
+  impact_type_gate.py          EXPERIMENTAL entity-type gate, not wired to production
+  export_graphs.py             graph -> JSON, redacted for commit
+  import_graphs.py             JSON -> graph, with a round-trip self-test
+  merge_entities.py            applies R1-R5 to a graph, idempotent
+frontend/                      Vite + React Change Impact Radar
+data/
+  benchmark/manifest.json      doc ids and hashes; the corpus itself is gitignored
+  graph-exports/               redacted graph exports (the backup)
+  fixtures/                    synthetic dependency fixture, labelled as synthetic
+docs/                          one report per phase, including what failed
+reports/                       frozen evaluation artifacts and gold sets
 tests/
-  test_environment_config.py
+  unit/                        no database, no network, no API key
+  integration/                 graph-backed; --require-graph makes absence a failure
 ```
 
 ---
 
-## Not implemented yet
+## Tests
 
-React UI, enterprise connectors (Slack, Gmail, GitHub, Jira), full benchmark
-ingestion, autonomous agents, unrestricted text-to-Cypher, production auth,
-and Change Impact Radar are all out of scope until the Day 1 foundation is
-signed off.
+**935 passing, 1 skipped.** The skip is a conditional fixture, and the runner
+prints a loud banner when integration coverage was not verified rather than
+reporting a clean pass.
+
+```powershell
+python -m pytest tests/unit -q                      # always meaningful
+python -m pytest tests/unit tests/integration -q --require-graph
+```
+
+Notable ones, if you want to check the claims above rather than take them:
+
+| Test | Claim it defends |
+| --- | --- |
+| `test_agent.py::test_a_fabricated_citation_is_refused` | The agent cannot invent a source |
+| `test_agent.py::test_a_graph_failure_is_never_reported_as_nothing_found` | A connection error is not an empty corpus |
+| `test_origin_mapper_resolution.py::test_citing_a_chunk_is_not_groundedness` | A hallucinated entity stays quarantined |
+| `test_api_traversal_policy.py` | A client cannot change the traversal policy |
+| `test_second_hop_binding.py` | Weak candidates were not promoted to make a demo work |
