@@ -1,0 +1,170 @@
+{
+  "run_at": "2026-10-17",
+  "data_provenance": "SYNTHETIC FIXTURE \u2014 fictional, not real corpus",
+  "graph": "CompanyBrainChainFixture",
+  "document_id": "synthetic:fixture:payments-platform-topology",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "prompt_version": "g2.2-quote-first-2",
+  "chunks_processed": 2,
+  "chunks_failed_at_api": 0,
+  "occurrences": 10,
+  "quotes_exact": 9,
+  "graph_counts_read_back": {
+    "documents": 1,
+    "chunks": 2,
+    "entities": 13,
+    "relates": 9
+  },
+  "edges": [
+    {
+      "subject": "Payments Platform team",
+      "subject_type": "Team",
+      "predicate": "OWNS",
+      "object": "Payments platform",
+      "object_type": "Platform",
+      "quote": "Owner: Payments Platform team (fictional)",
+      "chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Vault Keystore",
+      "subject_type": "Service",
+      "predicate": "PROCURED_VIA",
+      "object": "CloudSecure Marketplace",
+      "object_type": "Platform",
+      "quote": "Vault Keystore was procured through the CloudSecure Marketplace",
+      "chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Ledger Service",
+      "subject_type": "Service",
+      "predicate": "DEPENDS_ON",
+      "object": "Stream Bus",
+      "object_type": "Platform",
+      "quote": "We may move Ledger Service onto Stream Bus next quarter",
+      "chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Ledger Service",
+      "subject_type": "Service",
+      "predicate": "DEPENDS_ON",
+      "object": "Stream Bus",
+      "object_type": "Service",
+      "quote": "We may move Ledger Service onto Stream Bus next quarter if the write\nvolume keeps growing.",
+      "chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Ledger Service",
+      "subject_type": "Service",
+      "predicate": "DEPENDS_ON",
+      "object": "Vault Keystore",
+      "object_type": "Service",
+      "quote": "Ledger Service depends on Vault Keystore for signing material.",
+      "chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Checkout API",
+      "subject_type": "Service",
+      "predicate": "DEPENDS_ON",
+      "object": "Reporting Warehouse",
+      "object_type": "Service",
+      "quote": "Checkout API does not depend on Reporting Warehouse.",
+      "chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Checkout API",
+      "subject_type": "Service",
+      "predicate": "DEPENDS_ON",
+      "object": "Ledger Service",
+      "object_type": "Service",
+      "quote": "Checkout API depends on Ledger Service for every settled transaction.",
+      "chunk_id": "af9b7674-28a1-4f75-a01b-06c9a3f0bc6f",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Reporting Warehouse",
+      "subject_type": "Component",
+      "predicate": "AFFECTS",
+      "object": "checkout path",
+      "object_type": "Component",
+      "quote": "Reporting\nWarehouse outage has no effect on the checkout path",
+      "chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    },
+    {
+      "subject": "Priya Raman",
+      "subject_type": "Person",
+      "predicate": "OWNS",
+      "object": "Payments Platform runbook",
+      "object_type": "Record",
+      "quote": "Priya Raman owns the Payments Platform runbook",
+      "chunk_id": "b1a69cc3-bcf4-4eae-b51b-45344a542047",
+      "quote_verbatim_in_stored_chunk": true,
+      "quote_verbatim_in_fixture_file": true
+    }
+  ],
+  "expected_chain": [
+    [
+      "Checkout API",
+      "Ledger Service"
+    ],
+    [
+      "Ledger Service",
+      "Vault Keystore"
+    ]
+  ],
+  "negative_controls": {
+    "path_prefix_not_subject": [
+      "Checkout API",
+      "Vault Keystore"
+    ],
+    "negated": [
+      "Checkout API",
+      "Reporting Warehouse"
+    ],
+    "hypothetical": [
+      "Ledger Service",
+      "Stream Bus"
+    ],
+    "procurement": [
+      "Vault Keystore",
+      "CloudSecure Marketplace"
+    ]
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "unchanged": true
+  }
+}

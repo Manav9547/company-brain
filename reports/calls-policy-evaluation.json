@@ -1,0 +1,609 @@
+{
+  "evaluated_at": "2026-10-17",
+  "status": "OFFLINE. Production allowlist unchanged.",
+  "production_allowlist": [
+    "AFFECTS",
+    "DEPENDS_ON",
+    "PART_OF_SYSTEM"
+  ],
+  "case_count": 12,
+  "valid_dependencies_in_set": 2,
+  "variants": {
+    "A_current": {
+      "description": "Production today: DEPENDS_ON, PART_OF_SYSTEM, AFFECTS. CALLS is not traversable.",
+      "allowlist": [
+        "AFFECTS",
+        "DEPENDS_ON",
+        "PART_OF_SYSTEM"
+      ],
+      "type_gate": false,
+      "valid_admitted": 0,
+      "false_admitted": 0,
+      "valid_rejected": 2,
+      "direction_errors": 0,
+      "corpus_derived_false_admitted": 0,
+      "negated_or_hypothetical_admitted": 0,
+      "rows": [
+        {
+          "id": "c1",
+          "kind": "build_time_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "release pipeline -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "false_negative"
+        },
+        {
+          "id": "c2",
+          "kind": "runtime_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "indexer -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "false_negative"
+        },
+        {
+          "id": "a1",
+          "kind": "administrative_human_action",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "auditors -CALLS-> artifact origins",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a2",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": false,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Support -CALLS-> escalation matrix",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a3",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Support -CALLS-> P-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a4",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Engineering/SRE -CALLS-> Sev-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r1",
+          "kind": "generic_related_to",
+          "provenance": "corpus_graph",
+          "direction_label": null,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> buildkite",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r2",
+          "kind": "operational_permission",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "h1",
+          "kind": "hypothetical_future",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "release pipeline -AFFECTS-> staging bucket",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "m1",
+          "kind": "misleading_entity_mention",
+          "provenance": "fixture_graph",
+          "direction_label": false,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Vault Keystore",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x1",
+          "kind": "negated_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x2",
+          "kind": "optional_or_hypothetical_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "CALLS not in allowlist",
+          "outcome": "true_negative"
+        }
+      ]
+    },
+    "B_add_calls": {
+      "description": "Add CALLS, keeping every existing edge verification and eligibility requirement.",
+      "allowlist": [
+        "AFFECTS",
+        "CALLS",
+        "DEPENDS_ON",
+        "PART_OF_SYSTEM"
+      ],
+      "type_gate": false,
+      "valid_admitted": 2,
+      "false_admitted": 1,
+      "valid_rejected": 0,
+      "direction_errors": 0,
+      "corpus_derived_false_admitted": 1,
+      "negated_or_hypothetical_admitted": 0,
+      "rows": [
+        {
+          "id": "c1",
+          "kind": "build_time_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "release pipeline -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": true,
+          "reason": "admitted",
+          "outcome": "true_positive"
+        },
+        {
+          "id": "c2",
+          "kind": "runtime_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "indexer -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": true,
+          "reason": "admitted",
+          "outcome": "true_positive"
+        },
+        {
+          "id": "a1",
+          "kind": "administrative_human_action",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "auditors -CALLS-> artifact origins",
+          "valid_dependency": false,
+          "admitted": true,
+          "reason": "admitted",
+          "outcome": "FALSE_POSITIVE"
+        },
+        {
+          "id": "a2",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": false,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Support -CALLS-> escalation matrix",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a3",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Support -CALLS-> P-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a4",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Engineering/SRE -CALLS-> Sev-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r1",
+          "kind": "generic_related_to",
+          "provenance": "corpus_graph",
+          "direction_label": null,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> buildkite",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r2",
+          "kind": "operational_permission",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "h1",
+          "kind": "hypothetical_future",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "release pipeline -AFFECTS-> staging bucket",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "m1",
+          "kind": "misleading_entity_mention",
+          "provenance": "fixture_graph",
+          "direction_label": false,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Vault Keystore",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x1",
+          "kind": "negated_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: negated",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x2",
+          "kind": "optional_or_hypothetical_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: uncertain",
+          "outcome": "true_negative"
+        }
+      ]
+    },
+    "C_calls_plus_type_gate": {
+      "description": "Add CALLS, and additionally require both endpoints to be technical component types (the offline component_anchored gate). Narrow rather than a blanket promotion.",
+      "allowlist": [
+        "AFFECTS",
+        "CALLS",
+        "DEPENDS_ON",
+        "PART_OF_SYSTEM"
+      ],
+      "type_gate": true,
+      "valid_admitted": 2,
+      "false_admitted": 0,
+      "valid_rejected": 0,
+      "direction_errors": 0,
+      "corpus_derived_false_admitted": 0,
+      "negated_or_hypothetical_admitted": 0,
+      "rows": [
+        {
+          "id": "c1",
+          "kind": "build_time_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "release pipeline -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": true,
+          "reason": "admitted",
+          "outcome": "true_positive"
+        },
+        {
+          "id": "c2",
+          "kind": "runtime_call",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "indexer -CALLS-> origin-mapper",
+          "valid_dependency": true,
+          "admitted": true,
+          "reason": "admitted",
+          "outcome": "true_positive"
+        },
+        {
+          "id": "a1",
+          "kind": "administrative_human_action",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "as_stated",
+          "direction_error": false,
+          "edge": "auditors -CALLS-> artifact origins",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "type gate: a non-technical endpoint can never carry a technical depende",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a2",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": false,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Support -CALLS-> escalation matrix",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a3",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Support -CALLS-> P-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "a4",
+          "kind": "administrative_process",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Engineering/SRE -CALLS-> Sev-level",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r1",
+          "kind": "generic_related_to",
+          "provenance": "corpus_graph",
+          "direction_label": null,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> buildkite",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "r2",
+          "kind": "operational_permission",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": null,
+          "direction_error": false,
+          "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "RELATED_TO not in allowlist",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "h1",
+          "kind": "hypothetical_future",
+          "provenance": "corpus_graph",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "release pipeline -AFFECTS-> staging bucket",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "m1",
+          "kind": "misleading_entity_mention",
+          "provenance": "fixture_graph",
+          "direction_label": false,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Vault Keystore",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: not_supported",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x1",
+          "kind": "negated_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: negated",
+          "outcome": "true_negative"
+        },
+        {
+          "id": "x2",
+          "kind": "optional_or_hypothetical_call",
+          "provenance": "synthetic_probe",
+          "direction_label": true,
+          "direction_validator": "unclear",
+          "direction_error": false,
+          "edge": "Checkout API -CALLS-> Ledger Service",
+          "valid_dependency": false,
+          "admitted": false,
+          "reason": "validator: uncertain",
+          "outcome": "true_negative"
+        }
+      ]
+    }
+  },
+  "real_corpus_chain": {
+    "question": "What could break if we change origin-mapper?",
+    "hop_1": "release pipeline -CALLS-> origin-mapper  (case c1)",
+    "hop_2": "origin-mapper -> buildkite/job metadata APIs  (cases r1, r2)",
+    "by_variant": {
+      "A_current": {
+        "hop_1_admitted": false,
+        "hop_1_reason": "CALLS not in allowlist",
+        "hop_1_evidence": "new step in release pipeline to call origin-mapper",
+        "hop_2_admitted": false,
+        "hop_2_candidates": [
+          {
+            "edge": "origin-mapper -RELATED_TO-> buildkite",
+            "evidence": "initial service with buildkite and jenkins adapters",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          },
+          {
+            "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+            "evidence": "minimal privileges for origin-mapper to query job metadata APIs",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          }
+        ],
+        "multi_hop_path_possible": false
+      },
+      "B_add_calls": {
+        "hop_1_admitted": true,
+        "hop_1_reason": "admitted",
+        "hop_1_evidence": "new step in release pipeline to call origin-mapper",
+        "hop_2_admitted": false,
+        "hop_2_candidates": [
+          {
+            "edge": "origin-mapper -RELATED_TO-> buildkite",
+            "evidence": "initial service with buildkite and jenkins adapters",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          },
+          {
+            "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+            "evidence": "minimal privileges for origin-mapper to query job metadata APIs",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          }
+        ],
+        "multi_hop_path_possible": false
+      },
+      "C_calls_plus_type_gate": {
+        "hop_1_admitted": true,
+        "hop_1_reason": "admitted",
+        "hop_1_evidence": "new step in release pipeline to call origin-mapper",
+        "hop_2_admitted": false,
+        "hop_2_candidates": [
+          {
+            "edge": "origin-mapper -RELATED_TO-> buildkite",
+            "evidence": "initial service with buildkite and jenkins adapters",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          },
+          {
+            "edge": "origin-mapper -RELATED_TO-> job metadata APIs",
+            "evidence": "minimal privileges for origin-mapper to query job metadata APIs",
+            "admitted": false,
+            "reason": "RELATED_TO not in allowlist"
+          }
+        ],
+        "multi_hop_path_possible": false
+      }
+    }
+  },
+  "caveats": [
+    "Nine cases is a small set; counts are reported, not rates.",
+    "Labels are AI-adjudicated against source text, not human confirmed.",
+    "Edge-level admission is necessary but not sufficient for a path: every hop must be admitted."
+  ]
+}

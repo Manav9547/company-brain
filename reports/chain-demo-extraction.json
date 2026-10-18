@@ -1,0 +1,108 @@
+{
+  "run_at": "2026-10-17",
+  "graph": "CompanyBrainChainDemo",
+  "document_id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+  "document_title": "aggregate artifact origins into release index for private-installer",
+  "source_type": "github",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "prompt_version": "g2.2-quote-first-2",
+  "chunks_processed": 6,
+  "chunks_failed_at_api": 0,
+  "occurrences": 10,
+  "quotes_exact": 10,
+  "graph_counts_read_back": {
+    "documents": 1,
+    "chunks": 6,
+    "entities": 13,
+    "relates": 8
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "unchanged": true
+  },
+  "edges": [
+    {
+      "subject": "indexer",
+      "subject_type": "Service",
+      "predicate": "CALLS",
+      "object": "origin-mapper",
+      "object_type": "Service",
+      "quote": "indexer changed to call origin-mapper and persist origins into index JSON"
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "artifact digest",
+      "object_type": "Data",
+      "quote": "origin-mapper service"
+    },
+    {
+      "subject": "private-installer",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "release index",
+      "object_type": "Record",
+      "quote": "release index used by private-installer"
+    },
+    {
+      "subject": "release pipeline",
+      "subject_type": "Pipeline",
+      "predicate": "RELATED_TO",
+      "object": "staging bucket",
+      "object_type": "Component",
+      "quote": "release pipeline will emit v2 indexes to a staging bucket"
+    },
+    {
+      "subject": "operator tooling",
+      "subject_type": "Platform",
+      "predicate": "RELATED_TO",
+      "object": "v2",
+      "object_type": "Data",
+      "quote": "operator tooling supports reading v1 and v2"
+    },
+    {
+      "subject": "operator tooling",
+      "subject_type": "Platform",
+      "predicate": "RELATED_TO",
+      "object": "v1",
+      "object_type": "Data",
+      "quote": "operator tooling supports reading v1 and v2"
+    },
+    {
+      "subject": "Zoe",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "Merge outcome",
+      "object_type": "Record",
+      "quote": "Merge outcome: Approved by Lina and Zoe"
+    },
+    {
+      "subject": "Lina",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "Merge outcome",
+      "object_type": "Record",
+      "quote": "Merge outcome: Approved by Lina and Zoe"
+    }
+  ]
+}

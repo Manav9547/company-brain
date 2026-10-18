@@ -1,0 +1,148 @@
+{
+  "scored_at": "2026-10-17",
+  "run_label": "baseline",
+  "extraction_file": "chain-demo-extraction.json",
+  "eval_set_version": "extract-eval-v1",
+  "document_id": "dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+  "counts": {
+    "labelled_technical_dependencies": 4,
+    "recalled": 2,
+    "recalled_with_correct_predicate": 1,
+    "edges_produced_total": 8,
+    "edges_with_technical_predicate": 1,
+    "technical_edges_matching_a_labelled_dependency": 1,
+    "forbidden_cases": 5,
+    "forbidden_edges_produced": 3,
+    "forbidden_edges_produced_as_technical": 0,
+    "edges_with_quote_verbatim_in_document": 8
+  },
+  "rates_note": "Denominators are small and stated beside every count. Rates are given only where the denominator is at least 4.",
+  "recall": [
+    {
+      "id": "p1",
+      "expected": "release pipeline -CALLS-> origin-mapper",
+      "found": false,
+      "produced_predicate": null,
+      "predicate_correct": false,
+      "direction_correct": false,
+      "sentence": "- Updates CI/CD pipelines: new step in release pipeline to call origin-mapper and attach signed origin blobs to TUF/mani"
+    },
+    {
+      "id": "p2",
+      "expected": "origin-mapper -DEPENDS_ON-> buildkite/jenkins/job-run APIs",
+      "found": false,
+      "produced_predicate": null,
+      "predicate_correct": false,
+      "direction_correct": false,
+      "sentence": "- Adds origin-mapper microservice (lightweight Go lambda) that merges build metadata across internal buildkite/jenkins/j"
+    },
+    {
+      "id": "p3",
+      "expected": "indexer -CALLS-> origin-mapper",
+      "found": true,
+      "produced_predicate": "CALLS",
+      "predicate_correct": true,
+      "direction_correct": true,
+      "sentence": "- private-installer/cmd/indexer: indexer changed to call origin-mapper and persist origins into index JSON"
+    },
+    {
+      "id": "p4",
+      "expected": "indexer -DEPENDS_ON-> origin-mapper",
+      "found": true,
+      "produced_predicate": "CALLS",
+      "predicate_correct": false,
+      "direction_correct": true,
+      "sentence": "- Modifies the private-installer indexer job to query multiple artifact registries and cross-reference artifact digests "
+    }
+  ],
+  "precision": [
+    {
+      "edge": "indexer -CALLS-> origin-mapper",
+      "matches_a_labelled_dependency": true
+    }
+  ],
+  "false_positives": [
+    {
+      "id": "n1",
+      "label": "path_prefix",
+      "forbidden": "private-installer -> origin-mapper",
+      "produced": false,
+      "produced_predicate": null,
+      "is_technical_predicate": false
+    },
+    {
+      "id": "n2",
+      "label": "context_only",
+      "forbidden": "origin-mapper -> eviction rules",
+      "produced": false,
+      "produced_predicate": null,
+      "is_technical_predicate": false
+    },
+    {
+      "id": "n3",
+      "label": "context_only",
+      "forbidden": "Lina -> Merge outcome",
+      "produced": true,
+      "produced_predicate": "RELATED_TO",
+      "is_technical_predicate": false
+    },
+    {
+      "id": "n4",
+      "label": "hypothetical",
+      "forbidden": "release pipeline -> staging bucket",
+      "produced": true,
+      "produced_predicate": "RELATED_TO",
+      "is_technical_predicate": false
+    },
+    {
+      "id": "c1",
+      "label": "context_only",
+      "forbidden": "operator tooling -> v1",
+      "produced": true,
+      "produced_predicate": "RELATED_TO",
+      "is_technical_predicate": false
+    }
+  ],
+  "quote_validity": [
+    {
+      "edge": "indexer -CALLS-> origin-mapper",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "origin-mapper -RELATED_TO-> artifact digest",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "private-installer -RELATED_TO-> release index",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "release pipeline -RELATED_TO-> staging bucket",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "operator tooling -RELATED_TO-> v2",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "operator tooling -RELATED_TO-> v1",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "Zoe -RELATED_TO-> Merge outcome",
+      "has_quote": true,
+      "verbatim_in_document": true
+    },
+    {
+      "edge": "Lina -RELATED_TO-> Merge outcome",
+      "has_quote": true,
+      "verbatim_in_document": true
+    }
+  ]
+}

@@ -100,6 +100,12 @@ PREDICATE_CUES: dict[str, tuple[str, ...]] = {
         r"rout(?:e|es|ed|ing)\s+to",
         r"send(?:s|ing)?\s+requests?\s+to", r"consum(?:e|es|ed|ing)",
         r"arriv(?:e|es|ed|ing)\s+via", r"purchas(?:e|ed|ing)\s+through",
+        # "merges build metadata across internal X APIs" states a
+        # data dependency: the service cannot produce its output
+        # without those sources. Requires the "across"/"from"
+        # complement, so a bare "merges" does not match.
+        r"merg(?:e|es|ed|ing)\s+(?:\w+\s+){0,3}(?:across|from)",
+        r"aggregat(?:e|es|ed|ing)\s+(?:\w+\s+){0,3}(?:across|from)",
         r"procur(?:e|ed|ing)\s+through", r"via",
     ),
     "PART_OF_SYSTEM": (

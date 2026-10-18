@@ -1,0 +1,204 @@
+{
+  "run_at": "2026-10-17",
+  "graph": "CompanyBrainChainDemoV3",
+  "document_id": "erb:github:dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+  "document_title": "aggregate artifact origins into release index for private-installer",
+  "source_type": "github",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "prompt_version": "g2.3-quote-first-3",
+  "chunks_processed": 6,
+  "chunks_failed_at_api": 0,
+  "occurrences": 24,
+  "quotes_exact": 23,
+  "graph_counts_read_back": {
+    "documents": 1,
+    "chunks": 6,
+    "entities": 25,
+    "relates": 20
+  },
+  "protected_graphs": {
+    "before": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "after": {
+      "CompanyBrainSmokeTest": {
+        "nodes": 9,
+        "edges": 12
+      },
+      "CompanyBrainBenchmark": {
+        "nodes": 573,
+        "edges": 1752
+      }
+    },
+    "unchanged": true
+  },
+  "edges": [
+    {
+      "subject": "private-installer",
+      "subject_type": "System",
+      "predicate": "RELATED_TO",
+      "object": "release index",
+      "object_type": "Record",
+      "quote": "release index used by private-installer"
+    },
+    {
+      "subject": "release pipeline",
+      "subject_type": "Pipeline",
+      "predicate": "CALLS",
+      "object": "origin-mapper",
+      "object_type": "Service",
+      "quote": "new step in release pipeline to call origin-mapper"
+    },
+    {
+      "subject": "release pipeline",
+      "subject_type": "Pipeline",
+      "predicate": "AFFECTS",
+      "object": "staging bucket",
+      "object_type": "Component",
+      "quote": "release pipeline will emit v2 indexes to a staging bucket"
+    },
+    {
+      "subject": "indexer",
+      "subject_type": "Service",
+      "predicate": "CALLS",
+      "object": "origin-mapper",
+      "object_type": "Service",
+      "quote": "indexer changed to call origin-mapper and persist origins into index JSON"
+    },
+    {
+      "subject": "indexer",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "signature verification result",
+      "object_type": "Data",
+      "quote": "records signature verification result in the index"
+    },
+    {
+      "subject": "indexer",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "origin blobs",
+      "object_type": "Data",
+      "quote": "indexer validates cosign signatures on origin blobs"
+    },
+    {
+      "subject": "indexer",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "cosign signatures",
+      "object_type": "Data",
+      "quote": "indexer validates cosign signatures on origin blobs"
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "job metadata APIs",
+      "object_type": "Service",
+      "quote": "minimal privileges for origin-mapper to query job metadata APIs"
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "job metadata",
+      "object_type": "Data",
+      "quote": "Origin-mapper queues queries and caches job metadata for 24h"
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "jenkins",
+      "object_type": "Platform",
+      "quote": "initial service with buildkite and jenkins adapters"
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Service",
+      "predicate": "RELATED_TO",
+      "object": "buildkite",
+      "object_type": "Platform",
+      "quote": "initial service with buildkite and jenkins adapters"
+    },
+    {
+      "subject": "auditors",
+      "subject_type": "Role",
+      "predicate": "CALLS",
+      "object": "artifact origins",
+      "object_type": "Data",
+      "quote": "auditors to query artifact origins during upgrades/rollbacks"
+    },
+    {
+      "subject": "Lina",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "review and tests",
+      "object_type": "Process",
+      "quote": "Approved by Lina and Zoe after two rounds of review and tests"
+    },
+    {
+      "subject": "Lina",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "Approved",
+      "object_type": "Unknown",
+      "quote": "Approved by Lina and Zoe"
+    },
+    {
+      "subject": "Zoe",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "review and tests",
+      "object_type": "Process",
+      "quote": "Approved by Lina and Zoe after two rounds of review and tests"
+    },
+    {
+      "subject": "Zoe",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "Signature verification",
+      "object_type": "Process",
+      "quote": "Signature verification path looks good, but require operator flag to enforce failed verification as hard-fail for critical releases."
+    },
+    {
+      "subject": "Zoe",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "Approved",
+      "object_type": "Unknown",
+      "quote": "Approved by Lina and Zoe"
+    },
+    {
+      "subject": "Ethan",
+      "subject_type": "Person",
+      "predicate": "RELATED_TO",
+      "object": "mirrored artifacts",
+      "object_type": "Data",
+      "quote": "Add tests for mirrored artifacts where upstream job metadata is absent."
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Component",
+      "predicate": "RELATED_TO",
+      "object": "origin-mapper tokens",
+      "object_type": "Data",
+      "quote": "Ensure origin-mapper tokens scoped read-only and short lived."
+    },
+    {
+      "subject": "origin-mapper",
+      "subject_type": "Component",
+      "predicate": "AFFECTS",
+      "object": "index generation",
+      "object_type": "Process",
+      "quote": "origin-mapper adds an extra ~200-400ms per artifact during index generation in current staging"
+    }
+  ]
+}

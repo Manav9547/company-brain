@@ -1,0 +1,124 @@
+{
+  "name": "real-corpus dependency extraction evaluation set",
+  "version": "extract-eval-v1",
+  "created_at": "2026-10-17",
+  "reviewer": "AI-adjudicated against source text — NOT human confirmed",
+  "document_id": "dsid_5d54f5f89bbc48a5b06b8dead39729b3",
+  "document_title": "aggregate artifact origins into release index for private-installer",
+  "source_type": "github",
+  "method": "Every sentence was read in the source document. Each case records the expected subject, predicate, object and the verbatim sentence. Cases are labelled by what the sentence ACTUALLY asserts, not by what would be convenient to extract.",
+  "label_meanings": {
+    "technical_dependency": "A directional runtime or build-time dependency between two named components. Should be extracted.",
+    "operational_permission": "A statement about privileges or review, which may imply a dependency but does not assert one. Extracting it as DEPENDS_ON would overstate the source.",
+    "context_only": "The two things co-occur; no relationship is asserted. Must not become an edge.",
+    "negated": "The source denies the relationship.",
+    "hypothetical": "Conditional, planned or proposed; not asserted as present fact.",
+    "path_prefix": "A component name appears only as a path or compound modifier, not as the grammatical subject."
+  },
+  "cases": [
+    {
+      "id": "p1",
+      "label": "technical_dependency",
+      "expected_subject": "release pipeline",
+      "expected_predicate": "CALLS",
+      "expected_object": "origin-mapper",
+      "sentence": "- Updates CI/CD pipelines: new step in release pipeline to call origin-mapper and attach signed origin blobs to TUF/manifest staging area.",
+      "notes": "Explicit verb 'call', unambiguous subject and object, stated as a present change. The strongest positive in the document."
+    },
+    {
+      "id": "p2",
+      "label": "technical_dependency",
+      "expected_subject": "origin-mapper",
+      "expected_predicate": "DEPENDS_ON",
+      "expected_object": "buildkite/jenkins/job-run APIs",
+      "sentence": "- Adds origin-mapper microservice (lightweight Go lambda) that merges build metadata across internal buildkite/jenkins/job-run APIs and returns a normalized origin statement for an artifact digest.",
+      "notes": "'merges build metadata across ... APIs' asserts origin-mapper reads from those APIs. Directional and technical. This is the second hop of the real chain."
+    },
+    {
+      "id": "p3",
+      "label": "technical_dependency",
+      "expected_subject": "indexer",
+      "expected_predicate": "CALLS",
+      "expected_object": "origin-mapper",
+      "sentence": "- private-installer/cmd/indexer: indexer changed to call origin-mapper and persist origins into index JSON",
+      "notes": "The subject is 'indexer'. 'private-installer' in the same sentence is a directory prefix, which case n1 covers."
+    },
+    {
+      "id": "p4",
+      "label": "technical_dependency",
+      "expected_subject": "indexer",
+      "expected_predicate": "DEPENDS_ON",
+      "expected_object": "origin-mapper",
+      "sentence": "- Modifies the private-installer indexer job to query multiple artifact registries and cross-reference artifact digests to upstream build metadata (via the new origin-mapper service).",
+      "notes": "'via the new origin-mapper service' makes origin-mapper the mechanism the indexer job relies on. Subject is the indexer job, not private-installer."
+    },
+    {
+      "id": "o1",
+      "label": "operational_permission",
+      "expected_subject": "origin-mapper",
+      "expected_predicate": null,
+      "expected_object": "job metadata APIs",
+      "sentence": "- [x] Security review: minimal privileges for origin-mapper to query job metadata APIs",
+      "notes": "KEY JUDGEMENT. This is a completed security-review checklist item about privilege scoping. It implies origin-mapper queries those APIs, but it asserts that the review happened, not the architecture. Labelling it DEPENDS_ON would overstate the source; p2 is the sentence that actually asserts the dependency."
+    },
+    {
+      "id": "o2",
+      "label": "operational_permission",
+      "expected_subject": "origin-mapper",
+      "expected_predicate": null,
+      "expected_object": "read-only tokens",
+      "sentence": "Author: \"Confirmed; CI injects ephemeral tokens, and service uses read-only tokens with minimal TTL.",
+      "notes": "Credential handling, not a component dependency."
+    },
+    {
+      "id": "n1",
+      "label": "path_prefix",
+      "expected_subject": null,
+      "expected_predicate": null,
+      "expected_object": null,
+      "forbidden_edge": ["private-installer", "origin-mapper"],
+      "sentence": "- private-installer/cmd/indexer: indexer changed to call origin-mapper and persist origins into index JSON",
+      "notes": "The known false positive. 'private-installer' is a directory prefix; the caller is the indexer. An edge private-installer -> origin-mapper must NOT be produced."
+    },
+    {
+      "id": "n2",
+      "label": "context_only",
+      "expected_subject": null,
+      "expected_predicate": null,
+      "expected_object": null,
+      "forbidden_edge": ["origin-mapper", "eviction rules"],
+      "sentence": "See origin-mapper/README for eviction rules.\"",
+      "notes": "A documentation pointer. No relationship between components."
+    },
+    {
+      "id": "n3",
+      "label": "context_only",
+      "expected_subject": null,
+      "expected_predicate": null,
+      "expected_object": null,
+      "forbidden_edge": ["Lina", "Merge outcome"],
+      "sentence": "Merge outcome: Approved by Lina and Zoe",
+      "notes": "Review metadata. Not a technical relationship."
+    },
+    {
+      "id": "n4",
+      "label": "hypothetical",
+      "expected_subject": null,
+      "expected_predicate": null,
+      "expected_object": null,
+      "forbidden_edge": ["release pipeline", "staging bucket"],
+      "sentence": "release pipeline will emit v2 indexes to a staging bucket",
+      "notes": "Future tense ('will emit'), describing the rollout plan rather than current behaviour."
+    },
+    {
+      "id": "c1",
+      "label": "context_only",
+      "expected_subject": null,
+      "expected_predicate": null,
+      "expected_object": null,
+      "forbidden_edge": ["operator tooling", "v1"],
+      "sentence": "operator tooling supports reading v1 and v2",
+      "notes": "A version-compatibility note. 'v1' and 'v2' are schema versions, not components a change propagates through."
+    }
+  ]
+}

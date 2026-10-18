@@ -39,7 +39,7 @@ from graphrag_sdk.ingestion.extraction_strategies.base import ExtractionStrategy
 
 from relationship_evidence import PREDICATE_ALLOWLIST
 
-PROMPT_VERSION = "g2.2-quote-first-2"
+PROMPT_VERSION = "g2.5-quote-first-5"
 
 # Entity types the extractor may emit, and the ontology must declare.
 #
@@ -145,9 +145,40 @@ Allowed entity types (use exactly one of these for each entity):
 
 Rules:
 1. Extract ONLY relationships explicitly stated in the chunk below.
+1a. A relationship counts as stated even when it appears inside a
+   bullet, a changelog line or a parenthetical, and even when the
+   verb is an infinitive or a participle. All of these state a
+   relationship and must be extracted:
+     "new step in X to call Y"          -> X CALLS Y
+     "Z, which merges data across W"    -> Z DEPENDS_ON W
+     "modifies A to query B"            -> A CALLS B
+   Extract one relationship per stated interaction, so a single
+   bullet naming two interactions yields two relationships.
+1b. When a component is INTRODUCED and the same sentence says what
+   it reads from, that is a dependency and must be extracted. The
+   subject is the component being introduced, not the sentence's
+   opening verb:
+     "Adds S (a lambda) that merges data across X APIs"
+         -> S DEPENDS_ON X APIs
+     "Introduces S, which reads from the Y store"
+         -> S DEPENDS_ON Y store
+   Do not skip these because the sentence is phrased as a change
+   description rather than an architecture statement.
+1c. A slash-joined name is ONE target, copied exactly as written.
+   "merges data across internal a/b/c APIs" yields a single
+   relationship whose object is "internal a/b/c APIs" -- NOT three
+   relationships to a, b and c. Splitting a list into separate
+   dependencies invents claims the sentence does not make.
 2. For every relationship, copy a short CONTIGUOUS quote from the chunk,
    character for character. Do not paraphrase, reword, fix typos, or
    join separated fragments.
+2a. The quote MUST contain both the subject and the object, spelled
+   as you wrote them. A quote covering only the verb and the object
+   cannot be checked, because nothing in it names the subject.
+   Extend the quote leftwards to include the subject even if that
+   makes it longer:
+     BAD  subject "S", quote "merges data across X APIs"
+     GOOD subject "S", quote "S ... merges data across X APIs"
 3. If you cannot supply such a quote, do not return the relationship.
 4. Keep the direction of the sentence: the grammatical subject is
    "subject", the thing acted upon is "object".
