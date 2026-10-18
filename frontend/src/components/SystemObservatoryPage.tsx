@@ -8,21 +8,35 @@ import type { HealthResponse } from "../types";
  * about FalkorDB being reachable. And a policy the server could not
  * read shows as unknown -- never as production.
  */
-export function SystemStatusPage({
+export function SystemObservatoryPage({
   health,
   failed,
+  checkedAt,
+  onRefresh,
 }: {
   health: HealthResponse | null;
   failed: boolean;
+  checkedAt: Date | null;
+  onRefresh: () => void;
 }) {
   return (
-    <>
-      <header className="page-head">
+    <div className="page-inner">
+      <header className="page-header observatory-header">
         <div>
-          <h1>System status</h1>
-          <p className="subtitle">
-            Read from <code>GET /health</code>. No value on this page is
-            inferred from another.
+          <h1>System Observatory</h1>
+          <p className="lede">
+            Service health and evidence pipeline diagnostics, read from{" "}
+            <code>GET /health</code>. No value here is inferred from another.
+          </p>
+        </div>
+        <div className="observatory-actions">
+          <button type="button" className="secondary" onClick={onRefresh}>
+            Refresh checks
+          </button>
+          <p className="muted tiny">
+            {checkedAt
+              ? `Last checked ${checkedAt.toLocaleTimeString()} by this browser. The server records no probe time.`
+              : "Not yet checked."}
           </p>
         </div>
       </header>
@@ -145,6 +159,6 @@ export function SystemStatusPage({
           </section>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

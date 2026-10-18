@@ -178,3 +178,35 @@ export interface EdgeEvidence {
   document_titles: string[];
   source_types: string[];
 }
+
+/** One row of `GET /entities/search`. */
+export interface EntityHit {
+  id: string;
+  name: string;
+  type: string | null;
+  aliases: string[];
+  description: string | null;
+  document_count: number | null;
+}
+
+export interface EntitySearchResponse {
+  query: string;
+  count: number;
+  entities: EntityHit[];
+  limitations: string[];
+}
+
+/**
+ * `POST /investigations/impact` with `include_context`.
+ *
+ * Used by Knowledge Explorer for an entity's neighbourhood. Context
+ * relationships are returned separately from impact candidates on
+ * purpose: being connected is not the same as carrying impact.
+ */
+export interface NeighbourhoodResponse {
+  resolved_entity: EntityRef | null;
+  context_relationships: Relationship[];
+  impact_candidates: unknown[];
+  ambiguities: EntityRef[];
+  limitations: string[];
+}

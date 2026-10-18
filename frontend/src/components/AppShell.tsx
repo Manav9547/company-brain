@@ -2,46 +2,88 @@ import { useEffect, useState } from "react";
 import { getHealth, isFailure } from "../api";
 import type { HealthResponse } from "../types";
 
-export type Page = "radar" | "ask" | "status";
+export type Page =
+  | "command"
+  | "radar"
+  | "report"
+  | "ask"
+  | "explorer"
+  | "observatory"
+  | "library";
 
 /**
- * The navigation frame, and the two indicators the spec insists on.
+ * The shell: 248px sidebar, 64px topbar, per spec section 3.
  *
- * Both are read from `GET /health`, never guessed:
- *
- *  - API health and graph health are shown separately, because this
- *    endpoint answering says nothing about FalkorDB being reachable.
- *  - The policy badge renders what the server reports. When
- *    configuration cannot be read the server sends null, and that
- *    shows as "Policy unknown" -- labelling it Production would be
- *    exactly the lie this badge exists to prevent.
+ * Every nav item leads to a screen backed by real endpoints, with one
+ * deliberate exception: Library, which carries an honest "history is
+ * not persisted in this build" state because the spec describes that
+ * state explicitly. Nothing here is a placeholder pretending to work.
  */
-export function HealthIndicator({ health }: { health: HealthResponse | null }) {
-  if (!health) {
-    return (
-      <span className="health unknown" title="Health has not been read yet">
-        <span className="dot" aria-hidden="true" /> API unknown
-      </span>
-    );
-  }
-  const graphOk = health.graph_reachable;
+
+/** Polls health once on mount. Not a heartbeat. */
+export function useHealth() {
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null);
+
+  const refresh = async (signal?: AbortSignal) => {
+    const result = await getHealth(signal);
+    if (signal?.aborted) return;
+    if (isFailure(result)) {
+      setFailed(true);
+    } else {
+      setHealth(result);
+      setFailed(false);
+      // Recorded by the client, so it is only ever described as "last
+      // checked in this browser" -- the server tracks no probe time.
+      setCheckedAt(new Date());
+    }
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void refresh(controller.signal);
+    return () => controller.abort();
+  }, []);
+
+  return { health, failed, checkedAt, refresh: () => void refresh() };
+}
+
+/** API reachability. Says nothing about the graph; that is separate. */
+export function ApiStatus({
+  health,
+  failed,
+}: {
+  health: HealthResponse | null;
+  failed: boolean;
+}) {
+  const state = failed
+    ? { cls: "offline", label: "API offline" }
+    : !health
+      ? { cls: "unknown", label: "Checking API" }
+      : health.status === "ok"
+        ? { cls: "connected", label: "API connected" }
+        : { cls: "degraded", label: "API degraded" };
+
   return (
-    <span className="health-group">
-      <span className="health ok">
-        <span className="dot" aria-hidden="true" /> API connected
-      </span>
-      <span className={graphOk ? "health ok" : "health down"}>
-        <span className="dot" aria-hidden="true" />{" "}
-        {graphOk ? "Graph connected" : "Graph unreachable"}
-      </span>
+    <span className={`status-pill ${state.cls}`}>
+      <span className="status-dot" aria-hidden="true" />
+      {state.label}
     </span>
   );
 }
 
+/**
+ * The active traversal policy, read from the server.
+ *
+ * Null means configuration could not be resolved. That renders as
+ * "Policy unknown" -- labelling it production would be the single
+ * most consequential lie this interface could tell.
+ */
 export function PolicyBadge({ health }: { health: HealthResponse | null }) {
   if (!health || health.traversal_policy === null) {
     return (
-      <span className="policy unknown" title="Server configuration unreadable">
+      <span className="policy-badge unknown" title="Server configuration could not be resolved">
         Policy unknown
       </span>
     );
@@ -49,83 +91,120 @@ export function PolicyBadge({ health }: { health: HealthResponse | null }) {
   const evaluation = health.evaluation_mode === true;
   return (
     <span
-      className={evaluation ? "policy evaluation" : "policy production"}
-      title={`Traversable: ${health.traversable_predicates.join(", ")}`}
+      className={`policy-badge ${evaluation ? "evaluation" : "production"}`}
+      title={`Traversable predicates: ${health.traversable_predicates.join(", ")}`}
     >
-      {evaluation ? "Evaluation policy" : "Production policy"}
-      <span className="policy-name">{health.traversal_policy}</span>
+      {evaluation ? "Evaluation mode" : "Production policy"}
+      <code>{health.traversal_policy}</code>
     </span>
   );
 }
 
-/** Polls health on mount. One request, not a heartbeat. */
-export function useHealth() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void (async () => {
-      const result = await getHealth(controller.signal);
-      if (controller.signal.aborted) return;
-      if (isFailure(result)) setFailed(true);
-      else setHealth(result);
-    })();
-    return () => controller.abort();
-  }, []);
-
-  return { health, failed };
-}
-
-const NAV: { id: Page; label: string }[] = [
-  { id: "radar", label: "Impact Radar" },
-  { id: "ask", label: "Ask" },
-  { id: "status", label: "System Status" },
+const NAV: { id: Page; label: string; glyph: string; note?: string }[] = [
+  { id: "command", label: "Command Center", glyph: "◈" },
+  { id: "radar", label: "Impact Radar", glyph: "◎" },
+  { id: "report", label: "Report", glyph: "◷" },
+  { id: "ask", label: "Ask", glyph: "✦" },
+  { id: "explorer", label: "Knowledge Explorer", glyph: "◇" },
+  { id: "observatory", label: "Observatory", glyph: "⚙" },
+  { id: "library", label: "Library", glyph: "▤", note: "no history yet" },
 ];
 
 export function AppShell({
   page,
   onNavigate,
   health,
+  failed,
+  reportReady,
   children,
 }: {
   page: Page;
   onNavigate: (page: Page) => void;
   health: HealthResponse | null;
+  failed: boolean;
+  /** Report is only reachable once an investigation has actually run. */
+  reportReady: boolean;
   children: React.ReactNode;
 }) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
   return (
-    <>
-      <header className="shell">
-        <div className="shell-inner">
-          <button
-            type="button"
-            className="brand"
-            onClick={() => onNavigate("radar")}
-            title="Back to the Impact Radar"
-          >
-            <span className="brand-mark" aria-hidden="true" />
-            Company Brain
-          </button>
-
-          <nav className="shell-nav" aria-label="Sections">
-            {NAV.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={page === item.id ? "nav-item active" : "nav-item"}
-                aria-current={page === item.id ? "page" : undefined}
-                onClick={() => onNavigate(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          <HealthIndicator health={health} />
+    <div className="shell-root">
+      <header className="topbar">
+        <button
+          type="button"
+          className="drawer-toggle"
+          aria-expanded={drawerOpen}
+          aria-label="Toggle navigation"
+          onClick={() => setDrawerOpen((v) => !v)}
+        >
+          ☰
+        </button>
+        <button
+          type="button"
+          className="brand"
+          onClick={() => onNavigate("command")}
+        >
+          <span className="brand-mark" aria-hidden="true">
+            ◈
+          </span>
+          <span className="brand-name">Company Brain</span>
+        </button>
+        <span className="workspace" title="The graph this deployment reads">
+          {health?.graph ?? "graph unknown"}
+        </span>
+        <div className="topbar-right">
+          <ApiStatus health={health} failed={failed} />
         </div>
       </header>
-      <main className="page">{children}</main>
-    </>
+
+      <div className="shell-body">
+        <nav
+          className={drawerOpen ? "sidebar open" : "sidebar"}
+          aria-label="Sections"
+        >
+          <ul className="nav-list">
+            {NAV.map((item) => {
+              const disabled = item.id === "report" && !reportReady;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={`nav-item${page === item.id ? " active" : ""}`}
+                    aria-current={page === item.id ? "page" : undefined}
+                    disabled={disabled}
+                    title={
+                      disabled
+                        ? "Run an investigation first"
+                        : item.note ?? item.label
+                    }
+                    onClick={() => {
+                      onNavigate(item.id);
+                      setDrawerOpen(false);
+                    }}
+                  >
+                    <span className="nav-glyph" aria-hidden="true">
+                      {item.glyph}
+                    </span>
+                    <span className="nav-label">{item.label}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="sidebar-footer">
+            <ApiStatus health={health} failed={failed} />
+            <p className="muted tiny">
+              {health
+                ? `${health.graph_reachable ? "Graph connected" : "Graph unreachable"}`
+                : "Graph status unknown"}
+            </p>
+          </div>
+        </nav>
+
+        <main className="content">{children}</main>
+      </div>
+    </div>
   );
 }

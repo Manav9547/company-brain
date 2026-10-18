@@ -2,8 +2,10 @@ import type {
   AgentEvent,
   ApiFailure,
   AskResponse,
+  EntitySearchResponse,
   HealthResponse,
   InvestigationResponse,
+  NeighbourhoodResponse,
 } from "./types";
 
 /**
@@ -222,5 +224,63 @@ export async function getHealth(
           ? `Could not reach the API: ${error.message}`
           : "Could not reach the API.",
     };
+  }
+}
+
+/** `GET /entities/search`. Backs the Knowledge Explorer result list. */
+export async function searchEntities(
+  query: string,
+  signal?: AbortSignal,
+): Promise<EntitySearchResponse | ApiFailure> {
+  try {
+    const response = await fetch(
+      `/api/entities/search?q=${encodeURIComponent(query)}&limit=25`,
+      { signal },
+    );
+    if (!response.ok) {
+      return {
+        kind: "http",
+        status: response.status,
+        message: `${response.status} ${response.statusText}`,
+      };
+    }
+    return (await response.json()) as EntitySearchResponse;
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") throw error;
+    return { kind: "network", message: "Could not reach the API." };
+  }
+}
+
+/**
+ * An entity's one-hop neighbourhood, via the impact endpoint's
+ * context relationships. There is no dedicated neighbourhood route,
+ * so this is the honest source rather than a new invented one.
+ */
+export async function entityNeighbourhood(
+  entityId: string,
+  signal?: AbortSignal,
+): Promise<NeighbourhoodResponse | ApiFailure> {
+  try {
+    const response = await fetch("/api/investigations/impact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        entity_id: entityId,
+        hops: 1,
+        include_context: true,
+      }),
+      signal,
+    });
+    if (!response.ok) {
+      return {
+        kind: "http",
+        status: response.status,
+        message: `${response.status} ${response.statusText}`,
+      };
+    }
+    return (await response.json()) as NeighbourhoodResponse;
+  } catch (error) {
+    if ((error as Error)?.name === "AbortError") throw error;
+    return { kind: "network", message: "Could not reach the API." };
   }
 }

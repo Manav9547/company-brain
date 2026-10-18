@@ -1,81 +1,126 @@
 /**
- * Design tokens from the UI spec, section 5.
+ * Design tokens — Expanded Premium UI spec v2.0, section 2.
  *
- * Direction: technical, calm, precise. A dark navy shell over a light
- * investigation canvas. No neon, no glass.
+ * Midnight navy shell, indigo actions, cyan for the active graph
+ * route, teal for evidence. Dark only: the spec's palette has no
+ * light variant, and inventing one would put the status hues on
+ * backgrounds they were never checked against.
  *
- * Status colours are never the only signal -- every state that uses
- * one also carries a text label, because the spec requires state to
- * survive colour blindness and high-contrast modes.
+ * Glow is scarce on purpose. It belongs to the selected path and the
+ * primary action, nowhere else.
+ *
+ * Every status token below is paired with a word in the markup.
+ * Colour is never the only signal — see section 2.4.
  */
 
 :root {
-  /* Structure */
-  --shell: #101827;
-  --shell-ink: #e7ecf3;
-  --shell-muted: #9aa7bd;
-  --canvas: #f7f9fc;
-  --surface: #ffffff;
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-void: #070b14;
+  --bg-shell: #0b1120;
+  --bg-panel: #101a2c;
+  --bg-elevated: #152238;
+  --bg-input: #0b1424;
+
+  /* Lines */
+  --border-subtle: #24324a;
+  --border-strong: #344663;
 
   /* Type */
-  --ink: #182230;
-  --muted: #586579;
-  --line: #dce3ec;
+  --text-primary: #f1f5ff;
+  --text-secondary: #a3b2cb;
+  --text-muted: #71819d;
 
   /* Meaning */
-  --accent: #356ae6;
-  --accent-soft: #eaf0fd;
-  --ok: #18794e;
-  --ok-bg: #e7f4ed;
-  --warn: #946200;
-  --warn-bg: #fdf3e0;
-  --err: #b42318;
-  --err-bg: #fdeceb;
+  --indigo: #818cf8;
+  --indigo-deep: #6366f1;
+  --cyan: #67e8f9;
+  --teal: #5eead4;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #fb7185;
+  --graph-muted: #52627c;
 
-  /* Graph */
-  --graph-context: #8a94a6;
+  /* Tinted fills, derived so a status chip reads on the dark panel. */
+  --green-bg: rgba(74, 222, 128, 0.12);
+  --amber-bg: rgba(251, 191, 36, 0.12);
+  --red-bg: rgba(251, 113, 133, 0.12);
+  --indigo-bg: rgba(129, 140, 248, 0.14);
+  --cyan-bg: rgba(103, 232, 249, 0.12);
+  --teal-bg: rgba(94, 234, 212, 0.1);
 
-  /* Spacing scale: 4 8 12 16 24 32 */
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
+  /* Spacing (section 2.3) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
 
-  --radius: 10px;
-  --radius-sm: 6px;
+  /* Dimensions */
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 64px;
+  --inspector-width: 390px;
+  --panel-radius: 14px;
+  --control-radius: 10px;
+  --button-height: 40px;
+  --input-height: 52px;
 
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* Type families */
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  /* Glow recipes, verbatim from section 2.1. */
+  --glow-route: 0 0 0 1px rgba(103, 232, 249, 0.28),
+    0 0 18px rgba(103, 232, 249, 0.1);
+  --glow-action: 0 0 0 1px rgba(129, 140, 248, 0.35),
+    0 8px 28px rgba(99, 102, 241, 0.2);
+
+  /* Compatibility aliases. The Ask view predates this palette and is
+     not worth rewriting for the demo; these keep it coherent. */
+  --canvas: var(--bg-void);
+  --surface: var(--bg-panel);
+  --shell: var(--bg-shell);
+  --shell-ink: var(--text-primary);
+  --shell-muted: var(--text-secondary);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-subtle);
+  --accent: var(--indigo);
+  --accent-soft: var(--indigo-bg);
+  --ok: var(--green);
+  --ok-bg: var(--green-bg);
+  --warn: var(--amber);
+  --warn-bg: var(--amber-bg);
+  --err: var(--red);
+  --err-bg: var(--red-bg);
+  --graph-context: var(--graph-muted);
+  --bg: var(--bg-void);
+  --panel: var(--bg-panel);
+  --radius: var(--panel-radius);
+  --radius-sm: var(--control-radius);
+  --mono: var(--font-mono);
+  --sans: var(--font-ui);
+  --s1: var(--space-1);
+  --s2: var(--space-2);
+  --s3: var(--space-3);
+  --s4: var(--space-4);
+  --s5: var(--space-6);
+  --s6: var(--space-8);
 }
 
-/**
- * Dark mode.
- *
- * The shell is already dark, so only the canvas and surfaces move.
- * Status hues are lightened rather than swapped, so a reader who
- * learned "amber means unverified" in one mode is not retaught in the
- * other.
- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #0d1117;
-    --surface: #161b22;
-    --ink: #e9edf3;
-    --muted: #9aa5b4;
-    --line: #2a313c;
-
-    --accent: #7ba1f5;
-    --accent-soft: #18233a;
-    --ok: #5fd39b;
-    --ok-bg: #11291f;
-    --warn: #e5b367;
-    --warn-bg: #2d2413;
-    --err: #ff9b93;
-    --err-bg: #30191a;
-
-    --graph-context: #6b7687;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
