@@ -73,7 +73,7 @@ export function KnowledgeExplorerPage() {
   }, [all]);
 
   const predicates = useMemo(
-    () => [...new Set(all.map((r) => r.rel_type))].sort(),
+    () => [...new Set(all.map((r) => r.rel_type))].sort((a, b) => a.localeCompare(b)),
     [all],
   );
 
