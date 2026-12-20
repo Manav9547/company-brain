@@ -69,7 +69,7 @@ export function KnowledgeExplorerPage() {
       if (rel.source.type) set.add(rel.source.type);
       if (rel.target.type) set.add(rel.target.type);
     }
-    return [...set].sort();
+    return [...set].sort((a, b) => a.localeCompare(b));
   }, [all]);
 
   const predicates = useMemo(
