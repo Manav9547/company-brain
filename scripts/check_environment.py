@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from app_config import SECRET_VARS, load_config, load_env, missing_required  # noqa: E402
+from app_config import load_config, load_env, missing_required  # noqa: E402
 
 # (import name, distribution name, required?)
 PACKAGES = [
@@ -57,7 +57,7 @@ def main() -> int:
     config = load_config(require=False)
     for name, value in config.redacted().items():
         marker = "MISSING" if name in missing else ""
-        shown = value if name not in SECRET_VARS else value
+        shown = value
         print(f"  {name:<22} {shown:<34} {marker}")
 
     print("\nResult")
